@@ -4,6 +4,11 @@ on:
   schedule:
     - cron: "0 6 * * *" # daily at 06:00 UTC
   workflow_dispatch: # allow manual runs
+    inputs:
+      force:
+        description: "Regenerate even if the Immich tag and spec hash are unchanged"
+        type: boolean
+        default: false
 
 permissions:
   contents: write
@@ -44,12 +49,31 @@ jobs:
       - name: Check for changes
         id: changed
         run: |
-          if [ "${{ steps.immich.outputs.tag }}" != "${{ steps.stored.outputs.tag }}" ] || \
+          if [ "${{ inputs.force }}" = "true" ] || \
+             [ "${{ steps.immich.outputs.tag }}" != "${{ steps.stored.outputs.tag }}" ] || \
              [ "${{ steps.spec.outputs.hash }}" != "${{ steps.stored.outputs.hash }}" ]; then
             echo "changed=true" >> "$GITHUB_OUTPUT"
           else
             echo "changed=false" >> "$GITHUB_OUTPUT"
           fi
+
+      - name: Widen oversized integers to int64
+        if: steps.changed.outputs.changed == 'true'
+        run: |
+          # Immich bounds many integers with JavaScript's Number.MAX_SAFE_INTEGER
+          # (9007199254740991) but gives no format, so the generator types them
+          # as int32. That breaks the build (range checks such as
+          # `variantIndex > 9007199254740991` overflow int32) and breaks
+          # unmarshaling of real values over 2 GiB (file sizes, disk and quota
+          # usage). Mark every such integer as int64 before generating. This runs
+          # after the hash step, so change detection still uses the original spec.
+          jq 'walk(if type == "object"
+                     and (.type == "integer" or (.type | type == "array" and index("integer")))
+                     and (.maximum // 0) > 2147483647
+                     and (has("format") | not)
+                   then .format = "int64" else . end)' \
+            /tmp/immich-openapi-specs.json > /tmp/immich-openapi-specs.patched.json
+          mv /tmp/immich-openapi-specs.patched.json /tmp/immich-openapi-specs.json
 
       - name: Generate SDK
         if: steps.changed.outputs.changed == 'true'
@@ -57,10 +81,12 @@ jobs:
           # Remove previously generated SDK code (keep repo scaffolding)
           rm -rf sdk/
 
+          # Pinned: :latest is a nightly SNAPSHOT build, which changes output
+          # (and can break the build) without any change in the Immich spec.
           docker run --rm \
             -v /tmp/immich-openapi-specs.json:/spec.json:ro \
             -v "${{ github.workspace }}/sdk":/out \
-            openapitools/openapi-generator-cli:latest generate \
+            openapitools/openapi-generator-cli:v7.28.0 generate \
               -i /spec.json \
               -g go \
               -o /out \
@@ -106,35 +132,6 @@ jobs:
           # Remove the DeprecatedAPIService assignment in NewAPIClient
           sed -i '/^\s*c\.DeprecatedAPI = (\*DeprecatedAPIService)(&c\.common)$/d' sdk/client.go
 
-          # The spec bounds plain integer parameters with JavaScript's
-          # Number.MAX_SAFE_INTEGER (9007199254740991), but the generator types
-          # those parameters as int32, so the emitted range checks fail to
-          # compile. Cap them at MaxInt32; the original bound is unreachable
-          # for int32 anyway.
-          find sdk/ -name '*.go' -exec sed -i 's/> 9007199254740991/> 2147483647/g' {} +
-
-          # The spec types fileSizeInByte as a plain integer (also bounded by
-          # Number.MAX_SAFE_INTEGER), so the generator assigns it int32.
-          # Immich file sizes routinely exceed 2 GiB and the API returns them
-          # unmodified, so int32 overflows at unmarshal time (e.g.
-          # GET /api/duplicates on a RAW-heavy library). Widen every
-          # fileSizeInByte field and its accessors to int64.
-          find sdk/ -name '*.go' -exec sed -i \
-            -e 's/FileSizeInByte NullableInt32/FileSizeInByte NullableInt64/g' \
-            -e 's/fileSizeInByte NullableInt32/fileSizeInByte NullableInt64/g' \
-            -e 's/GetFileSizeInByte() int32/GetFileSizeInByte() int64/g' \
-            -e 's/GetFileSizeInByteOk() (\*int32, bool)/GetFileSizeInByteOk() (*int64, bool)/g' \
-            -e 's/SetFileSizeInByte(v int32)/SetFileSizeInByte(v int64)/g' \
-            {} +
-
-          # The widened getters still declare their zero-value local as
-          # int32, which no longer compiles; fix that local inside the
-          # GetFileSizeInByte bodies only (range ends at the dereference
-          # so other fields' int32 locals are untouched).
-          find sdk/ -name '*.go' -exec sed -i \
-            '/GetFileSizeInByte() int64 {/,/return \*o\.FileSizeInByte\.Get()/ s/var ret int32/var ret int64/' \
-            {} +
-
       - name: Set up Go
         if: steps.changed.outputs.changed == 'true'
         uses: actions/setup-go@v5
@@ -149,6 +146,14 @@ jobs:
         if: steps.changed.outputs.changed == 'true'
         run: go build ./...
 
+      - name: go vet
+        if: steps.changed.outputs.changed == 'true'
+        run: go vet ./...
+
+      - name: go test
+        if: steps.changed.outputs.changed == 'true'
+        run: go test ./...
+
       - name: Update version and hash files
         if: steps.changed.outputs.changed == 'true'
         run: |
@@ -161,6 +166,16 @@ jobs:
           git config user.name  "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
           git add -A
+          if git diff --cached --quiet; then
+            echo "Generated SDK is unchanged; nothing to commit."
+            exit 0
+          fi
           git commit -m "chore: regenerate SDK for Immich ${{ steps.immich.outputs.tag }}-${{ steps.spec.outputs.hash }}"
-          git tag "${{ steps.immich.outputs.tag }}-${{ steps.spec.outputs.hash }}" || true  # skip if tag already exists
-          git push origin HEAD --tags
+          # Only release (tag) from main; manual runs on other branches just
+          # push the regenerated code to that branch for review.
+          if [ "${{ github.ref }}" = "refs/heads/main" ]; then
+            git tag "${{ steps.immich.outputs.tag }}-${{ steps.spec.outputs.hash }}" || true  # skip if tag already exists
+            git push origin HEAD --tags
+          else
+            git push origin HEAD
+          fi
