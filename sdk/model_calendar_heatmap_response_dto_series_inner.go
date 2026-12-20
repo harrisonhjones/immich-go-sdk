@@ -21,7 +21,7 @@ var _ MappedNullable = &CalendarHeatmapResponseDtoSeriesInner{}
 // CalendarHeatmapResponseDtoSeriesInner struct for CalendarHeatmapResponseDtoSeriesInner
 type CalendarHeatmapResponseDtoSeriesInner struct {
 	// Activity count
-	Count int32 `json:"count"`
+	Count int64 `json:"count"`
 	// Date in UTC
 	Date string `json:"date"`
 	AdditionalProperties map[string]interface{}
@@ -33,7 +33,7 @@ type _CalendarHeatmapResponseDtoSeriesInner CalendarHeatmapResponseDtoSeriesInne
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewCalendarHeatmapResponseDtoSeriesInner(count int32, date string) *CalendarHeatmapResponseDtoSeriesInner {
+func NewCalendarHeatmapResponseDtoSeriesInner(count int64, date string) *CalendarHeatmapResponseDtoSeriesInner {
 	this := CalendarHeatmapResponseDtoSeriesInner{}
 	this.Count = count
 	this.Date = date
@@ -49,9 +49,9 @@ func NewCalendarHeatmapResponseDtoSeriesInnerWithDefaults() *CalendarHeatmapResp
 }
 
 // GetCount returns the Count field value
-func (o *CalendarHeatmapResponseDtoSeriesInner) GetCount() int32 {
+func (o *CalendarHeatmapResponseDtoSeriesInner) GetCount() int64 {
 	if o == nil {
-		var ret int32
+		var ret int64
 		return ret
 	}
 
@@ -60,7 +60,7 @@ func (o *CalendarHeatmapResponseDtoSeriesInner) GetCount() int32 {
 
 // GetCountOk returns a tuple with the Count field value
 // and a boolean to check if the value has been set.
-func (o *CalendarHeatmapResponseDtoSeriesInner) GetCountOk() (*int32, bool) {
+func (o *CalendarHeatmapResponseDtoSeriesInner) GetCountOk() (*int64, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -68,7 +68,7 @@ func (o *CalendarHeatmapResponseDtoSeriesInner) GetCountOk() (*int32, bool) {
 }
 
 // SetCount sets field value
-func (o *CalendarHeatmapResponseDtoSeriesInner) SetCount(v int32) {
+func (o *CalendarHeatmapResponseDtoSeriesInner) SetCount(v int64) {
 	o.Count = v
 }
 

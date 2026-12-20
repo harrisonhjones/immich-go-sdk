@@ -612,7 +612,7 @@ type ApiGetWorkflowLogsRequest struct {
 	ApiService WorkflowsAPI
 	id string
 	before *time.Time
-	limit *int32
+	limit *int64
 	result *WorkflowResult
 }
 
@@ -623,7 +623,7 @@ func (r ApiGetWorkflowLogsRequest) Before(before time.Time) ApiGetWorkflowLogsRe
 }
 
 // Maximum number of logs
-func (r ApiGetWorkflowLogsRequest) Limit(limit int32) ApiGetWorkflowLogsRequest {
+func (r ApiGetWorkflowLogsRequest) Limit(limit int64) ApiGetWorkflowLogsRequest {
 	r.limit = &limit
 	return r
 }
@@ -683,7 +683,7 @@ func (a *WorkflowsAPIService) GetWorkflowLogsExecute(r ApiGetWorkflowLogsRequest
 	if r.limit != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "limit", r.limit, "form", "")
 	} else {
-		var defaultValue int32 = 50
+		var defaultValue int64 = 50
 		parameterAddToHeaderOrQuery(localVarQueryParams, "limit", defaultValue, "form", "")
 		r.limit = &defaultValue
 	}

@@ -23,10 +23,10 @@ type PeopleResponseDto struct {
 	// Whether there are more pages
 	HasNextPage *bool `json:"hasNextPage,omitempty"`
 	// Number of hidden people
-	Hidden int32 `json:"hidden"`
+	Hidden int64 `json:"hidden"`
 	People []PersonResponseDto `json:"people"`
 	// Total number of people
-	Total int32 `json:"total"`
+	Total int64 `json:"total"`
 	AdditionalProperties map[string]interface{}
 }
 
@@ -36,7 +36,7 @@ type _PeopleResponseDto PeopleResponseDto
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewPeopleResponseDto(hidden int32, people []PersonResponseDto, total int32) *PeopleResponseDto {
+func NewPeopleResponseDto(hidden int64, people []PersonResponseDto, total int64) *PeopleResponseDto {
 	this := PeopleResponseDto{}
 	this.Hidden = hidden
 	this.People = people
@@ -85,9 +85,9 @@ func (o *PeopleResponseDto) SetHasNextPage(v bool) {
 }
 
 // GetHidden returns the Hidden field value
-func (o *PeopleResponseDto) GetHidden() int32 {
+func (o *PeopleResponseDto) GetHidden() int64 {
 	if o == nil {
-		var ret int32
+		var ret int64
 		return ret
 	}
 
@@ -96,7 +96,7 @@ func (o *PeopleResponseDto) GetHidden() int32 {
 
 // GetHiddenOk returns a tuple with the Hidden field value
 // and a boolean to check if the value has been set.
-func (o *PeopleResponseDto) GetHiddenOk() (*int32, bool) {
+func (o *PeopleResponseDto) GetHiddenOk() (*int64, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -104,7 +104,7 @@ func (o *PeopleResponseDto) GetHiddenOk() (*int32, bool) {
 }
 
 // SetHidden sets field value
-func (o *PeopleResponseDto) SetHidden(v int32) {
+func (o *PeopleResponseDto) SetHidden(v int64) {
 	o.Hidden = v
 }
 
@@ -133,9 +133,9 @@ func (o *PeopleResponseDto) SetPeople(v []PersonResponseDto) {
 }
 
 // GetTotal returns the Total field value
-func (o *PeopleResponseDto) GetTotal() int32 {
+func (o *PeopleResponseDto) GetTotal() int64 {
 	if o == nil {
-		var ret int32
+		var ret int64
 		return ret
 	}
 
@@ -144,7 +144,7 @@ func (o *PeopleResponseDto) GetTotal() int32 {
 
 // GetTotalOk returns a tuple with the Total field value
 // and a boolean to check if the value has been set.
-func (o *PeopleResponseDto) GetTotalOk() (*int32, bool) {
+func (o *PeopleResponseDto) GetTotalOk() (*int64, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -152,7 +152,7 @@ func (o *PeopleResponseDto) GetTotalOk() (*int32, bool) {
 }
 
 // SetTotal sets field value
-func (o *PeopleResponseDto) SetTotal(v int32) {
+func (o *PeopleResponseDto) SetTotal(v int64) {
 	o.Total = v
 }
 

@@ -35,7 +35,7 @@ type AdminConfigFFmpegDto struct {
 	// CRF
 	Crf int32 `json:"crf"`
 	// GOP size
-	GopSize int32 `json:"gopSize"`
+	GopSize int64 `json:"gopSize"`
 	// Max bitrate
 	MaxBitrate string `json:"maxBitrate"`
 	// Preferred hardware device
@@ -52,7 +52,7 @@ type AdminConfigFFmpegDto struct {
 	// Temporal AQ
 	TemporalAQ bool `json:"temporalAQ"`
 	// Threads
-	Threads int32 `json:"threads"`
+	Threads int64 `json:"threads"`
 	Tonemap ToneMapping `json:"tonemap"`
 	Transcode TranscodePolicy `json:"transcode"`
 	// Two pass
@@ -66,7 +66,7 @@ type _AdminConfigFFmpegDto AdminConfigFFmpegDto
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewAdminConfigFFmpegDto(accel TranscodeHWAccel, accelDecode bool, acceptedAudioCodecs []AudioCodec, acceptedContainers []VideoContainer, acceptedVideoCodecs []VideoCodec, bframes int32, cqMode CQMode, crf int32, gopSize int32, maxBitrate string, preferredHwDevice string, preset string, realtime AdminConfigFFmpegRealtimeDto, refs int32, targetAudioCodec AudioCodec, targetResolution string, targetVideoCodec VideoCodec, temporalAQ bool, threads int32, tonemap ToneMapping, transcode TranscodePolicy, twoPass bool) *AdminConfigFFmpegDto {
+func NewAdminConfigFFmpegDto(accel TranscodeHWAccel, accelDecode bool, acceptedAudioCodecs []AudioCodec, acceptedContainers []VideoContainer, acceptedVideoCodecs []VideoCodec, bframes int32, cqMode CQMode, crf int32, gopSize int64, maxBitrate string, preferredHwDevice string, preset string, realtime AdminConfigFFmpegRealtimeDto, refs int32, targetAudioCodec AudioCodec, targetResolution string, targetVideoCodec VideoCodec, temporalAQ bool, threads int64, tonemap ToneMapping, transcode TranscodePolicy, twoPass bool) *AdminConfigFFmpegDto {
 	this := AdminConfigFFmpegDto{}
 	this.Accel = accel
 	this.AccelDecode = accelDecode
@@ -294,9 +294,9 @@ func (o *AdminConfigFFmpegDto) SetCrf(v int32) {
 }
 
 // GetGopSize returns the GopSize field value
-func (o *AdminConfigFFmpegDto) GetGopSize() int32 {
+func (o *AdminConfigFFmpegDto) GetGopSize() int64 {
 	if o == nil {
-		var ret int32
+		var ret int64
 		return ret
 	}
 
@@ -305,7 +305,7 @@ func (o *AdminConfigFFmpegDto) GetGopSize() int32 {
 
 // GetGopSizeOk returns a tuple with the GopSize field value
 // and a boolean to check if the value has been set.
-func (o *AdminConfigFFmpegDto) GetGopSizeOk() (*int32, bool) {
+func (o *AdminConfigFFmpegDto) GetGopSizeOk() (*int64, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -313,7 +313,7 @@ func (o *AdminConfigFFmpegDto) GetGopSizeOk() (*int32, bool) {
 }
 
 // SetGopSize sets field value
-func (o *AdminConfigFFmpegDto) SetGopSize(v int32) {
+func (o *AdminConfigFFmpegDto) SetGopSize(v int64) {
 	o.GopSize = v
 }
 
@@ -534,9 +534,9 @@ func (o *AdminConfigFFmpegDto) SetTemporalAQ(v bool) {
 }
 
 // GetThreads returns the Threads field value
-func (o *AdminConfigFFmpegDto) GetThreads() int32 {
+func (o *AdminConfigFFmpegDto) GetThreads() int64 {
 	if o == nil {
-		var ret int32
+		var ret int64
 		return ret
 	}
 
@@ -545,7 +545,7 @@ func (o *AdminConfigFFmpegDto) GetThreads() int32 {
 
 // GetThreadsOk returns a tuple with the Threads field value
 // and a boolean to check if the value has been set.
-func (o *AdminConfigFFmpegDto) GetThreadsOk() (*int32, bool) {
+func (o *AdminConfigFFmpegDto) GetThreadsOk() (*int64, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -553,7 +553,7 @@ func (o *AdminConfigFFmpegDto) GetThreadsOk() (*int32, bool) {
 }
 
 // SetThreads sets field value
-func (o *AdminConfigFFmpegDto) SetThreads(v int32) {
+func (o *AdminConfigFFmpegDto) SetThreads(v int64) {
 	o.Threads = v
 }
 

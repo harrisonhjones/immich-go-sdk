@@ -4,14 +4,14 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**Days** | **int32** | Days | 
+**Days** | **int64** | Days | 
 **Enabled** | **bool** | Enabled | 
 
 ## Methods
 
 ### NewAdminConfigTrashDto
 
-`func NewAdminConfigTrashDto(days int32, enabled bool, ) *AdminConfigTrashDto`
+`func NewAdminConfigTrashDto(days int64, enabled bool, ) *AdminConfigTrashDto`
 
 NewAdminConfigTrashDto instantiates a new AdminConfigTrashDto object
 This constructor will assign default values to properties that have it defined,
@@ -28,20 +28,20 @@ but it doesn't guarantee that properties required by API are set
 
 ### GetDays
 
-`func (o *AdminConfigTrashDto) GetDays() int32`
+`func (o *AdminConfigTrashDto) GetDays() int64`
 
 GetDays returns the Days field if non-nil, zero value otherwise.
 
 ### GetDaysOk
 
-`func (o *AdminConfigTrashDto) GetDaysOk() (*int32, bool)`
+`func (o *AdminConfigTrashDto) GetDaysOk() (*int64, bool)`
 
 GetDaysOk returns a tuple with the Days field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetDays
 
-`func (o *AdminConfigTrashDto) SetDays(v int32)`
+`func (o *AdminConfigTrashDto) SetDays(v int64)`
 
 SetDays sets Days field to given value.
 

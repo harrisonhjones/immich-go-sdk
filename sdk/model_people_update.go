@@ -22,7 +22,7 @@ type PeopleUpdate struct {
 	// Whether people are enabled
 	Enabled *bool `json:"enabled,omitempty"`
 	// People face threshold
-	MinimumFaces *int32 `json:"minimumFaces,omitempty"`
+	MinimumFaces *int64 `json:"minimumFaces,omitempty"`
 	// Whether people appear in web sidebar
 	SidebarWeb *bool `json:"sidebarWeb,omitempty"`
 	UpdateStrategy *PersonUpdateStrategy `json:"updateStrategy,omitempty"`
@@ -81,9 +81,9 @@ func (o *PeopleUpdate) SetEnabled(v bool) {
 }
 
 // GetMinimumFaces returns the MinimumFaces field value if set, zero value otherwise.
-func (o *PeopleUpdate) GetMinimumFaces() int32 {
+func (o *PeopleUpdate) GetMinimumFaces() int64 {
 	if o == nil || IsNil(o.MinimumFaces) {
-		var ret int32
+		var ret int64
 		return ret
 	}
 	return *o.MinimumFaces
@@ -91,7 +91,7 @@ func (o *PeopleUpdate) GetMinimumFaces() int32 {
 
 // GetMinimumFacesOk returns a tuple with the MinimumFaces field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *PeopleUpdate) GetMinimumFacesOk() (*int32, bool) {
+func (o *PeopleUpdate) GetMinimumFacesOk() (*int64, bool) {
 	if o == nil || IsNil(o.MinimumFaces) {
 		return nil, false
 	}
@@ -107,8 +107,8 @@ func (o *PeopleUpdate) HasMinimumFaces() bool {
 	return false
 }
 
-// SetMinimumFaces gets a reference to the given int32 and assigns it to the MinimumFaces field.
-func (o *PeopleUpdate) SetMinimumFaces(v int32) {
+// SetMinimumFaces gets a reference to the given int64 and assigns it to the MinimumFaces field.
+func (o *PeopleUpdate) SetMinimumFaces(v int64) {
 	o.MinimumFaces = &v
 }
 

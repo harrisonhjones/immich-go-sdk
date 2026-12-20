@@ -5,7 +5,7 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **AlbumId** | Pointer to **string** | Album ID to download | [optional] 
-**ArchiveSize** | Pointer to **int32** | Archive size limit in bytes | [optional] 
+**ArchiveSize** | Pointer to **int64** | Archive size limit in bytes | [optional] 
 **AssetIds** | Pointer to **[]string** | Asset IDs to download | [optional] 
 **UserId** | Pointer to **string** | User ID to download assets from | [optional] 
 
@@ -55,20 +55,20 @@ HasAlbumId returns a boolean if a field has been set.
 
 ### GetArchiveSize
 
-`func (o *DownloadInfoDto) GetArchiveSize() int32`
+`func (o *DownloadInfoDto) GetArchiveSize() int64`
 
 GetArchiveSize returns the ArchiveSize field if non-nil, zero value otherwise.
 
 ### GetArchiveSizeOk
 
-`func (o *DownloadInfoDto) GetArchiveSizeOk() (*int32, bool)`
+`func (o *DownloadInfoDto) GetArchiveSizeOk() (*int64, bool)`
 
 GetArchiveSizeOk returns a tuple with the ArchiveSize field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetArchiveSize
 
-`func (o *DownloadInfoDto) SetArchiveSize(v int32)`
+`func (o *DownloadInfoDto) SetArchiveSize(v int64)`
 
 SetArchiveSize sets ArchiveSize field to given value.
 

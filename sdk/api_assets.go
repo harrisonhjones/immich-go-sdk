@@ -253,7 +253,7 @@ type AssetsAPI interface {
 	@param variantIndex
 	@return ApiGetMediaPlaylistRequest
 	*/
-	GetMediaPlaylist(ctx context.Context, id string, sessionId string, variantIndex int32) ApiGetMediaPlaylistRequest
+	GetMediaPlaylist(ctx context.Context, id string, sessionId string, variantIndex int64) ApiGetMediaPlaylistRequest
 
 	// GetMediaPlaylistExecute executes the request
 	//  @return string
@@ -271,7 +271,7 @@ type AssetsAPI interface {
 	@param variantIndex
 	@return ApiGetSegmentRequest
 	*/
-	GetSegment(ctx context.Context, filename string, id string, sessionId string, variantIndex int32) ApiGetSegmentRequest
+	GetSegment(ctx context.Context, filename string, id string, sessionId string, variantIndex int64) ApiGetSegmentRequest
 
 	// GetSegmentExecute executes the request
 	//  @return *os.File
@@ -2272,7 +2272,7 @@ type ApiGetMediaPlaylistRequest struct {
 	ApiService AssetsAPI
 	id string
 	sessionId string
-	variantIndex int32
+	variantIndex int64
 	key *string
 	slug *string
 	xImmichHlsPos *float32
@@ -2308,7 +2308,7 @@ Returns an HLS media playlist for one variant of the streaming session.
  @param variantIndex
  @return ApiGetMediaPlaylistRequest
 */
-func (a *AssetsAPIService) GetMediaPlaylist(ctx context.Context, id string, sessionId string, variantIndex int32) ApiGetMediaPlaylistRequest {
+func (a *AssetsAPIService) GetMediaPlaylist(ctx context.Context, id string, sessionId string, variantIndex int64) ApiGetMediaPlaylistRequest {
 	return ApiGetMediaPlaylistRequest{
 		ApiService: a,
 		ctx: ctx,
@@ -2344,7 +2344,7 @@ func (a *AssetsAPIService) GetMediaPlaylistExecute(r ApiGetMediaPlaylistRequest)
 	if r.variantIndex < 0 {
 		return localVarReturnValue, nil, reportError("variantIndex must be greater than 0")
 	}
-	if r.variantIndex > 2147483647 {
+	if r.variantIndex > 9007199254740991 {
 		return localVarReturnValue, nil, reportError("variantIndex must be less than 9007199254740991")
 	}
 
@@ -2431,10 +2431,10 @@ type ApiGetSegmentRequest struct {
 	filename string
 	id string
 	sessionId string
-	variantIndex int32
+	variantIndex int64
 	key *string
 	slug *string
-	xImmichHlsMsn *int32
+	xImmichHlsMsn *int64
 }
 
 func (r ApiGetSegmentRequest) Key(key string) ApiGetSegmentRequest {
@@ -2447,7 +2447,7 @@ func (r ApiGetSegmentRequest) Slug(slug string) ApiGetSegmentRequest {
 	return r
 }
 
-func (r ApiGetSegmentRequest) XImmichHlsMsn(xImmichHlsMsn int32) ApiGetSegmentRequest {
+func (r ApiGetSegmentRequest) XImmichHlsMsn(xImmichHlsMsn int64) ApiGetSegmentRequest {
 	r.xImmichHlsMsn = &xImmichHlsMsn
 	return r
 }
@@ -2468,7 +2468,7 @@ Streams an HLS init segment (init.mp4) or media segment (seg_N.m4s).
  @param variantIndex
  @return ApiGetSegmentRequest
 */
-func (a *AssetsAPIService) GetSegment(ctx context.Context, filename string, id string, sessionId string, variantIndex int32) ApiGetSegmentRequest {
+func (a *AssetsAPIService) GetSegment(ctx context.Context, filename string, id string, sessionId string, variantIndex int64) ApiGetSegmentRequest {
 	return ApiGetSegmentRequest{
 		ApiService: a,
 		ctx: ctx,
@@ -2506,7 +2506,7 @@ func (a *AssetsAPIService) GetSegmentExecute(r ApiGetSegmentRequest) (*os.File, 
 	if r.variantIndex < 0 {
 		return localVarReturnValue, nil, reportError("variantIndex must be greater than 0")
 	}
-	if r.variantIndex > 2147483647 {
+	if r.variantIndex > 9007199254740991 {
 		return localVarReturnValue, nil, reportError("variantIndex must be less than 9007199254740991")
 	}
 
@@ -3443,7 +3443,7 @@ type ApiUploadAssetRequest struct {
 	key *string
 	slug *string
 	xImmichChecksum *string
-	duration *int32
+	duration *int64
 	filename *string
 	isFavorite *bool
 	livePhotoVideoId *string
@@ -3487,7 +3487,7 @@ func (r ApiUploadAssetRequest) XImmichChecksum(xImmichChecksum string) ApiUpload
 }
 
 // Duration in milliseconds (for videos)
-func (r ApiUploadAssetRequest) Duration(duration int32) ApiUploadAssetRequest {
+func (r ApiUploadAssetRequest) Duration(duration int64) ApiUploadAssetRequest {
 	r.duration = &duration
 	return r
 }

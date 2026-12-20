@@ -7,13 +7,13 @@ Name | Type | Description | Notes
 **Data** | **map[string]interface{}** | Job data payload | 
 **Id** | Pointer to **string** | Job ID | [optional] 
 **Name** | [**JobName**](JobName.md) |  | 
-**Timestamp** | **int32** | Job creation timestamp | 
+**Timestamp** | **int64** | Job creation timestamp | 
 
 ## Methods
 
 ### NewQueueJobResponseDto
 
-`func NewQueueJobResponseDto(data map[string]*interface{}, name JobName, timestamp int32, ) *QueueJobResponseDto`
+`func NewQueueJobResponseDto(data map[string]*interface{}, name JobName, timestamp int64, ) *QueueJobResponseDto`
 
 NewQueueJobResponseDto instantiates a new QueueJobResponseDto object
 This constructor will assign default values to properties that have it defined,
@@ -95,20 +95,20 @@ SetName sets Name field to given value.
 
 ### GetTimestamp
 
-`func (o *QueueJobResponseDto) GetTimestamp() int32`
+`func (o *QueueJobResponseDto) GetTimestamp() int64`
 
 GetTimestamp returns the Timestamp field if non-nil, zero value otherwise.
 
 ### GetTimestampOk
 
-`func (o *QueueJobResponseDto) GetTimestampOk() (*int32, bool)`
+`func (o *QueueJobResponseDto) GetTimestampOk() (*int64, bool)`
 
 GetTimestampOk returns a tuple with the Timestamp field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetTimestamp
 
-`func (o *QueueJobResponseDto) SetTimestamp(v int32)`
+`func (o *QueueJobResponseDto) SetTimestamp(v int64)`
 
 SetTimestamp sets Timestamp field to given value.
 

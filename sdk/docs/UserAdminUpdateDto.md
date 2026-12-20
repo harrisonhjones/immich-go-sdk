@@ -10,7 +10,7 @@ Name | Type | Description | Notes
 **Name** | Pointer to **NullableString** | User name | [optional] 
 **Password** | Pointer to **string** | User password | [optional] 
 **PinCode** | Pointer to **NullableString** | PIN code | [optional] 
-**QuotaSizeInBytes** | Pointer to **NullableInt32** | Storage quota in bytes | [optional] 
+**QuotaSizeInBytes** | Pointer to **NullableInt64** | Storage quota in bytes | [optional] 
 **ShouldChangePassword** | Pointer to **bool** | Require password change on next login | [optional] 
 **StorageLabel** | Pointer to **NullableString** | Storage label | [optional] 
 
@@ -215,20 +215,20 @@ HasPinCode returns a boolean if a field has been set.
 UnsetPinCode ensures that no value is present for PinCode, not even an explicit nil
 ### GetQuotaSizeInBytes
 
-`func (o *UserAdminUpdateDto) GetQuotaSizeInBytes() int32`
+`func (o *UserAdminUpdateDto) GetQuotaSizeInBytes() int64`
 
 GetQuotaSizeInBytes returns the QuotaSizeInBytes field if non-nil, zero value otherwise.
 
 ### GetQuotaSizeInBytesOk
 
-`func (o *UserAdminUpdateDto) GetQuotaSizeInBytesOk() (*int32, bool)`
+`func (o *UserAdminUpdateDto) GetQuotaSizeInBytesOk() (*int64, bool)`
 
 GetQuotaSizeInBytesOk returns a tuple with the QuotaSizeInBytes field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetQuotaSizeInBytes
 
-`func (o *UserAdminUpdateDto) SetQuotaSizeInBytes(v int32)`
+`func (o *UserAdminUpdateDto) SetQuotaSizeInBytes(v int64)`
 
 SetQuotaSizeInBytes sets QuotaSizeInBytes field to given value.
 

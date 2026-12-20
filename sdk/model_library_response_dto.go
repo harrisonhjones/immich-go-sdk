@@ -22,7 +22,7 @@ var _ MappedNullable = &LibraryResponseDto{}
 // LibraryResponseDto struct for LibraryResponseDto
 type LibraryResponseDto struct {
 	// Number of assets
-	AssetCount int32 `json:"assetCount"`
+	AssetCount int64 `json:"assetCount"`
 	// Creation date
 	CreatedAt time.Time `json:"createdAt" validate:"regexp=^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"`
 	// Exclusion patterns
@@ -48,7 +48,7 @@ type _LibraryResponseDto LibraryResponseDto
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewLibraryResponseDto(assetCount int32, createdAt time.Time, exclusionPatterns []string, id string, importPaths []string, name string, ownerId string, refreshedAt NullableTime, updatedAt time.Time) *LibraryResponseDto {
+func NewLibraryResponseDto(assetCount int64, createdAt time.Time, exclusionPatterns []string, id string, importPaths []string, name string, ownerId string, refreshedAt NullableTime, updatedAt time.Time) *LibraryResponseDto {
 	this := LibraryResponseDto{}
 	this.AssetCount = assetCount
 	this.CreatedAt = createdAt
@@ -71,9 +71,9 @@ func NewLibraryResponseDtoWithDefaults() *LibraryResponseDto {
 }
 
 // GetAssetCount returns the AssetCount field value
-func (o *LibraryResponseDto) GetAssetCount() int32 {
+func (o *LibraryResponseDto) GetAssetCount() int64 {
 	if o == nil {
-		var ret int32
+		var ret int64
 		return ret
 	}
 
@@ -82,7 +82,7 @@ func (o *LibraryResponseDto) GetAssetCount() int32 {
 
 // GetAssetCountOk returns a tuple with the AssetCount field value
 // and a boolean to check if the value has been set.
-func (o *LibraryResponseDto) GetAssetCountOk() (*int32, bool) {
+func (o *LibraryResponseDto) GetAssetCountOk() (*int64, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -90,7 +90,7 @@ func (o *LibraryResponseDto) GetAssetCountOk() (*int32, bool) {
 }
 
 // SetAssetCount sets field value
-func (o *LibraryResponseDto) SetAssetCount(v int32) {
+func (o *LibraryResponseDto) SetAssetCount(v int64) {
 	o.AssetCount = v
 }
 

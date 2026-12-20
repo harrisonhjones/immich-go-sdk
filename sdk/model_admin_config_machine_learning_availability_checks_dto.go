@@ -22,8 +22,8 @@ var _ MappedNullable = &AdminConfigMachineLearningAvailabilityChecksDto{}
 type AdminConfigMachineLearningAvailabilityChecksDto struct {
 	// Enabled
 	Enabled bool `json:"enabled"`
-	Interval int32 `json:"interval"`
-	Timeout int32 `json:"timeout"`
+	Interval int64 `json:"interval"`
+	Timeout int64 `json:"timeout"`
 	AdditionalProperties map[string]interface{}
 }
 
@@ -33,7 +33,7 @@ type _AdminConfigMachineLearningAvailabilityChecksDto AdminConfigMachineLearning
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewAdminConfigMachineLearningAvailabilityChecksDto(enabled bool, interval int32, timeout int32) *AdminConfigMachineLearningAvailabilityChecksDto {
+func NewAdminConfigMachineLearningAvailabilityChecksDto(enabled bool, interval int64, timeout int64) *AdminConfigMachineLearningAvailabilityChecksDto {
 	this := AdminConfigMachineLearningAvailabilityChecksDto{}
 	this.Enabled = enabled
 	this.Interval = interval
@@ -74,9 +74,9 @@ func (o *AdminConfigMachineLearningAvailabilityChecksDto) SetEnabled(v bool) {
 }
 
 // GetInterval returns the Interval field value
-func (o *AdminConfigMachineLearningAvailabilityChecksDto) GetInterval() int32 {
+func (o *AdminConfigMachineLearningAvailabilityChecksDto) GetInterval() int64 {
 	if o == nil {
-		var ret int32
+		var ret int64
 		return ret
 	}
 
@@ -85,7 +85,7 @@ func (o *AdminConfigMachineLearningAvailabilityChecksDto) GetInterval() int32 {
 
 // GetIntervalOk returns a tuple with the Interval field value
 // and a boolean to check if the value has been set.
-func (o *AdminConfigMachineLearningAvailabilityChecksDto) GetIntervalOk() (*int32, bool) {
+func (o *AdminConfigMachineLearningAvailabilityChecksDto) GetIntervalOk() (*int64, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -93,14 +93,14 @@ func (o *AdminConfigMachineLearningAvailabilityChecksDto) GetIntervalOk() (*int3
 }
 
 // SetInterval sets field value
-func (o *AdminConfigMachineLearningAvailabilityChecksDto) SetInterval(v int32) {
+func (o *AdminConfigMachineLearningAvailabilityChecksDto) SetInterval(v int64) {
 	o.Interval = v
 }
 
 // GetTimeout returns the Timeout field value
-func (o *AdminConfigMachineLearningAvailabilityChecksDto) GetTimeout() int32 {
+func (o *AdminConfigMachineLearningAvailabilityChecksDto) GetTimeout() int64 {
 	if o == nil {
-		var ret int32
+		var ret int64
 		return ret
 	}
 
@@ -109,7 +109,7 @@ func (o *AdminConfigMachineLearningAvailabilityChecksDto) GetTimeout() int32 {
 
 // GetTimeoutOk returns a tuple with the Timeout field value
 // and a boolean to check if the value has been set.
-func (o *AdminConfigMachineLearningAvailabilityChecksDto) GetTimeoutOk() (*int32, bool) {
+func (o *AdminConfigMachineLearningAvailabilityChecksDto) GetTimeoutOk() (*int64, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -117,7 +117,7 @@ func (o *AdminConfigMachineLearningAvailabilityChecksDto) GetTimeoutOk() (*int32
 }
 
 // SetTimeout sets field value
-func (o *AdminConfigMachineLearningAvailabilityChecksDto) SetTimeout(v int32) {
+func (o *AdminConfigMachineLearningAvailabilityChecksDto) SetTimeout(v int64) {
 	o.Timeout = v
 }
 

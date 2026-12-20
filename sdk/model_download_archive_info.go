@@ -23,7 +23,7 @@ type DownloadArchiveInfo struct {
 	// Asset IDs in this archive
 	AssetIds []string `json:"assetIds"`
 	// Archive size in bytes
-	Size int32 `json:"size"`
+	Size int64 `json:"size"`
 	AdditionalProperties map[string]interface{}
 }
 
@@ -33,7 +33,7 @@ type _DownloadArchiveInfo DownloadArchiveInfo
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewDownloadArchiveInfo(assetIds []string, size int32) *DownloadArchiveInfo {
+func NewDownloadArchiveInfo(assetIds []string, size int64) *DownloadArchiveInfo {
 	this := DownloadArchiveInfo{}
 	this.AssetIds = assetIds
 	this.Size = size
@@ -73,9 +73,9 @@ func (o *DownloadArchiveInfo) SetAssetIds(v []string) {
 }
 
 // GetSize returns the Size field value
-func (o *DownloadArchiveInfo) GetSize() int32 {
+func (o *DownloadArchiveInfo) GetSize() int64 {
 	if o == nil {
-		var ret int32
+		var ret int64
 		return ret
 	}
 
@@ -84,7 +84,7 @@ func (o *DownloadArchiveInfo) GetSize() int32 {
 
 // GetSizeOk returns a tuple with the Size field value
 // and a boolean to check if the value has been set.
-func (o *DownloadArchiveInfo) GetSizeOk() (*int32, bool) {
+func (o *DownloadArchiveInfo) GetSizeOk() (*int64, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -92,7 +92,7 @@ func (o *DownloadArchiveInfo) GetSizeOk() (*int32, bool) {
 }
 
 // SetSize sets field value
-func (o *DownloadArchiveInfo) SetSize(v int32) {
+func (o *DownloadArchiveInfo) SetSize(v int64) {
 	o.Size = v
 }
 

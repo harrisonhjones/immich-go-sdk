@@ -248,7 +248,7 @@ func main() {
 	isFavorite := true // bool | Filter by favorite status (optional)
 	isHidden := true // bool | Filter by hidden status (optional)
 	name := "name_example" // string | Filter by person name (optional)
-	page := int32(56) // int32 | Page number for pagination (optional) (default to 1)
+	page := int64(789) // int64 | Page number for pagination (optional) (default to 1)
 	sharedById := "38400000-8cf0-11bd-b23e-10b96e4ef00d" // string | Only include people to which the user gave access (optional)
 	sharedWithId := "38400000-8cf0-11bd-b23e-10b96e4ef00d" // string | Only include people to which the user was given access (optional)
 	size := int32(56) // int32 | Number of items per page (optional) (default to 500)
@@ -282,7 +282,7 @@ Name | Type | Description  | Notes
  **isFavorite** | **bool** | Filter by favorite status | 
  **isHidden** | **bool** | Filter by hidden status | 
  **name** | **string** | Filter by person name | 
- **page** | **int32** | Page number for pagination | [default to 1]
+ **page** | **int64** | Page number for pagination | [default to 1]
  **sharedById** | **string** | Only include people to which the user gave access | 
  **sharedWithId** | **string** | Only include people to which the user was given access | 
  **size** | **int32** | Number of items per page | [default to 500]

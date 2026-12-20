@@ -21,7 +21,7 @@ var _ MappedNullable = &TimeBucketsResponseDto{}
 // TimeBucketsResponseDto struct for TimeBucketsResponseDto
 type TimeBucketsResponseDto struct {
 	// Number of assets in this time bucket
-	Count int32 `json:"count"`
+	Count int64 `json:"count"`
 	// Time bucket identifier in YYYY-MM-DD format representing the start of the time period
 	TimeBucket string `json:"timeBucket"`
 	AdditionalProperties map[string]interface{}
@@ -33,7 +33,7 @@ type _TimeBucketsResponseDto TimeBucketsResponseDto
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewTimeBucketsResponseDto(count int32, timeBucket string) *TimeBucketsResponseDto {
+func NewTimeBucketsResponseDto(count int64, timeBucket string) *TimeBucketsResponseDto {
 	this := TimeBucketsResponseDto{}
 	this.Count = count
 	this.TimeBucket = timeBucket
@@ -49,9 +49,9 @@ func NewTimeBucketsResponseDtoWithDefaults() *TimeBucketsResponseDto {
 }
 
 // GetCount returns the Count field value
-func (o *TimeBucketsResponseDto) GetCount() int32 {
+func (o *TimeBucketsResponseDto) GetCount() int64 {
 	if o == nil {
-		var ret int32
+		var ret int64
 		return ret
 	}
 
@@ -60,7 +60,7 @@ func (o *TimeBucketsResponseDto) GetCount() int32 {
 
 // GetCountOk returns a tuple with the Count field value
 // and a boolean to check if the value has been set.
-func (o *TimeBucketsResponseDto) GetCountOk() (*int32, bool) {
+func (o *TimeBucketsResponseDto) GetCountOk() (*int64, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -68,7 +68,7 @@ func (o *TimeBucketsResponseDto) GetCountOk() (*int32, bool) {
 }
 
 // SetCount sets field value
-func (o *TimeBucketsResponseDto) SetCount(v int32) {
+func (o *TimeBucketsResponseDto) SetCount(v int64) {
 	o.Count = v
 }
 

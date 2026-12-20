@@ -4,7 +4,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**ArchiveSize** | Pointer to **int32** | Maximum archive size in bytes | [optional] 
+**ArchiveSize** | Pointer to **int64** | Maximum archive size in bytes | [optional] 
 **IncludeEmbeddedVideos** | Pointer to **bool** | Whether to include embedded videos in downloads | [optional] 
 
 ## Methods
@@ -28,20 +28,20 @@ but it doesn't guarantee that properties required by API are set
 
 ### GetArchiveSize
 
-`func (o *DownloadUpdate) GetArchiveSize() int32`
+`func (o *DownloadUpdate) GetArchiveSize() int64`
 
 GetArchiveSize returns the ArchiveSize field if non-nil, zero value otherwise.
 
 ### GetArchiveSizeOk
 
-`func (o *DownloadUpdate) GetArchiveSizeOk() (*int32, bool)`
+`func (o *DownloadUpdate) GetArchiveSizeOk() (*int64, bool)`
 
 GetArchiveSizeOk returns a tuple with the ArchiveSize field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetArchiveSize
 
-`func (o *DownloadUpdate) SetArchiveSize(v int32)`
+`func (o *DownloadUpdate) SetArchiveSize(v int64)`
 
 SetArchiveSize sets ArchiveSize field to given value.
 

@@ -26,7 +26,7 @@ type QueueJobResponseDto struct {
 	Id *string `json:"id,omitempty"`
 	Name JobName `json:"name"`
 	// Job creation timestamp
-	Timestamp int32 `json:"timestamp"`
+	Timestamp int64 `json:"timestamp"`
 	AdditionalProperties map[string]interface{}
 }
 
@@ -36,7 +36,7 @@ type _QueueJobResponseDto QueueJobResponseDto
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewQueueJobResponseDto(data map[string]*interface{}, name JobName, timestamp int32) *QueueJobResponseDto {
+func NewQueueJobResponseDto(data map[string]*interface{}, name JobName, timestamp int64) *QueueJobResponseDto {
 	this := QueueJobResponseDto{}
 	this.Data = data
 	this.Name = name
@@ -133,9 +133,9 @@ func (o *QueueJobResponseDto) SetName(v JobName) {
 }
 
 // GetTimestamp returns the Timestamp field value
-func (o *QueueJobResponseDto) GetTimestamp() int32 {
+func (o *QueueJobResponseDto) GetTimestamp() int64 {
 	if o == nil {
-		var ret int32
+		var ret int64
 		return ret
 	}
 
@@ -144,7 +144,7 @@ func (o *QueueJobResponseDto) GetTimestamp() int32 {
 
 // GetTimestampOk returns a tuple with the Timestamp field value
 // and a boolean to check if the value has been set.
-func (o *QueueJobResponseDto) GetTimestampOk() (*int32, bool) {
+func (o *QueueJobResponseDto) GetTimestampOk() (*int64, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -152,7 +152,7 @@ func (o *QueueJobResponseDto) GetTimestampOk() (*int32, bool) {
 }
 
 // SetTimestamp sets field value
-func (o *QueueJobResponseDto) SetTimestamp(v int32) {
+func (o *QueueJobResponseDto) SetTimestamp(v int64) {
 	o.Timestamp = v
 }
 

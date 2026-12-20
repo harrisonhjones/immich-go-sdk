@@ -44,9 +44,9 @@ type UserAdminResponseDto struct {
 	// Profile image path
 	ProfileImagePath NullableString `json:"profileImagePath"`
 	// Storage quota in bytes
-	QuotaSizeInBytes NullableInt32 `json:"quotaSizeInBytes"`
+	QuotaSizeInBytes NullableInt64 `json:"quotaSizeInBytes"`
 	// Storage usage in bytes
-	QuotaUsageInBytes NullableInt32 `json:"quotaUsageInBytes"`
+	QuotaUsageInBytes NullableInt64 `json:"quotaUsageInBytes"`
 	// Require password change on next login
 	ShouldChangePassword bool `json:"shouldChangePassword"`
 	Status UserStatus `json:"status"`
@@ -63,7 +63,7 @@ type _UserAdminResponseDto UserAdminResponseDto
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewUserAdminResponseDto(avatarColor UserAvatarColor, clusterGroupId string, createdAt time.Time, deletedAt NullableTime, email string, id string, isAdmin bool, license NullableUserLicense, name NullableString, oauthId NullableString, profileChangedAt time.Time, profileImagePath NullableString, quotaSizeInBytes NullableInt32, quotaUsageInBytes NullableInt32, shouldChangePassword bool, status UserStatus, storageLabel NullableString, updatedAt time.Time) *UserAdminResponseDto {
+func NewUserAdminResponseDto(avatarColor UserAvatarColor, clusterGroupId string, createdAt time.Time, deletedAt NullableTime, email string, id string, isAdmin bool, license NullableUserLicense, name NullableString, oauthId NullableString, profileChangedAt time.Time, profileImagePath NullableString, quotaSizeInBytes NullableInt64, quotaUsageInBytes NullableInt64, shouldChangePassword bool, status UserStatus, storageLabel NullableString, updatedAt time.Time) *UserAdminResponseDto {
 	this := UserAdminResponseDto{}
 	this.AvatarColor = avatarColor
 	this.ClusterGroupId = clusterGroupId
@@ -393,10 +393,10 @@ func (o *UserAdminResponseDto) SetProfileImagePath(v string) {
 }
 
 // GetQuotaSizeInBytes returns the QuotaSizeInBytes field value
-// If the value is explicit nil, the zero value for int32 will be returned
-func (o *UserAdminResponseDto) GetQuotaSizeInBytes() int32 {
+// If the value is explicit nil, the zero value for int64 will be returned
+func (o *UserAdminResponseDto) GetQuotaSizeInBytes() int64 {
 	if o == nil || o.QuotaSizeInBytes.Get() == nil {
-		var ret int32
+		var ret int64
 		return ret
 	}
 
@@ -406,7 +406,7 @@ func (o *UserAdminResponseDto) GetQuotaSizeInBytes() int32 {
 // GetQuotaSizeInBytesOk returns a tuple with the QuotaSizeInBytes field value
 // and a boolean to check if the value has been set.
 // NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *UserAdminResponseDto) GetQuotaSizeInBytesOk() (*int32, bool) {
+func (o *UserAdminResponseDto) GetQuotaSizeInBytesOk() (*int64, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -414,15 +414,15 @@ func (o *UserAdminResponseDto) GetQuotaSizeInBytesOk() (*int32, bool) {
 }
 
 // SetQuotaSizeInBytes sets field value
-func (o *UserAdminResponseDto) SetQuotaSizeInBytes(v int32) {
+func (o *UserAdminResponseDto) SetQuotaSizeInBytes(v int64) {
 	o.QuotaSizeInBytes.Set(&v)
 }
 
 // GetQuotaUsageInBytes returns the QuotaUsageInBytes field value
-// If the value is explicit nil, the zero value for int32 will be returned
-func (o *UserAdminResponseDto) GetQuotaUsageInBytes() int32 {
+// If the value is explicit nil, the zero value for int64 will be returned
+func (o *UserAdminResponseDto) GetQuotaUsageInBytes() int64 {
 	if o == nil || o.QuotaUsageInBytes.Get() == nil {
-		var ret int32
+		var ret int64
 		return ret
 	}
 
@@ -432,7 +432,7 @@ func (o *UserAdminResponseDto) GetQuotaUsageInBytes() int32 {
 // GetQuotaUsageInBytesOk returns a tuple with the QuotaUsageInBytes field value
 // and a boolean to check if the value has been set.
 // NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *UserAdminResponseDto) GetQuotaUsageInBytesOk() (*int32, bool) {
+func (o *UserAdminResponseDto) GetQuotaUsageInBytesOk() (*int64, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -440,7 +440,7 @@ func (o *UserAdminResponseDto) GetQuotaUsageInBytesOk() (*int32, bool) {
 }
 
 // SetQuotaUsageInBytes sets field value
-func (o *UserAdminResponseDto) SetQuotaUsageInBytes(v int32) {
+func (o *UserAdminResponseDto) SetQuotaUsageInBytes(v int64) {
 	o.QuotaUsageInBytes.Set(&v)
 }
 

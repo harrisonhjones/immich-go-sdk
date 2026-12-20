@@ -21,7 +21,7 @@ var _ MappedNullable = &UserConfigGeneratedImageDto{}
 // UserConfigGeneratedImageDto struct for UserConfigGeneratedImageDto
 type UserConfigGeneratedImageDto struct {
 	// Size
-	Size int32 `json:"size"`
+	Size int64 `json:"size"`
 	AdditionalProperties map[string]interface{}
 }
 
@@ -31,7 +31,7 @@ type _UserConfigGeneratedImageDto UserConfigGeneratedImageDto
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewUserConfigGeneratedImageDto(size int32) *UserConfigGeneratedImageDto {
+func NewUserConfigGeneratedImageDto(size int64) *UserConfigGeneratedImageDto {
 	this := UserConfigGeneratedImageDto{}
 	this.Size = size
 	return &this
@@ -46,9 +46,9 @@ func NewUserConfigGeneratedImageDtoWithDefaults() *UserConfigGeneratedImageDto {
 }
 
 // GetSize returns the Size field value
-func (o *UserConfigGeneratedImageDto) GetSize() int32 {
+func (o *UserConfigGeneratedImageDto) GetSize() int64 {
 	if o == nil {
-		var ret int32
+		var ret int64
 		return ret
 	}
 
@@ -57,7 +57,7 @@ func (o *UserConfigGeneratedImageDto) GetSize() int32 {
 
 // GetSizeOk returns a tuple with the Size field value
 // and a boolean to check if the value has been set.
-func (o *UserConfigGeneratedImageDto) GetSizeOk() (*int32, bool) {
+func (o *UserConfigGeneratedImageDto) GetSizeOk() (*int64, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -65,7 +65,7 @@ func (o *UserConfigGeneratedImageDto) GetSizeOk() (*int32, bool) {
 }
 
 // SetSize sets field value
-func (o *UserConfigGeneratedImageDto) SetSize(v int32) {
+func (o *UserConfigGeneratedImageDto) SetSize(v int64) {
 	o.Size = v
 }
 

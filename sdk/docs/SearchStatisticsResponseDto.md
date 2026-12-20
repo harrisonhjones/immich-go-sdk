@@ -4,13 +4,13 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**Total** | **int32** | Total number of matching assets | 
+**Total** | **int64** | Total number of matching assets | 
 
 ## Methods
 
 ### NewSearchStatisticsResponseDto
 
-`func NewSearchStatisticsResponseDto(total int32, ) *SearchStatisticsResponseDto`
+`func NewSearchStatisticsResponseDto(total int64, ) *SearchStatisticsResponseDto`
 
 NewSearchStatisticsResponseDto instantiates a new SearchStatisticsResponseDto object
 This constructor will assign default values to properties that have it defined,
@@ -27,20 +27,20 @@ but it doesn't guarantee that properties required by API are set
 
 ### GetTotal
 
-`func (o *SearchStatisticsResponseDto) GetTotal() int32`
+`func (o *SearchStatisticsResponseDto) GetTotal() int64`
 
 GetTotal returns the Total field if non-nil, zero value otherwise.
 
 ### GetTotalOk
 
-`func (o *SearchStatisticsResponseDto) GetTotalOk() (*int32, bool)`
+`func (o *SearchStatisticsResponseDto) GetTotalOk() (*int64, bool)`
 
 GetTotalOk returns a tuple with the Total field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetTotal
 
-`func (o *SearchStatisticsResponseDto) SetTotal(v int32)`
+`func (o *SearchStatisticsResponseDto) SetTotal(v int64)`
 
 SetTotal sets Total field to given value.
 

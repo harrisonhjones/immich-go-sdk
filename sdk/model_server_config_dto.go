@@ -35,7 +35,7 @@ type ServerConfigDto struct {
 	// Map light style URL
 	MapLightStyleUrl string `json:"mapLightStyleUrl"`
 	// People min faces server default
-	MinFaces int32 `json:"minFaces"`
+	MinFaces int64 `json:"minFaces"`
 	// OAuth account management URL
 	OauthAccountManagementUrl *string `json:"oauthAccountManagementUrl,omitempty"`
 	// OAuth button text
@@ -43,9 +43,9 @@ type ServerConfigDto struct {
 	// Whether public user registration is enabled
 	PublicUsers bool `json:"publicUsers"`
 	// Number of days before trashed assets are permanently deleted
-	TrashDays int32 `json:"trashDays"`
+	TrashDays int64 `json:"trashDays"`
 	// Delay in days before deleted users are permanently removed
-	UserDeleteDelay int32 `json:"userDeleteDelay"`
+	UserDeleteDelay int64 `json:"userDeleteDelay"`
 	AdditionalProperties map[string]interface{}
 }
 
@@ -55,7 +55,7 @@ type _ServerConfigDto ServerConfigDto
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewServerConfigDto(externalDomain string, isInitialized bool, isOnboarded bool, loginPageMessage string, maintenanceMode bool, mapDarkStyleUrl string, mapLightStyleUrl string, minFaces int32, oauthButtonText string, publicUsers bool, trashDays int32, userDeleteDelay int32) *ServerConfigDto {
+func NewServerConfigDto(externalDomain string, isInitialized bool, isOnboarded bool, loginPageMessage string, maintenanceMode bool, mapDarkStyleUrl string, mapLightStyleUrl string, minFaces int64, oauthButtonText string, publicUsers bool, trashDays int64, userDeleteDelay int64) *ServerConfigDto {
 	this := ServerConfigDto{}
 	this.ExternalDomain = externalDomain
 	this.IsInitialized = isInitialized
@@ -253,9 +253,9 @@ func (o *ServerConfigDto) SetMapLightStyleUrl(v string) {
 }
 
 // GetMinFaces returns the MinFaces field value
-func (o *ServerConfigDto) GetMinFaces() int32 {
+func (o *ServerConfigDto) GetMinFaces() int64 {
 	if o == nil {
-		var ret int32
+		var ret int64
 		return ret
 	}
 
@@ -264,7 +264,7 @@ func (o *ServerConfigDto) GetMinFaces() int32 {
 
 // GetMinFacesOk returns a tuple with the MinFaces field value
 // and a boolean to check if the value has been set.
-func (o *ServerConfigDto) GetMinFacesOk() (*int32, bool) {
+func (o *ServerConfigDto) GetMinFacesOk() (*int64, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -272,7 +272,7 @@ func (o *ServerConfigDto) GetMinFacesOk() (*int32, bool) {
 }
 
 // SetMinFaces sets field value
-func (o *ServerConfigDto) SetMinFaces(v int32) {
+func (o *ServerConfigDto) SetMinFaces(v int64) {
 	o.MinFaces = v
 }
 
@@ -357,9 +357,9 @@ func (o *ServerConfigDto) SetPublicUsers(v bool) {
 }
 
 // GetTrashDays returns the TrashDays field value
-func (o *ServerConfigDto) GetTrashDays() int32 {
+func (o *ServerConfigDto) GetTrashDays() int64 {
 	if o == nil {
-		var ret int32
+		var ret int64
 		return ret
 	}
 
@@ -368,7 +368,7 @@ func (o *ServerConfigDto) GetTrashDays() int32 {
 
 // GetTrashDaysOk returns a tuple with the TrashDays field value
 // and a boolean to check if the value has been set.
-func (o *ServerConfigDto) GetTrashDaysOk() (*int32, bool) {
+func (o *ServerConfigDto) GetTrashDaysOk() (*int64, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -376,14 +376,14 @@ func (o *ServerConfigDto) GetTrashDaysOk() (*int32, bool) {
 }
 
 // SetTrashDays sets field value
-func (o *ServerConfigDto) SetTrashDays(v int32) {
+func (o *ServerConfigDto) SetTrashDays(v int64) {
 	o.TrashDays = v
 }
 
 // GetUserDeleteDelay returns the UserDeleteDelay field value
-func (o *ServerConfigDto) GetUserDeleteDelay() int32 {
+func (o *ServerConfigDto) GetUserDeleteDelay() int64 {
 	if o == nil {
-		var ret int32
+		var ret int64
 		return ret
 	}
 
@@ -392,7 +392,7 @@ func (o *ServerConfigDto) GetUserDeleteDelay() int32 {
 
 // GetUserDeleteDelayOk returns a tuple with the UserDeleteDelay field value
 // and a boolean to check if the value has been set.
-func (o *ServerConfigDto) GetUserDeleteDelayOk() (*int32, bool) {
+func (o *ServerConfigDto) GetUserDeleteDelayOk() (*int64, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -400,7 +400,7 @@ func (o *ServerConfigDto) GetUserDeleteDelayOk() (*int32, bool) {
 }
 
 // SetUserDeleteDelay sets field value
-func (o *ServerConfigDto) SetUserDeleteDelay(v int32) {
+func (o *ServerConfigDto) SetUserDeleteDelay(v int64) {
 	o.UserDeleteDelay = v
 }
 

@@ -313,7 +313,7 @@ import (
 func main() {
 	id := "38400000-8cf0-11bd-b23e-10b96e4ef00d" // string | 
 	before := time.Now() // time.Time | Filter by runs before a date/time (optional)
-	limit := int32(56) // int32 | Maximum number of logs (optional) (default to 50)
+	limit := int64(789) // int64 | Maximum number of logs (optional) (default to 50)
 	result := openapiclient.WorkflowResult("completed") // WorkflowResult | Filter by run result (optional)
 
 	configuration := openapiclient.NewConfiguration()
@@ -345,7 +345,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
  **before** | **time.Time** | Filter by runs before a date/time | 
- **limit** | **int32** | Maximum number of logs | [default to 50]
+ **limit** | **int64** | Maximum number of logs | [default to 50]
  **result** | [**WorkflowResult**](WorkflowResult.md) | Filter by run result | 
 
 ### Return type

@@ -6,7 +6,7 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **DeviceOS** | Pointer to **NullableString** | Device OS | [optional] 
 **DeviceType** | Pointer to **NullableString** | Device type | [optional] 
-**Duration** | Pointer to **int32** | Session duration in seconds | [optional] 
+**Duration** | Pointer to **int64** | Session duration in seconds | [optional] 
 
 ## Methods
 
@@ -99,20 +99,20 @@ HasDeviceType returns a boolean if a field has been set.
 UnsetDeviceType ensures that no value is present for DeviceType, not even an explicit nil
 ### GetDuration
 
-`func (o *SessionCreateDto) GetDuration() int32`
+`func (o *SessionCreateDto) GetDuration() int64`
 
 GetDuration returns the Duration field if non-nil, zero value otherwise.
 
 ### GetDurationOk
 
-`func (o *SessionCreateDto) GetDurationOk() (*int32, bool)`
+`func (o *SessionCreateDto) GetDurationOk() (*int64, bool)`
 
 GetDurationOk returns a tuple with the Duration field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetDuration
 
-`func (o *SessionCreateDto) SetDuration(v int32)`
+`func (o *SessionCreateDto) SetDuration(v int64)`
 
 SetDuration sets Duration field to given value.
 

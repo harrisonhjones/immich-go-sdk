@@ -21,7 +21,7 @@ var _ MappedNullable = &UserConfigTrashDto{}
 // UserConfigTrashDto struct for UserConfigTrashDto
 type UserConfigTrashDto struct {
 	// Days
-	Days int32 `json:"days"`
+	Days int64 `json:"days"`
 	// Enabled
 	Enabled bool `json:"enabled"`
 	AdditionalProperties map[string]interface{}
@@ -33,7 +33,7 @@ type _UserConfigTrashDto UserConfigTrashDto
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewUserConfigTrashDto(days int32, enabled bool) *UserConfigTrashDto {
+func NewUserConfigTrashDto(days int64, enabled bool) *UserConfigTrashDto {
 	this := UserConfigTrashDto{}
 	this.Days = days
 	this.Enabled = enabled
@@ -49,9 +49,9 @@ func NewUserConfigTrashDtoWithDefaults() *UserConfigTrashDto {
 }
 
 // GetDays returns the Days field value
-func (o *UserConfigTrashDto) GetDays() int32 {
+func (o *UserConfigTrashDto) GetDays() int64 {
 	if o == nil {
-		var ret int32
+		var ret int64
 		return ret
 	}
 
@@ -60,7 +60,7 @@ func (o *UserConfigTrashDto) GetDays() int32 {
 
 // GetDaysOk returns a tuple with the Days field value
 // and a boolean to check if the value has been set.
-func (o *UserConfigTrashDto) GetDaysOk() (*int32, bool) {
+func (o *UserConfigTrashDto) GetDaysOk() (*int64, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -68,7 +68,7 @@ func (o *UserConfigTrashDto) GetDaysOk() (*int32, bool) {
 }
 
 // SetDays sets field value
-func (o *UserConfigTrashDto) SetDays(v int32) {
+func (o *UserConfigTrashDto) SetDays(v int64) {
 	o.Days = v
 }
 

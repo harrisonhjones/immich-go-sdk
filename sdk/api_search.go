@@ -861,7 +861,7 @@ type ApiSearchLargeAssetsRequest struct {
 	lensModel *string
 	libraryId *string
 	make *string
-	minFileSize *int32
+	minFileSize *int64
 	model *string
 	ocr *string
 	personIds *[]string
@@ -973,7 +973,7 @@ func (r ApiSearchLargeAssetsRequest) Make(make string) ApiSearchLargeAssetsReque
 }
 
 // Minimum file size in bytes
-func (r ApiSearchLargeAssetsRequest) MinFileSize(minFileSize int32) ApiSearchLargeAssetsRequest {
+func (r ApiSearchLargeAssetsRequest) MinFileSize(minFileSize int64) ApiSearchLargeAssetsRequest {
 	r.minFileSize = &minFileSize
 	return r
 }

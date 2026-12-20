@@ -25,7 +25,7 @@ type AdminConfigFacialRecognitionDto struct {
 	// Maximum distance threshold for face recognition
 	MaxDistance float64 `json:"maxDistance"`
 	// Minimum number of faces required for recognition
-	MinFaces int32 `json:"minFaces"`
+	MinFaces int64 `json:"minFaces"`
 	// Minimum confidence score for face detection
 	MinScore float64 `json:"minScore"`
 	// Name of the model to use
@@ -39,7 +39,7 @@ type _AdminConfigFacialRecognitionDto AdminConfigFacialRecognitionDto
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewAdminConfigFacialRecognitionDto(enabled bool, maxDistance float64, minFaces int32, minScore float64, modelName string) *AdminConfigFacialRecognitionDto {
+func NewAdminConfigFacialRecognitionDto(enabled bool, maxDistance float64, minFaces int64, minScore float64, modelName string) *AdminConfigFacialRecognitionDto {
 	this := AdminConfigFacialRecognitionDto{}
 	this.Enabled = enabled
 	this.MaxDistance = maxDistance
@@ -106,9 +106,9 @@ func (o *AdminConfigFacialRecognitionDto) SetMaxDistance(v float64) {
 }
 
 // GetMinFaces returns the MinFaces field value
-func (o *AdminConfigFacialRecognitionDto) GetMinFaces() int32 {
+func (o *AdminConfigFacialRecognitionDto) GetMinFaces() int64 {
 	if o == nil {
-		var ret int32
+		var ret int64
 		return ret
 	}
 
@@ -117,7 +117,7 @@ func (o *AdminConfigFacialRecognitionDto) GetMinFaces() int32 {
 
 // GetMinFacesOk returns a tuple with the MinFaces field value
 // and a boolean to check if the value has been set.
-func (o *AdminConfigFacialRecognitionDto) GetMinFacesOk() (*int32, bool) {
+func (o *AdminConfigFacialRecognitionDto) GetMinFacesOk() (*int64, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -125,7 +125,7 @@ func (o *AdminConfigFacialRecognitionDto) GetMinFacesOk() (*int32, bool) {
 }
 
 // SetMinFaces sets field value
-func (o *AdminConfigFacialRecognitionDto) SetMinFaces(v int32) {
+func (o *AdminConfigFacialRecognitionDto) SetMinFaces(v int64) {
 	o.MinFaces = v
 }
 

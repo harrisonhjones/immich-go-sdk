@@ -5,7 +5,7 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **Enabled** | **bool** | Whether people are enabled | 
-**MinimumFaces** | Pointer to **int32** | People face threshold | [optional] 
+**MinimumFaces** | Pointer to **int64** | People face threshold | [optional] 
 **SidebarWeb** | **bool** | Whether people appear in web sidebar | 
 **UpdateStrategy** | [**PersonUpdateStrategy**](PersonUpdateStrategy.md) |  | 
 
@@ -50,20 +50,20 @@ SetEnabled sets Enabled field to given value.
 
 ### GetMinimumFaces
 
-`func (o *PeopleResponse) GetMinimumFaces() int32`
+`func (o *PeopleResponse) GetMinimumFaces() int64`
 
 GetMinimumFaces returns the MinimumFaces field if non-nil, zero value otherwise.
 
 ### GetMinimumFacesOk
 
-`func (o *PeopleResponse) GetMinimumFacesOk() (*int32, bool)`
+`func (o *PeopleResponse) GetMinimumFacesOk() (*int64, bool)`
 
 GetMinimumFacesOk returns a tuple with the MinimumFaces field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetMinimumFaces
 
-`func (o *PeopleResponse) SetMinimumFaces(v int32)`
+`func (o *PeopleResponse) SetMinimumFaces(v int64)`
 
 SetMinimumFaces sets MinimumFaces field to given value.
 

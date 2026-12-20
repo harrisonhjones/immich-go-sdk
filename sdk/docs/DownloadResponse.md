@@ -4,14 +4,14 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**ArchiveSize** | **int32** | Maximum archive size in bytes | 
+**ArchiveSize** | **int64** | Maximum archive size in bytes | 
 **IncludeEmbeddedVideos** | **bool** | Whether to include embedded videos in downloads | 
 
 ## Methods
 
 ### NewDownloadResponse
 
-`func NewDownloadResponse(archiveSize int32, includeEmbeddedVideos bool, ) *DownloadResponse`
+`func NewDownloadResponse(archiveSize int64, includeEmbeddedVideos bool, ) *DownloadResponse`
 
 NewDownloadResponse instantiates a new DownloadResponse object
 This constructor will assign default values to properties that have it defined,
@@ -28,20 +28,20 @@ but it doesn't guarantee that properties required by API are set
 
 ### GetArchiveSize
 
-`func (o *DownloadResponse) GetArchiveSize() int32`
+`func (o *DownloadResponse) GetArchiveSize() int64`
 
 GetArchiveSize returns the ArchiveSize field if non-nil, zero value otherwise.
 
 ### GetArchiveSizeOk
 
-`func (o *DownloadResponse) GetArchiveSizeOk() (*int32, bool)`
+`func (o *DownloadResponse) GetArchiveSizeOk() (*int64, bool)`
 
 GetArchiveSizeOk returns a tuple with the ArchiveSize field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetArchiveSize
 
-`func (o *DownloadResponse) SetArchiveSize(v int32)`
+`func (o *DownloadResponse) SetArchiveSize(v int64)`
 
 SetArchiveSize sets ArchiveSize field to given value.
 

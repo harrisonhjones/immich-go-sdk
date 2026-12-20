@@ -7,7 +7,7 @@ Name | Type | Description | Notes
 **AlbumName** | **string** | Album name | 
 **AlbumThumbnailAssetId** | **NullableString** | Thumbnail asset ID | 
 **AlbumUsers** | [**[]AlbumUserResponseDto**](AlbumUserResponseDto.md) | First entry is always the album owner. Second entry is the auth user, if it differs from the owner. The rest are ordered alphabetically. | 
-**AssetCount** | **int32** | Number of assets | 
+**AssetCount** | **int64** | Number of assets | 
 **ContributorCounts** | Pointer to [**[]ContributorCountResponseDto**](ContributorCountResponseDto.md) |  | [optional] 
 **CreatedAt** | **time.Time** | Creation date | 
 **Description** | **NullableString** | Album description | 
@@ -26,7 +26,7 @@ Name | Type | Description | Notes
 
 ### NewAlbumResponseDto
 
-`func NewAlbumResponseDto(albumName string, albumThumbnailAssetId NullableString, albumUsers []AlbumUserResponseDto, assetCount int32, createdAt time.Time, description NullableString, hasSharedLink bool, id string, isActivityEnabled bool, isPinned bool, shared bool, updatedAt time.Time, ) *AlbumResponseDto`
+`func NewAlbumResponseDto(albumName string, albumThumbnailAssetId NullableString, albumUsers []AlbumUserResponseDto, assetCount int64, createdAt time.Time, description NullableString, hasSharedLink bool, id string, isActivityEnabled bool, isPinned bool, shared bool, updatedAt time.Time, ) *AlbumResponseDto`
 
 NewAlbumResponseDto instantiates a new AlbumResponseDto object
 This constructor will assign default values to properties that have it defined,
@@ -113,20 +113,20 @@ SetAlbumUsers sets AlbumUsers field to given value.
 
 ### GetAssetCount
 
-`func (o *AlbumResponseDto) GetAssetCount() int32`
+`func (o *AlbumResponseDto) GetAssetCount() int64`
 
 GetAssetCount returns the AssetCount field if non-nil, zero value otherwise.
 
 ### GetAssetCountOk
 
-`func (o *AlbumResponseDto) GetAssetCountOk() (*int32, bool)`
+`func (o *AlbumResponseDto) GetAssetCountOk() (*int64, bool)`
 
 GetAssetCountOk returns a tuple with the AssetCount field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetAssetCount
 
-`func (o *AlbumResponseDto) SetAssetCount(v int32)`
+`func (o *AlbumResponseDto) SetAssetCount(v int64)`
 
 SetAssetCount sets AssetCount field to given value.
 

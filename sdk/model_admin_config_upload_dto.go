@@ -21,15 +21,15 @@ var _ MappedNullable = &AdminConfigUploadDto{}
 // AdminConfigUploadDto struct for AdminConfigUploadDto
 type AdminConfigUploadDto struct {
 	// Lifetime of an incomplete upload in seconds
-	MaxAge int32 `json:"maxAge"`
+	MaxAge int64 `json:"maxAge"`
 	// Maximum content size of a single upload request in bytes
-	MaxAppendSize NullableInt32 `json:"maxAppendSize"`
+	MaxAppendSize NullableInt64 `json:"maxAppendSize"`
 	// Maximum upload size in bytes
-	MaxSize NullableInt32 `json:"maxSize"`
+	MaxSize NullableInt64 `json:"maxSize"`
 	// Minimum content size of a single upload request in bytes
-	MinAppendSize NullableInt32 `json:"minAppendSize"`
+	MinAppendSize NullableInt64 `json:"minAppendSize"`
 	// Minimum size in bytes of an upload that is not sent in one request
-	MinSize int32 `json:"minSize"`
+	MinSize int64 `json:"minSize"`
 	AdditionalProperties map[string]interface{}
 }
 
@@ -39,7 +39,7 @@ type _AdminConfigUploadDto AdminConfigUploadDto
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewAdminConfigUploadDto(maxAge int32, maxAppendSize NullableInt32, maxSize NullableInt32, minAppendSize NullableInt32, minSize int32) *AdminConfigUploadDto {
+func NewAdminConfigUploadDto(maxAge int64, maxAppendSize NullableInt64, maxSize NullableInt64, minAppendSize NullableInt64, minSize int64) *AdminConfigUploadDto {
 	this := AdminConfigUploadDto{}
 	this.MaxAge = maxAge
 	this.MaxAppendSize = maxAppendSize
@@ -58,9 +58,9 @@ func NewAdminConfigUploadDtoWithDefaults() *AdminConfigUploadDto {
 }
 
 // GetMaxAge returns the MaxAge field value
-func (o *AdminConfigUploadDto) GetMaxAge() int32 {
+func (o *AdminConfigUploadDto) GetMaxAge() int64 {
 	if o == nil {
-		var ret int32
+		var ret int64
 		return ret
 	}
 
@@ -69,7 +69,7 @@ func (o *AdminConfigUploadDto) GetMaxAge() int32 {
 
 // GetMaxAgeOk returns a tuple with the MaxAge field value
 // and a boolean to check if the value has been set.
-func (o *AdminConfigUploadDto) GetMaxAgeOk() (*int32, bool) {
+func (o *AdminConfigUploadDto) GetMaxAgeOk() (*int64, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -77,15 +77,15 @@ func (o *AdminConfigUploadDto) GetMaxAgeOk() (*int32, bool) {
 }
 
 // SetMaxAge sets field value
-func (o *AdminConfigUploadDto) SetMaxAge(v int32) {
+func (o *AdminConfigUploadDto) SetMaxAge(v int64) {
 	o.MaxAge = v
 }
 
 // GetMaxAppendSize returns the MaxAppendSize field value
-// If the value is explicit nil, the zero value for int32 will be returned
-func (o *AdminConfigUploadDto) GetMaxAppendSize() int32 {
+// If the value is explicit nil, the zero value for int64 will be returned
+func (o *AdminConfigUploadDto) GetMaxAppendSize() int64 {
 	if o == nil || o.MaxAppendSize.Get() == nil {
-		var ret int32
+		var ret int64
 		return ret
 	}
 
@@ -95,7 +95,7 @@ func (o *AdminConfigUploadDto) GetMaxAppendSize() int32 {
 // GetMaxAppendSizeOk returns a tuple with the MaxAppendSize field value
 // and a boolean to check if the value has been set.
 // NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *AdminConfigUploadDto) GetMaxAppendSizeOk() (*int32, bool) {
+func (o *AdminConfigUploadDto) GetMaxAppendSizeOk() (*int64, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -103,15 +103,15 @@ func (o *AdminConfigUploadDto) GetMaxAppendSizeOk() (*int32, bool) {
 }
 
 // SetMaxAppendSize sets field value
-func (o *AdminConfigUploadDto) SetMaxAppendSize(v int32) {
+func (o *AdminConfigUploadDto) SetMaxAppendSize(v int64) {
 	o.MaxAppendSize.Set(&v)
 }
 
 // GetMaxSize returns the MaxSize field value
-// If the value is explicit nil, the zero value for int32 will be returned
-func (o *AdminConfigUploadDto) GetMaxSize() int32 {
+// If the value is explicit nil, the zero value for int64 will be returned
+func (o *AdminConfigUploadDto) GetMaxSize() int64 {
 	if o == nil || o.MaxSize.Get() == nil {
-		var ret int32
+		var ret int64
 		return ret
 	}
 
@@ -121,7 +121,7 @@ func (o *AdminConfigUploadDto) GetMaxSize() int32 {
 // GetMaxSizeOk returns a tuple with the MaxSize field value
 // and a boolean to check if the value has been set.
 // NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *AdminConfigUploadDto) GetMaxSizeOk() (*int32, bool) {
+func (o *AdminConfigUploadDto) GetMaxSizeOk() (*int64, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -129,15 +129,15 @@ func (o *AdminConfigUploadDto) GetMaxSizeOk() (*int32, bool) {
 }
 
 // SetMaxSize sets field value
-func (o *AdminConfigUploadDto) SetMaxSize(v int32) {
+func (o *AdminConfigUploadDto) SetMaxSize(v int64) {
 	o.MaxSize.Set(&v)
 }
 
 // GetMinAppendSize returns the MinAppendSize field value
-// If the value is explicit nil, the zero value for int32 will be returned
-func (o *AdminConfigUploadDto) GetMinAppendSize() int32 {
+// If the value is explicit nil, the zero value for int64 will be returned
+func (o *AdminConfigUploadDto) GetMinAppendSize() int64 {
 	if o == nil || o.MinAppendSize.Get() == nil {
-		var ret int32
+		var ret int64
 		return ret
 	}
 
@@ -147,7 +147,7 @@ func (o *AdminConfigUploadDto) GetMinAppendSize() int32 {
 // GetMinAppendSizeOk returns a tuple with the MinAppendSize field value
 // and a boolean to check if the value has been set.
 // NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *AdminConfigUploadDto) GetMinAppendSizeOk() (*int32, bool) {
+func (o *AdminConfigUploadDto) GetMinAppendSizeOk() (*int64, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -155,14 +155,14 @@ func (o *AdminConfigUploadDto) GetMinAppendSizeOk() (*int32, bool) {
 }
 
 // SetMinAppendSize sets field value
-func (o *AdminConfigUploadDto) SetMinAppendSize(v int32) {
+func (o *AdminConfigUploadDto) SetMinAppendSize(v int64) {
 	o.MinAppendSize.Set(&v)
 }
 
 // GetMinSize returns the MinSize field value
-func (o *AdminConfigUploadDto) GetMinSize() int32 {
+func (o *AdminConfigUploadDto) GetMinSize() int64 {
 	if o == nil {
-		var ret int32
+		var ret int64
 		return ret
 	}
 
@@ -171,7 +171,7 @@ func (o *AdminConfigUploadDto) GetMinSize() int32 {
 
 // GetMinSizeOk returns a tuple with the MinSize field value
 // and a boolean to check if the value has been set.
-func (o *AdminConfigUploadDto) GetMinSizeOk() (*int32, bool) {
+func (o *AdminConfigUploadDto) GetMinSizeOk() (*int64, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -179,7 +179,7 @@ func (o *AdminConfigUploadDto) GetMinSizeOk() (*int32, bool) {
 }
 
 // SetMinSize sets field value
-func (o *AdminConfigUploadDto) SetMinSize(v int32) {
+func (o *AdminConfigUploadDto) SetMinSize(v int64) {
 	o.MinSize = v
 }
 

@@ -35,7 +35,7 @@ type AdminConfigOAuthDto struct {
 	// Client secret
 	ClientSecret string `json:"clientSecret"`
 	// Default storage quota
-	DefaultStorageQuota NullableInt32 `json:"defaultStorageQuota"`
+	DefaultStorageQuota NullableInt64 `json:"defaultStorageQuota"`
 	// Enabled
 	Enabled bool `json:"enabled"`
 	// End session endpoint
@@ -61,7 +61,7 @@ type AdminConfigOAuthDto struct {
 	// Storage quota claim
 	StorageQuotaClaim string `json:"storageQuotaClaim"`
 	// Timeout
-	Timeout int32 `json:"timeout"`
+	Timeout int64 `json:"timeout"`
 	TokenEndpointAuthMethod OAuthTokenEndpointAuthMethod `json:"tokenEndpointAuthMethod"`
 	AdditionalProperties map[string]interface{}
 }
@@ -72,7 +72,7 @@ type _AdminConfigOAuthDto AdminConfigOAuthDto
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewAdminConfigOAuthDto(allowInsecureRequests bool, autoLaunch bool, autoRegister bool, buttonText string, clientId string, clientSecret string, defaultStorageQuota NullableInt32, enabled bool, endSessionEndpoint string, issuerUrl string, mobileOverrideEnabled bool, mobileRedirectUri string, profileSigningAlgorithm string, prompt string, roleClaim string, scope string, signingAlgorithm string, storageLabelClaim string, storageQuotaClaim string, timeout int32, tokenEndpointAuthMethod OAuthTokenEndpointAuthMethod) *AdminConfigOAuthDto {
+func NewAdminConfigOAuthDto(allowInsecureRequests bool, autoLaunch bool, autoRegister bool, buttonText string, clientId string, clientSecret string, defaultStorageQuota NullableInt64, enabled bool, endSessionEndpoint string, issuerUrl string, mobileOverrideEnabled bool, mobileRedirectUri string, profileSigningAlgorithm string, prompt string, roleClaim string, scope string, signingAlgorithm string, storageLabelClaim string, storageQuotaClaim string, timeout int64, tokenEndpointAuthMethod OAuthTokenEndpointAuthMethod) *AdminConfigOAuthDto {
 	this := AdminConfigOAuthDto{}
 	var accountManagementUrl string = ""
 	this.AccountManagementUrl = &accountManagementUrl
@@ -287,10 +287,10 @@ func (o *AdminConfigOAuthDto) SetClientSecret(v string) {
 }
 
 // GetDefaultStorageQuota returns the DefaultStorageQuota field value
-// If the value is explicit nil, the zero value for int32 will be returned
-func (o *AdminConfigOAuthDto) GetDefaultStorageQuota() int32 {
+// If the value is explicit nil, the zero value for int64 will be returned
+func (o *AdminConfigOAuthDto) GetDefaultStorageQuota() int64 {
 	if o == nil || o.DefaultStorageQuota.Get() == nil {
-		var ret int32
+		var ret int64
 		return ret
 	}
 
@@ -300,7 +300,7 @@ func (o *AdminConfigOAuthDto) GetDefaultStorageQuota() int32 {
 // GetDefaultStorageQuotaOk returns a tuple with the DefaultStorageQuota field value
 // and a boolean to check if the value has been set.
 // NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *AdminConfigOAuthDto) GetDefaultStorageQuotaOk() (*int32, bool) {
+func (o *AdminConfigOAuthDto) GetDefaultStorageQuotaOk() (*int64, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -308,7 +308,7 @@ func (o *AdminConfigOAuthDto) GetDefaultStorageQuotaOk() (*int32, bool) {
 }
 
 // SetDefaultStorageQuota sets field value
-func (o *AdminConfigOAuthDto) SetDefaultStorageQuota(v int32) {
+func (o *AdminConfigOAuthDto) SetDefaultStorageQuota(v int64) {
 	o.DefaultStorageQuota.Set(&v)
 }
 
@@ -601,9 +601,9 @@ func (o *AdminConfigOAuthDto) SetStorageQuotaClaim(v string) {
 }
 
 // GetTimeout returns the Timeout field value
-func (o *AdminConfigOAuthDto) GetTimeout() int32 {
+func (o *AdminConfigOAuthDto) GetTimeout() int64 {
 	if o == nil {
-		var ret int32
+		var ret int64
 		return ret
 	}
 
@@ -612,7 +612,7 @@ func (o *AdminConfigOAuthDto) GetTimeout() int32 {
 
 // GetTimeoutOk returns a tuple with the Timeout field value
 // and a boolean to check if the value has been set.
-func (o *AdminConfigOAuthDto) GetTimeoutOk() (*int32, bool) {
+func (o *AdminConfigOAuthDto) GetTimeoutOk() (*int64, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -620,7 +620,7 @@ func (o *AdminConfigOAuthDto) GetTimeoutOk() (*int32, bool) {
 }
 
 // SetTimeout sets field value
-func (o *AdminConfigOAuthDto) SetTimeout(v int32) {
+func (o *AdminConfigOAuthDto) SetTimeout(v int64) {
 	o.Timeout = v
 }
 

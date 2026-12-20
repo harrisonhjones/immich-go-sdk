@@ -5,13 +5,13 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **Enabled** | **bool** | Whether the task is enabled | 
-**MinFaces** | **int32** | Minimum number of faces required for recognition | 
+**MinFaces** | **int64** | Minimum number of faces required for recognition | 
 
 ## Methods
 
 ### NewUserConfigFacialRecognitionDto
 
-`func NewUserConfigFacialRecognitionDto(enabled bool, minFaces int32, ) *UserConfigFacialRecognitionDto`
+`func NewUserConfigFacialRecognitionDto(enabled bool, minFaces int64, ) *UserConfigFacialRecognitionDto`
 
 NewUserConfigFacialRecognitionDto instantiates a new UserConfigFacialRecognitionDto object
 This constructor will assign default values to properties that have it defined,
@@ -48,20 +48,20 @@ SetEnabled sets Enabled field to given value.
 
 ### GetMinFaces
 
-`func (o *UserConfigFacialRecognitionDto) GetMinFaces() int32`
+`func (o *UserConfigFacialRecognitionDto) GetMinFaces() int64`
 
 GetMinFaces returns the MinFaces field if non-nil, zero value otherwise.
 
 ### GetMinFacesOk
 
-`func (o *UserConfigFacialRecognitionDto) GetMinFacesOk() (*int32, bool)`
+`func (o *UserConfigFacialRecognitionDto) GetMinFacesOk() (*int64, bool)`
 
 GetMinFacesOk returns a tuple with the MinFaces field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetMinFaces
 
-`func (o *UserConfigFacialRecognitionDto) SetMinFaces(v int32)`
+`func (o *UserConfigFacialRecognitionDto) SetMinFaces(v int64)`
 
 SetMinFaces sets MinFaces field to given value.
 

@@ -8,13 +8,13 @@ Name | Type | Description | Notes
 **Format** | [**ImageFormat**](ImageFormat.md) |  | 
 **Progressive** | Pointer to **bool** | Progressive | [optional] 
 **Quality** | **int32** | Quality | 
-**Size** | **int32** | Size | 
+**Size** | **int64** | Size | 
 
 ## Methods
 
 ### NewAdminConfigGeneratedImageDto
 
-`func NewAdminConfigGeneratedImageDto(effort ImageEffort, format ImageFormat, quality int32, size int32, ) *AdminConfigGeneratedImageDto`
+`func NewAdminConfigGeneratedImageDto(effort ImageEffort, format ImageFormat, quality int32, size int64, ) *AdminConfigGeneratedImageDto`
 
 NewAdminConfigGeneratedImageDto instantiates a new AdminConfigGeneratedImageDto object
 This constructor will assign default values to properties that have it defined,
@@ -116,20 +116,20 @@ SetQuality sets Quality field to given value.
 
 ### GetSize
 
-`func (o *AdminConfigGeneratedImageDto) GetSize() int32`
+`func (o *AdminConfigGeneratedImageDto) GetSize() int64`
 
 GetSize returns the Size field if non-nil, zero value otherwise.
 
 ### GetSizeOk
 
-`func (o *AdminConfigGeneratedImageDto) GetSizeOk() (*int32, bool)`
+`func (o *AdminConfigGeneratedImageDto) GetSizeOk() (*int64, bool)`
 
 GetSizeOk returns a tuple with the Size field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetSize
 
-`func (o *AdminConfigGeneratedImageDto) SetSize(v int32)`
+`func (o *AdminConfigGeneratedImageDto) SetSize(v int64)`
 
 SetSize sets Size field to given value.
 

@@ -32,9 +32,9 @@ type SyncAssetExifV1 struct {
 	// Description
 	Description NullableString `json:"description"`
 	// Exif image height
-	ExifImageHeight NullableInt32 `json:"exifImageHeight"`
+	ExifImageHeight NullableInt64 `json:"exifImageHeight"`
 	// Exif image width
-	ExifImageWidth NullableInt32 `json:"exifImageWidth"`
+	ExifImageWidth NullableInt64 `json:"exifImageWidth"`
 	// Exposure time
 	ExposureTime NullableString `json:"exposureTime"`
 	// F number
@@ -46,7 +46,7 @@ type SyncAssetExifV1 struct {
 	// FPS
 	Fps NullableFloat64 `json:"fps"`
 	// ISO
-	Iso NullableInt32 `json:"iso"`
+	Iso NullableInt64 `json:"iso"`
 	// Latitude
 	Latitude NullableFloat64 `json:"latitude"`
 	// Lens model
@@ -66,7 +66,7 @@ type SyncAssetExifV1 struct {
 	// Projection type
 	ProjectionType NullableString `json:"projectionType"`
 	// Rating
-	Rating NullableInt32 `json:"rating"`
+	Rating NullableInt64 `json:"rating"`
 	// State
 	State NullableString `json:"state"`
 	// Time zone
@@ -80,7 +80,7 @@ type _SyncAssetExifV1 SyncAssetExifV1
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewSyncAssetExifV1(assetId string, city NullableString, country NullableString, dateTimeOriginal NullableTime, description NullableString, exifImageHeight NullableInt32, exifImageWidth NullableInt32, exposureTime NullableString, fNumber NullableFloat64, fileSizeInByte NullableInt64, focalLength NullableFloat64, fps NullableFloat64, iso NullableInt32, latitude NullableFloat64, lensModel NullableString, longitude NullableFloat64, make NullableString, model NullableString, modifyDate NullableTime, orientation NullableString, profileDescription NullableString, projectionType NullableString, rating NullableInt32, state NullableString, timeZone NullableString) *SyncAssetExifV1 {
+func NewSyncAssetExifV1(assetId string, city NullableString, country NullableString, dateTimeOriginal NullableTime, description NullableString, exifImageHeight NullableInt64, exifImageWidth NullableInt64, exposureTime NullableString, fNumber NullableFloat64, fileSizeInByte NullableInt64, focalLength NullableFloat64, fps NullableFloat64, iso NullableInt64, latitude NullableFloat64, lensModel NullableString, longitude NullableFloat64, make NullableString, model NullableString, modifyDate NullableTime, orientation NullableString, profileDescription NullableString, projectionType NullableString, rating NullableInt64, state NullableString, timeZone NullableString) *SyncAssetExifV1 {
 	this := SyncAssetExifV1{}
 	this.AssetId = assetId
 	this.City = city
@@ -247,10 +247,10 @@ func (o *SyncAssetExifV1) SetDescription(v string) {
 }
 
 // GetExifImageHeight returns the ExifImageHeight field value
-// If the value is explicit nil, the zero value for int32 will be returned
-func (o *SyncAssetExifV1) GetExifImageHeight() int32 {
+// If the value is explicit nil, the zero value for int64 will be returned
+func (o *SyncAssetExifV1) GetExifImageHeight() int64 {
 	if o == nil || o.ExifImageHeight.Get() == nil {
-		var ret int32
+		var ret int64
 		return ret
 	}
 
@@ -260,7 +260,7 @@ func (o *SyncAssetExifV1) GetExifImageHeight() int32 {
 // GetExifImageHeightOk returns a tuple with the ExifImageHeight field value
 // and a boolean to check if the value has been set.
 // NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *SyncAssetExifV1) GetExifImageHeightOk() (*int32, bool) {
+func (o *SyncAssetExifV1) GetExifImageHeightOk() (*int64, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -268,15 +268,15 @@ func (o *SyncAssetExifV1) GetExifImageHeightOk() (*int32, bool) {
 }
 
 // SetExifImageHeight sets field value
-func (o *SyncAssetExifV1) SetExifImageHeight(v int32) {
+func (o *SyncAssetExifV1) SetExifImageHeight(v int64) {
 	o.ExifImageHeight.Set(&v)
 }
 
 // GetExifImageWidth returns the ExifImageWidth field value
-// If the value is explicit nil, the zero value for int32 will be returned
-func (o *SyncAssetExifV1) GetExifImageWidth() int32 {
+// If the value is explicit nil, the zero value for int64 will be returned
+func (o *SyncAssetExifV1) GetExifImageWidth() int64 {
 	if o == nil || o.ExifImageWidth.Get() == nil {
-		var ret int32
+		var ret int64
 		return ret
 	}
 
@@ -286,7 +286,7 @@ func (o *SyncAssetExifV1) GetExifImageWidth() int32 {
 // GetExifImageWidthOk returns a tuple with the ExifImageWidth field value
 // and a boolean to check if the value has been set.
 // NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *SyncAssetExifV1) GetExifImageWidthOk() (*int32, bool) {
+func (o *SyncAssetExifV1) GetExifImageWidthOk() (*int64, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -294,7 +294,7 @@ func (o *SyncAssetExifV1) GetExifImageWidthOk() (*int32, bool) {
 }
 
 // SetExifImageWidth sets field value
-func (o *SyncAssetExifV1) SetExifImageWidth(v int32) {
+func (o *SyncAssetExifV1) SetExifImageWidth(v int64) {
 	o.ExifImageWidth.Set(&v)
 }
 
@@ -429,10 +429,10 @@ func (o *SyncAssetExifV1) SetFps(v float64) {
 }
 
 // GetIso returns the Iso field value
-// If the value is explicit nil, the zero value for int32 will be returned
-func (o *SyncAssetExifV1) GetIso() int32 {
+// If the value is explicit nil, the zero value for int64 will be returned
+func (o *SyncAssetExifV1) GetIso() int64 {
 	if o == nil || o.Iso.Get() == nil {
-		var ret int32
+		var ret int64
 		return ret
 	}
 
@@ -442,7 +442,7 @@ func (o *SyncAssetExifV1) GetIso() int32 {
 // GetIsoOk returns a tuple with the Iso field value
 // and a boolean to check if the value has been set.
 // NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *SyncAssetExifV1) GetIsoOk() (*int32, bool) {
+func (o *SyncAssetExifV1) GetIsoOk() (*int64, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -450,7 +450,7 @@ func (o *SyncAssetExifV1) GetIsoOk() (*int32, bool) {
 }
 
 // SetIso sets field value
-func (o *SyncAssetExifV1) SetIso(v int32) {
+func (o *SyncAssetExifV1) SetIso(v int64) {
 	o.Iso.Set(&v)
 }
 
@@ -689,10 +689,10 @@ func (o *SyncAssetExifV1) SetProjectionType(v string) {
 }
 
 // GetRating returns the Rating field value
-// If the value is explicit nil, the zero value for int32 will be returned
-func (o *SyncAssetExifV1) GetRating() int32 {
+// If the value is explicit nil, the zero value for int64 will be returned
+func (o *SyncAssetExifV1) GetRating() int64 {
 	if o == nil || o.Rating.Get() == nil {
-		var ret int32
+		var ret int64
 		return ret
 	}
 
@@ -702,7 +702,7 @@ func (o *SyncAssetExifV1) GetRating() int32 {
 // GetRatingOk returns a tuple with the Rating field value
 // and a boolean to check if the value has been set.
 // NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *SyncAssetExifV1) GetRatingOk() (*int32, bool) {
+func (o *SyncAssetExifV1) GetRatingOk() (*int64, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -710,7 +710,7 @@ func (o *SyncAssetExifV1) GetRatingOk() (*int32, bool) {
 }
 
 // SetRating sets field value
-func (o *SyncAssetExifV1) SetRating(v int32) {
+func (o *SyncAssetExifV1) SetRating(v int64) {
 	o.Rating.Set(&v)
 }
 

@@ -25,7 +25,7 @@ type AdminConfigDatabaseBackupDto struct {
 	// Enabled
 	Enabled bool `json:"enabled"`
 	// Keep last amount
-	KeepLastAmount int32 `json:"keepLastAmount"`
+	KeepLastAmount int64 `json:"keepLastAmount"`
 	AdditionalProperties map[string]interface{}
 }
 
@@ -35,7 +35,7 @@ type _AdminConfigDatabaseBackupDto AdminConfigDatabaseBackupDto
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewAdminConfigDatabaseBackupDto(cronExpression string, enabled bool, keepLastAmount int32) *AdminConfigDatabaseBackupDto {
+func NewAdminConfigDatabaseBackupDto(cronExpression string, enabled bool, keepLastAmount int64) *AdminConfigDatabaseBackupDto {
 	this := AdminConfigDatabaseBackupDto{}
 	this.CronExpression = cronExpression
 	this.Enabled = enabled
@@ -100,9 +100,9 @@ func (o *AdminConfigDatabaseBackupDto) SetEnabled(v bool) {
 }
 
 // GetKeepLastAmount returns the KeepLastAmount field value
-func (o *AdminConfigDatabaseBackupDto) GetKeepLastAmount() int32 {
+func (o *AdminConfigDatabaseBackupDto) GetKeepLastAmount() int64 {
 	if o == nil {
-		var ret int32
+		var ret int64
 		return ret
 	}
 
@@ -111,7 +111,7 @@ func (o *AdminConfigDatabaseBackupDto) GetKeepLastAmount() int32 {
 
 // GetKeepLastAmountOk returns a tuple with the KeepLastAmount field value
 // and a boolean to check if the value has been set.
-func (o *AdminConfigDatabaseBackupDto) GetKeepLastAmountOk() (*int32, bool) {
+func (o *AdminConfigDatabaseBackupDto) GetKeepLastAmountOk() (*int64, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -119,7 +119,7 @@ func (o *AdminConfigDatabaseBackupDto) GetKeepLastAmountOk() (*int32, bool) {
 }
 
 // SetKeepLastAmount sets field value
-func (o *AdminConfigDatabaseBackupDto) SetKeepLastAmount(v int32) {
+func (o *AdminConfigDatabaseBackupDto) SetKeepLastAmount(v int64) {
 	o.KeepLastAmount = v
 }
 

@@ -21,7 +21,7 @@ var _ MappedNullable = &WorkflowLogEntryDtoLastStep{}
 // WorkflowLogEntryDtoLastStep Last step ran, if the workflow ended early
 type WorkflowLogEntryDtoLastStep struct {
 	// Index of the step in the workflow
-	Index int32 `json:"index"`
+	Index int64 `json:"index"`
 	// Method of the step
 	Method string `json:"method"`
 	AdditionalProperties map[string]interface{}
@@ -33,7 +33,7 @@ type _WorkflowLogEntryDtoLastStep WorkflowLogEntryDtoLastStep
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewWorkflowLogEntryDtoLastStep(index int32, method string) *WorkflowLogEntryDtoLastStep {
+func NewWorkflowLogEntryDtoLastStep(index int64, method string) *WorkflowLogEntryDtoLastStep {
 	this := WorkflowLogEntryDtoLastStep{}
 	this.Index = index
 	this.Method = method
@@ -49,9 +49,9 @@ func NewWorkflowLogEntryDtoLastStepWithDefaults() *WorkflowLogEntryDtoLastStep {
 }
 
 // GetIndex returns the Index field value
-func (o *WorkflowLogEntryDtoLastStep) GetIndex() int32 {
+func (o *WorkflowLogEntryDtoLastStep) GetIndex() int64 {
 	if o == nil {
-		var ret int32
+		var ret int64
 		return ret
 	}
 
@@ -60,7 +60,7 @@ func (o *WorkflowLogEntryDtoLastStep) GetIndex() int32 {
 
 // GetIndexOk returns a tuple with the Index field value
 // and a boolean to check if the value has been set.
-func (o *WorkflowLogEntryDtoLastStep) GetIndexOk() (*int32, bool) {
+func (o *WorkflowLogEntryDtoLastStep) GetIndexOk() (*int64, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -68,7 +68,7 @@ func (o *WorkflowLogEntryDtoLastStep) GetIndexOk() (*int32, bool) {
 }
 
 // SetIndex sets field value
-func (o *WorkflowLogEntryDtoLastStep) SetIndex(v int32) {
+func (o *WorkflowLogEntryDtoLastStep) SetIndex(v int64) {
 	o.Index = v
 }
 

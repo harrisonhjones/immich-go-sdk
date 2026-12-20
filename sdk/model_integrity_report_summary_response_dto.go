@@ -20,9 +20,9 @@ var _ MappedNullable = &IntegrityReportSummaryResponseDto{}
 
 // IntegrityReportSummaryResponseDto struct for IntegrityReportSummaryResponseDto
 type IntegrityReportSummaryResponseDto struct {
-	ChecksumMismatch int32 `json:"checksum_mismatch"`
-	MissingFile int32 `json:"missing_file"`
-	UntrackedFile int32 `json:"untracked_file"`
+	ChecksumMismatch int64 `json:"checksum_mismatch"`
+	MissingFile int64 `json:"missing_file"`
+	UntrackedFile int64 `json:"untracked_file"`
 	AdditionalProperties map[string]interface{}
 }
 
@@ -32,7 +32,7 @@ type _IntegrityReportSummaryResponseDto IntegrityReportSummaryResponseDto
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewIntegrityReportSummaryResponseDto(checksumMismatch int32, missingFile int32, untrackedFile int32) *IntegrityReportSummaryResponseDto {
+func NewIntegrityReportSummaryResponseDto(checksumMismatch int64, missingFile int64, untrackedFile int64) *IntegrityReportSummaryResponseDto {
 	this := IntegrityReportSummaryResponseDto{}
 	this.ChecksumMismatch = checksumMismatch
 	this.MissingFile = missingFile
@@ -49,9 +49,9 @@ func NewIntegrityReportSummaryResponseDtoWithDefaults() *IntegrityReportSummaryR
 }
 
 // GetChecksumMismatch returns the ChecksumMismatch field value
-func (o *IntegrityReportSummaryResponseDto) GetChecksumMismatch() int32 {
+func (o *IntegrityReportSummaryResponseDto) GetChecksumMismatch() int64 {
 	if o == nil {
-		var ret int32
+		var ret int64
 		return ret
 	}
 
@@ -60,7 +60,7 @@ func (o *IntegrityReportSummaryResponseDto) GetChecksumMismatch() int32 {
 
 // GetChecksumMismatchOk returns a tuple with the ChecksumMismatch field value
 // and a boolean to check if the value has been set.
-func (o *IntegrityReportSummaryResponseDto) GetChecksumMismatchOk() (*int32, bool) {
+func (o *IntegrityReportSummaryResponseDto) GetChecksumMismatchOk() (*int64, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -68,14 +68,14 @@ func (o *IntegrityReportSummaryResponseDto) GetChecksumMismatchOk() (*int32, boo
 }
 
 // SetChecksumMismatch sets field value
-func (o *IntegrityReportSummaryResponseDto) SetChecksumMismatch(v int32) {
+func (o *IntegrityReportSummaryResponseDto) SetChecksumMismatch(v int64) {
 	o.ChecksumMismatch = v
 }
 
 // GetMissingFile returns the MissingFile field value
-func (o *IntegrityReportSummaryResponseDto) GetMissingFile() int32 {
+func (o *IntegrityReportSummaryResponseDto) GetMissingFile() int64 {
 	if o == nil {
-		var ret int32
+		var ret int64
 		return ret
 	}
 
@@ -84,7 +84,7 @@ func (o *IntegrityReportSummaryResponseDto) GetMissingFile() int32 {
 
 // GetMissingFileOk returns a tuple with the MissingFile field value
 // and a boolean to check if the value has been set.
-func (o *IntegrityReportSummaryResponseDto) GetMissingFileOk() (*int32, bool) {
+func (o *IntegrityReportSummaryResponseDto) GetMissingFileOk() (*int64, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -92,14 +92,14 @@ func (o *IntegrityReportSummaryResponseDto) GetMissingFileOk() (*int32, bool) {
 }
 
 // SetMissingFile sets field value
-func (o *IntegrityReportSummaryResponseDto) SetMissingFile(v int32) {
+func (o *IntegrityReportSummaryResponseDto) SetMissingFile(v int64) {
 	o.MissingFile = v
 }
 
 // GetUntrackedFile returns the UntrackedFile field value
-func (o *IntegrityReportSummaryResponseDto) GetUntrackedFile() int32 {
+func (o *IntegrityReportSummaryResponseDto) GetUntrackedFile() int64 {
 	if o == nil {
-		var ret int32
+		var ret int64
 		return ret
 	}
 
@@ -108,7 +108,7 @@ func (o *IntegrityReportSummaryResponseDto) GetUntrackedFile() int32 {
 
 // GetUntrackedFileOk returns a tuple with the UntrackedFile field value
 // and a boolean to check if the value has been set.
-func (o *IntegrityReportSummaryResponseDto) GetUntrackedFileOk() (*int32, bool) {
+func (o *IntegrityReportSummaryResponseDto) GetUntrackedFileOk() (*int64, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -116,7 +116,7 @@ func (o *IntegrityReportSummaryResponseDto) GetUntrackedFileOk() (*int32, bool) 
 }
 
 // SetUntrackedFile sets field value
-func (o *IntegrityReportSummaryResponseDto) SetUntrackedFile(v int32) {
+func (o *IntegrityReportSummaryResponseDto) SetUntrackedFile(v int64) {
 	o.UntrackedFile = v
 }
 

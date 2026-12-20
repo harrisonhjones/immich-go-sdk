@@ -168,7 +168,7 @@ import (
 func main() {
 	type_ := openapiclient.IntegrityReport("untracked_file") // IntegrityReport | 
 	cursor := "cursor_example" // string | Cursor for pagination (optional)
-	limit := int32(56) // int32 | Number of items per page (optional) (default to 500)
+	limit := int64(789) // int64 | Number of items per page (optional) (default to 500)
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
@@ -195,7 +195,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **type_** | [**IntegrityReport**](IntegrityReport.md) |  | 
  **cursor** | **string** | Cursor for pagination | 
- **limit** | **int32** | Number of items per page | [default to 500]
+ **limit** | **int64** | Number of items per page | [default to 500]
 
 ### Return type
 

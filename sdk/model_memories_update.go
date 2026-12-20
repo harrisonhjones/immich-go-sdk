@@ -20,7 +20,7 @@ var _ MappedNullable = &MemoriesUpdate{}
 // MemoriesUpdate struct for MemoriesUpdate
 type MemoriesUpdate struct {
 	// Memory duration in seconds
-	Duration *int32 `json:"duration,omitempty"`
+	Duration *int64 `json:"duration,omitempty"`
 	// Whether memories are enabled
 	Enabled *bool `json:"enabled,omitempty"`
 	// Whether memories appear in web sidebar
@@ -48,9 +48,9 @@ func NewMemoriesUpdateWithDefaults() *MemoriesUpdate {
 }
 
 // GetDuration returns the Duration field value if set, zero value otherwise.
-func (o *MemoriesUpdate) GetDuration() int32 {
+func (o *MemoriesUpdate) GetDuration() int64 {
 	if o == nil || IsNil(o.Duration) {
-		var ret int32
+		var ret int64
 		return ret
 	}
 	return *o.Duration
@@ -58,7 +58,7 @@ func (o *MemoriesUpdate) GetDuration() int32 {
 
 // GetDurationOk returns a tuple with the Duration field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *MemoriesUpdate) GetDurationOk() (*int32, bool) {
+func (o *MemoriesUpdate) GetDurationOk() (*int64, bool) {
 	if o == nil || IsNil(o.Duration) {
 		return nil, false
 	}
@@ -74,8 +74,8 @@ func (o *MemoriesUpdate) HasDuration() bool {
 	return false
 }
 
-// SetDuration gets a reference to the given int32 and assigns it to the Duration field.
-func (o *MemoriesUpdate) SetDuration(v int32) {
+// SetDuration gets a reference to the given int64 and assigns it to the Duration field.
+func (o *MemoriesUpdate) SetDuration(v int64) {
 	o.Duration = &v
 }
 

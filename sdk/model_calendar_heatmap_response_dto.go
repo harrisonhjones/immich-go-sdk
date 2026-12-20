@@ -26,7 +26,7 @@ type CalendarHeatmapResponseDto struct {
 	// End date in UTC
 	To string `json:"to"`
 	// Total activity count over the period
-	TotalCount int32 `json:"totalCount"`
+	TotalCount int64 `json:"totalCount"`
 	AdditionalProperties map[string]interface{}
 }
 
@@ -36,7 +36,7 @@ type _CalendarHeatmapResponseDto CalendarHeatmapResponseDto
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewCalendarHeatmapResponseDto(from string, series []CalendarHeatmapResponseDtoSeriesInner, to string, totalCount int32) *CalendarHeatmapResponseDto {
+func NewCalendarHeatmapResponseDto(from string, series []CalendarHeatmapResponseDtoSeriesInner, to string, totalCount int64) *CalendarHeatmapResponseDto {
 	this := CalendarHeatmapResponseDto{}
 	this.From = from
 	this.Series = series
@@ -126,9 +126,9 @@ func (o *CalendarHeatmapResponseDto) SetTo(v string) {
 }
 
 // GetTotalCount returns the TotalCount field value
-func (o *CalendarHeatmapResponseDto) GetTotalCount() int32 {
+func (o *CalendarHeatmapResponseDto) GetTotalCount() int64 {
 	if o == nil {
-		var ret int32
+		var ret int64
 		return ret
 	}
 
@@ -137,7 +137,7 @@ func (o *CalendarHeatmapResponseDto) GetTotalCount() int32 {
 
 // GetTotalCountOk returns a tuple with the TotalCount field value
 // and a boolean to check if the value has been set.
-func (o *CalendarHeatmapResponseDto) GetTotalCountOk() (*int32, bool) {
+func (o *CalendarHeatmapResponseDto) GetTotalCountOk() (*int64, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -145,7 +145,7 @@ func (o *CalendarHeatmapResponseDto) GetTotalCountOk() (*int32, bool) {
 }
 
 // SetTotalCount sets field value
-func (o *CalendarHeatmapResponseDto) SetTotalCount(v int32) {
+func (o *CalendarHeatmapResponseDto) SetTotalCount(v int64) {
 	o.TotalCount = v
 }
 

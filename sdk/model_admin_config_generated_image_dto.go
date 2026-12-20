@@ -27,7 +27,7 @@ type AdminConfigGeneratedImageDto struct {
 	// Quality
 	Quality int32 `json:"quality"`
 	// Size
-	Size int32 `json:"size"`
+	Size int64 `json:"size"`
 	AdditionalProperties map[string]interface{}
 }
 
@@ -37,7 +37,7 @@ type _AdminConfigGeneratedImageDto AdminConfigGeneratedImageDto
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewAdminConfigGeneratedImageDto(effort ImageEffort, format ImageFormat, quality int32, size int32) *AdminConfigGeneratedImageDto {
+func NewAdminConfigGeneratedImageDto(effort ImageEffort, format ImageFormat, quality int32, size int64) *AdminConfigGeneratedImageDto {
 	this := AdminConfigGeneratedImageDto{}
 	this.Effort = effort
 	this.Format = format
@@ -159,9 +159,9 @@ func (o *AdminConfigGeneratedImageDto) SetQuality(v int32) {
 }
 
 // GetSize returns the Size field value
-func (o *AdminConfigGeneratedImageDto) GetSize() int32 {
+func (o *AdminConfigGeneratedImageDto) GetSize() int64 {
 	if o == nil {
-		var ret int32
+		var ret int64
 		return ret
 	}
 
@@ -170,7 +170,7 @@ func (o *AdminConfigGeneratedImageDto) GetSize() int32 {
 
 // GetSizeOk returns a tuple with the Size field value
 // and a boolean to check if the value has been set.
-func (o *AdminConfigGeneratedImageDto) GetSizeOk() (*int32, bool) {
+func (o *AdminConfigGeneratedImageDto) GetSizeOk() (*int64, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -178,7 +178,7 @@ func (o *AdminConfigGeneratedImageDto) GetSizeOk() (*int32, bool) {
 }
 
 // SetSize sets field value
-func (o *AdminConfigGeneratedImageDto) SetSize(v int32) {
+func (o *AdminConfigGeneratedImageDto) SetSize(v int64) {
 	o.Size = v
 }
 

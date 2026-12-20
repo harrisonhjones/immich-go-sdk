@@ -4,7 +4,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**Duration** | Pointer to **int32** | Memory duration in seconds | [optional] 
+**Duration** | Pointer to **int64** | Memory duration in seconds | [optional] 
 **Enabled** | Pointer to **bool** | Whether memories are enabled | [optional] 
 **SidebarWeb** | Pointer to **bool** | Whether memories appear in web sidebar | [optional] 
 
@@ -29,20 +29,20 @@ but it doesn't guarantee that properties required by API are set
 
 ### GetDuration
 
-`func (o *MemoriesUpdate) GetDuration() int32`
+`func (o *MemoriesUpdate) GetDuration() int64`
 
 GetDuration returns the Duration field if non-nil, zero value otherwise.
 
 ### GetDurationOk
 
-`func (o *MemoriesUpdate) GetDurationOk() (*int32, bool)`
+`func (o *MemoriesUpdate) GetDurationOk() (*int64, bool)`
 
 GetDurationOk returns a tuple with the Duration field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetDuration
 
-`func (o *MemoriesUpdate) SetDuration(v int32)`
+`func (o *MemoriesUpdate) SetDuration(v int64)`
 
 SetDuration sets Duration field to given value.
 

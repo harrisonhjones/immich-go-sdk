@@ -21,7 +21,7 @@ var _ MappedNullable = &AdminConfigUserDto{}
 // AdminConfigUserDto struct for AdminConfigUserDto
 type AdminConfigUserDto struct {
 	// Delete delay
-	DeleteDelay int32 `json:"deleteDelay"`
+	DeleteDelay int64 `json:"deleteDelay"`
 	AdditionalProperties map[string]interface{}
 }
 
@@ -31,7 +31,7 @@ type _AdminConfigUserDto AdminConfigUserDto
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewAdminConfigUserDto(deleteDelay int32) *AdminConfigUserDto {
+func NewAdminConfigUserDto(deleteDelay int64) *AdminConfigUserDto {
 	this := AdminConfigUserDto{}
 	this.DeleteDelay = deleteDelay
 	return &this
@@ -46,9 +46,9 @@ func NewAdminConfigUserDtoWithDefaults() *AdminConfigUserDto {
 }
 
 // GetDeleteDelay returns the DeleteDelay field value
-func (o *AdminConfigUserDto) GetDeleteDelay() int32 {
+func (o *AdminConfigUserDto) GetDeleteDelay() int64 {
 	if o == nil {
-		var ret int32
+		var ret int64
 		return ret
 	}
 
@@ -57,7 +57,7 @@ func (o *AdminConfigUserDto) GetDeleteDelay() int32 {
 
 // GetDeleteDelayOk returns a tuple with the DeleteDelay field value
 // and a boolean to check if the value has been set.
-func (o *AdminConfigUserDto) GetDeleteDelayOk() (*int32, bool) {
+func (o *AdminConfigUserDto) GetDeleteDelayOk() (*int64, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -65,7 +65,7 @@ func (o *AdminConfigUserDto) GetDeleteDelayOk() (*int32, bool) {
 }
 
 // SetDeleteDelay sets field value
-func (o *AdminConfigUserDto) SetDeleteDelay(v int32) {
+func (o *AdminConfigUserDto) SetDeleteDelay(v int64) {
 	o.DeleteDelay = v
 }
 

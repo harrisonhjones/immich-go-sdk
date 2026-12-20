@@ -37,7 +37,7 @@ type AssetResponseDto struct {
 	// Whether asset has metadata
 	HasMetadata bool `json:"hasMetadata"`
 	// Asset height
-	Height NullableInt32 `json:"height"`
+	Height NullableInt64 `json:"height"`
 	// Asset ID
 	Id string `json:"id" validate:"regexp=^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-4[0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12})$"`
 	// Is archived
@@ -75,7 +75,7 @@ type AssetResponseDto struct {
 	UpdatedAt time.Time `json:"updatedAt"`
 	Visibility AssetVisibility `json:"visibility"`
 	// Asset width
-	Width NullableInt32 `json:"width"`
+	Width NullableInt64 `json:"width"`
 	AdditionalProperties map[string]interface{}
 }
 
@@ -85,7 +85,7 @@ type _AssetResponseDto AssetResponseDto
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewAssetResponseDto(checksum string, createdAt time.Time, duration NullableInt32, fileCreatedAt time.Time, fileModifiedAt time.Time, hasMetadata bool, height NullableInt32, id string, isArchived bool, isEdited bool, isFavorite bool, isOffline bool, isTrashed bool, localDateTime time.Time, originalFileName string, originalPath string, ownerId string, thumbhash NullableString, type_ AssetTypeEnum, updatedAt time.Time, visibility AssetVisibility, width NullableInt32) *AssetResponseDto {
+func NewAssetResponseDto(checksum string, createdAt time.Time, duration NullableInt32, fileCreatedAt time.Time, fileModifiedAt time.Time, hasMetadata bool, height NullableInt64, id string, isArchived bool, isEdited bool, isFavorite bool, isOffline bool, isTrashed bool, localDateTime time.Time, originalFileName string, originalPath string, ownerId string, thumbhash NullableString, type_ AssetTypeEnum, updatedAt time.Time, visibility AssetVisibility, width NullableInt64) *AssetResponseDto {
 	this := AssetResponseDto{}
 	this.Checksum = checksum
 	this.CreatedAt = createdAt
@@ -341,10 +341,10 @@ func (o *AssetResponseDto) SetHasMetadata(v bool) {
 }
 
 // GetHeight returns the Height field value
-// If the value is explicit nil, the zero value for int32 will be returned
-func (o *AssetResponseDto) GetHeight() int32 {
+// If the value is explicit nil, the zero value for int64 will be returned
+func (o *AssetResponseDto) GetHeight() int64 {
 	if o == nil || o.Height.Get() == nil {
-		var ret int32
+		var ret int64
 		return ret
 	}
 
@@ -354,7 +354,7 @@ func (o *AssetResponseDto) GetHeight() int32 {
 // GetHeightOk returns a tuple with the Height field value
 // and a boolean to check if the value has been set.
 // NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *AssetResponseDto) GetHeightOk() (*int32, bool) {
+func (o *AssetResponseDto) GetHeightOk() (*int64, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -362,7 +362,7 @@ func (o *AssetResponseDto) GetHeightOk() (*int32, bool) {
 }
 
 // SetHeight sets field value
-func (o *AssetResponseDto) SetHeight(v int32) {
+func (o *AssetResponseDto) SetHeight(v int64) {
 	o.Height.Set(&v)
 }
 
@@ -959,10 +959,10 @@ func (o *AssetResponseDto) SetVisibility(v AssetVisibility) {
 }
 
 // GetWidth returns the Width field value
-// If the value is explicit nil, the zero value for int32 will be returned
-func (o *AssetResponseDto) GetWidth() int32 {
+// If the value is explicit nil, the zero value for int64 will be returned
+func (o *AssetResponseDto) GetWidth() int64 {
 	if o == nil || o.Width.Get() == nil {
-		var ret int32
+		var ret int64
 		return ret
 	}
 
@@ -972,7 +972,7 @@ func (o *AssetResponseDto) GetWidth() int32 {
 // GetWidthOk returns a tuple with the Width field value
 // and a boolean to check if the value has been set.
 // NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *AssetResponseDto) GetWidthOk() (*int32, bool) {
+func (o *AssetResponseDto) GetWidthOk() (*int64, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -980,7 +980,7 @@ func (o *AssetResponseDto) GetWidthOk() (*int32, bool) {
 }
 
 // SetWidth sets field value
-func (o *AssetResponseDto) SetWidth(v int32) {
+func (o *AssetResponseDto) SetWidth(v int64) {
 	o.Width.Set(&v)
 }
 

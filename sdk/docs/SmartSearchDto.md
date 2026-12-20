@@ -22,7 +22,7 @@ Name | Type | Description | Notes
 **Make** | Pointer to **NullableString** | Filter by camera make | [optional] 
 **Model** | Pointer to **NullableString** | Filter by camera model | [optional] 
 **Ocr** | Pointer to **string** | Filter by OCR text content | [optional] 
-**Page** | Pointer to **int32** | Page number | [optional] 
+**Page** | Pointer to **int64** | Page number | [optional] 
 **PersonIds** | Pointer to **[]string** | Filter by person IDs | [optional] 
 **Query** | Pointer to **string** | Natural language search query | [optional] 
 **QueryAssetId** | Pointer to **string** | Asset ID to use as search reference | [optional] 
@@ -572,20 +572,20 @@ HasOcr returns a boolean if a field has been set.
 
 ### GetPage
 
-`func (o *SmartSearchDto) GetPage() int32`
+`func (o *SmartSearchDto) GetPage() int64`
 
 GetPage returns the Page field if non-nil, zero value otherwise.
 
 ### GetPageOk
 
-`func (o *SmartSearchDto) GetPageOk() (*int32, bool)`
+`func (o *SmartSearchDto) GetPageOk() (*int64, bool)`
 
 GetPageOk returns a tuple with the Page field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetPage
 
-`func (o *SmartSearchDto) SetPage(v int32)`
+`func (o *SmartSearchDto) SetPage(v int64)`
 
 SetPage sets Page field to given value.
 

@@ -23,7 +23,7 @@ type UserConfigFacialRecognitionDto struct {
 	// Whether the task is enabled
 	Enabled bool `json:"enabled"`
 	// Minimum number of faces required for recognition
-	MinFaces int32 `json:"minFaces"`
+	MinFaces int64 `json:"minFaces"`
 	AdditionalProperties map[string]interface{}
 }
 
@@ -33,7 +33,7 @@ type _UserConfigFacialRecognitionDto UserConfigFacialRecognitionDto
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewUserConfigFacialRecognitionDto(enabled bool, minFaces int32) *UserConfigFacialRecognitionDto {
+func NewUserConfigFacialRecognitionDto(enabled bool, minFaces int64) *UserConfigFacialRecognitionDto {
 	this := UserConfigFacialRecognitionDto{}
 	this.Enabled = enabled
 	this.MinFaces = minFaces
@@ -73,9 +73,9 @@ func (o *UserConfigFacialRecognitionDto) SetEnabled(v bool) {
 }
 
 // GetMinFaces returns the MinFaces field value
-func (o *UserConfigFacialRecognitionDto) GetMinFaces() int32 {
+func (o *UserConfigFacialRecognitionDto) GetMinFaces() int64 {
 	if o == nil {
-		var ret int32
+		var ret int64
 		return ret
 	}
 
@@ -84,7 +84,7 @@ func (o *UserConfigFacialRecognitionDto) GetMinFaces() int32 {
 
 // GetMinFacesOk returns a tuple with the MinFaces field value
 // and a boolean to check if the value has been set.
-func (o *UserConfigFacialRecognitionDto) GetMinFacesOk() (*int32, bool) {
+func (o *UserConfigFacialRecognitionDto) GetMinFacesOk() (*int64, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -92,7 +92,7 @@ func (o *UserConfigFacialRecognitionDto) GetMinFacesOk() (*int32, bool) {
 }
 
 // SetMinFaces sets field value
-func (o *UserConfigFacialRecognitionDto) SetMinFaces(v int32) {
+func (o *UserConfigFacialRecognitionDto) SetMinFaces(v int64) {
 	o.MinFaces = v
 }
 

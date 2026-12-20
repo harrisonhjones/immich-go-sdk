@@ -6,13 +6,13 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **CronExpression** | **string** | Cron expression | 
 **Enabled** | **bool** | Enabled | 
-**KeepLastAmount** | **int32** | Keep last amount | 
+**KeepLastAmount** | **int64** | Keep last amount | 
 
 ## Methods
 
 ### NewAdminConfigDatabaseBackupDto
 
-`func NewAdminConfigDatabaseBackupDto(cronExpression string, enabled bool, keepLastAmount int32, ) *AdminConfigDatabaseBackupDto`
+`func NewAdminConfigDatabaseBackupDto(cronExpression string, enabled bool, keepLastAmount int64, ) *AdminConfigDatabaseBackupDto`
 
 NewAdminConfigDatabaseBackupDto instantiates a new AdminConfigDatabaseBackupDto object
 This constructor will assign default values to properties that have it defined,
@@ -69,20 +69,20 @@ SetEnabled sets Enabled field to given value.
 
 ### GetKeepLastAmount
 
-`func (o *AdminConfigDatabaseBackupDto) GetKeepLastAmount() int32`
+`func (o *AdminConfigDatabaseBackupDto) GetKeepLastAmount() int64`
 
 GetKeepLastAmount returns the KeepLastAmount field if non-nil, zero value otherwise.
 
 ### GetKeepLastAmountOk
 
-`func (o *AdminConfigDatabaseBackupDto) GetKeepLastAmountOk() (*int32, bool)`
+`func (o *AdminConfigDatabaseBackupDto) GetKeepLastAmountOk() (*int64, bool)`
 
 GetKeepLastAmountOk returns a tuple with the KeepLastAmount field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetKeepLastAmount
 
-`func (o *AdminConfigDatabaseBackupDto) SetKeepLastAmount(v int32)`
+`func (o *AdminConfigDatabaseBackupDto) SetKeepLastAmount(v int64)`
 
 SetKeepLastAmount sets KeepLastAmount field to given value.
 

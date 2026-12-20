@@ -20,7 +20,7 @@ var _ MappedNullable = &DownloadUpdate{}
 // DownloadUpdate struct for DownloadUpdate
 type DownloadUpdate struct {
 	// Maximum archive size in bytes
-	ArchiveSize *int32 `json:"archiveSize,omitempty"`
+	ArchiveSize *int64 `json:"archiveSize,omitempty"`
 	// Whether to include embedded videos in downloads
 	IncludeEmbeddedVideos *bool `json:"includeEmbeddedVideos,omitempty"`
 	AdditionalProperties map[string]interface{}
@@ -46,9 +46,9 @@ func NewDownloadUpdateWithDefaults() *DownloadUpdate {
 }
 
 // GetArchiveSize returns the ArchiveSize field value if set, zero value otherwise.
-func (o *DownloadUpdate) GetArchiveSize() int32 {
+func (o *DownloadUpdate) GetArchiveSize() int64 {
 	if o == nil || IsNil(o.ArchiveSize) {
-		var ret int32
+		var ret int64
 		return ret
 	}
 	return *o.ArchiveSize
@@ -56,7 +56,7 @@ func (o *DownloadUpdate) GetArchiveSize() int32 {
 
 // GetArchiveSizeOk returns a tuple with the ArchiveSize field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *DownloadUpdate) GetArchiveSizeOk() (*int32, bool) {
+func (o *DownloadUpdate) GetArchiveSizeOk() (*int64, bool) {
 	if o == nil || IsNil(o.ArchiveSize) {
 		return nil, false
 	}
@@ -72,8 +72,8 @@ func (o *DownloadUpdate) HasArchiveSize() bool {
 	return false
 }
 
-// SetArchiveSize gets a reference to the given int32 and assigns it to the ArchiveSize field.
-func (o *DownloadUpdate) SetArchiveSize(v int32) {
+// SetArchiveSize gets a reference to the given int64 and assigns it to the ArchiveSize field.
+func (o *DownloadUpdate) SetArchiveSize(v int64) {
 	o.ArchiveSize = &v
 }
 

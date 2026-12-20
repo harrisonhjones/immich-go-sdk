@@ -12,7 +12,7 @@ Name | Type | Description | Notes
 **Bframes** | **int32** | B-frames | 
 **CqMode** | [**CQMode**](CQMode.md) |  | 
 **Crf** | **int32** | CRF | 
-**GopSize** | **int32** | GOP size | 
+**GopSize** | **int64** | GOP size | 
 **MaxBitrate** | **string** | Max bitrate | 
 **PreferredHwDevice** | **string** | Preferred hardware device | 
 **Preset** | **string** | Preset | 
@@ -22,7 +22,7 @@ Name | Type | Description | Notes
 **TargetResolution** | **string** | Target resolution | 
 **TargetVideoCodec** | [**VideoCodec**](VideoCodec.md) |  | 
 **TemporalAQ** | **bool** | Temporal AQ | 
-**Threads** | **int32** | Threads | 
+**Threads** | **int64** | Threads | 
 **Tonemap** | [**ToneMapping**](ToneMapping.md) |  | 
 **Transcode** | [**TranscodePolicy**](TranscodePolicy.md) |  | 
 **TwoPass** | **bool** | Two pass | 
@@ -31,7 +31,7 @@ Name | Type | Description | Notes
 
 ### NewAdminConfigFFmpegDto
 
-`func NewAdminConfigFFmpegDto(accel TranscodeHWAccel, accelDecode bool, acceptedAudioCodecs []AudioCodec, acceptedContainers []VideoContainer, acceptedVideoCodecs []VideoCodec, bframes int32, cqMode CQMode, crf int32, gopSize int32, maxBitrate string, preferredHwDevice string, preset string, realtime AdminConfigFFmpegRealtimeDto, refs int32, targetAudioCodec AudioCodec, targetResolution string, targetVideoCodec VideoCodec, temporalAQ bool, threads int32, tonemap ToneMapping, transcode TranscodePolicy, twoPass bool, ) *AdminConfigFFmpegDto`
+`func NewAdminConfigFFmpegDto(accel TranscodeHWAccel, accelDecode bool, acceptedAudioCodecs []AudioCodec, acceptedContainers []VideoContainer, acceptedVideoCodecs []VideoCodec, bframes int32, cqMode CQMode, crf int32, gopSize int64, maxBitrate string, preferredHwDevice string, preset string, realtime AdminConfigFFmpegRealtimeDto, refs int32, targetAudioCodec AudioCodec, targetResolution string, targetVideoCodec VideoCodec, temporalAQ bool, threads int64, tonemap ToneMapping, transcode TranscodePolicy, twoPass bool, ) *AdminConfigFFmpegDto`
 
 NewAdminConfigFFmpegDto instantiates a new AdminConfigFFmpegDto object
 This constructor will assign default values to properties that have it defined,
@@ -208,20 +208,20 @@ SetCrf sets Crf field to given value.
 
 ### GetGopSize
 
-`func (o *AdminConfigFFmpegDto) GetGopSize() int32`
+`func (o *AdminConfigFFmpegDto) GetGopSize() int64`
 
 GetGopSize returns the GopSize field if non-nil, zero value otherwise.
 
 ### GetGopSizeOk
 
-`func (o *AdminConfigFFmpegDto) GetGopSizeOk() (*int32, bool)`
+`func (o *AdminConfigFFmpegDto) GetGopSizeOk() (*int64, bool)`
 
 GetGopSizeOk returns a tuple with the GopSize field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetGopSize
 
-`func (o *AdminConfigFFmpegDto) SetGopSize(v int32)`
+`func (o *AdminConfigFFmpegDto) SetGopSize(v int64)`
 
 SetGopSize sets GopSize field to given value.
 
@@ -408,20 +408,20 @@ SetTemporalAQ sets TemporalAQ field to given value.
 
 ### GetThreads
 
-`func (o *AdminConfigFFmpegDto) GetThreads() int32`
+`func (o *AdminConfigFFmpegDto) GetThreads() int64`
 
 GetThreads returns the Threads field if non-nil, zero value otherwise.
 
 ### GetThreadsOk
 
-`func (o *AdminConfigFFmpegDto) GetThreadsOk() (*int32, bool)`
+`func (o *AdminConfigFFmpegDto) GetThreadsOk() (*int64, bool)`
 
 GetThreadsOk returns a tuple with the Threads field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetThreads
 
-`func (o *AdminConfigFFmpegDto) SetThreads(v int32)`
+`func (o *AdminConfigFFmpegDto) SetThreads(v int64)`
 
 SetThreads sets Threads field to given value.
 

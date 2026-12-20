@@ -34,7 +34,7 @@ type SyncAssetV2 struct {
 	// File modified at
 	FileModifiedAt NullableTime `json:"fileModifiedAt" validate:"regexp=^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"`
 	// Asset height
-	Height NullableInt32 `json:"height"`
+	Height NullableInt64 `json:"height"`
 	// Asset ID
 	Id string `json:"id" validate:"regexp=^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-4[0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12})$"`
 	// Is edited
@@ -58,7 +58,7 @@ type SyncAssetV2 struct {
 	Type AssetTypeEnum `json:"type"`
 	Visibility AssetVisibility `json:"visibility"`
 	// Asset width
-	Width NullableInt32 `json:"width"`
+	Width NullableInt64 `json:"width"`
 	AdditionalProperties map[string]interface{}
 }
 
@@ -68,7 +68,7 @@ type _SyncAssetV2 SyncAssetV2
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewSyncAssetV2(checksum string, createdAt NullableTime, deletedAt NullableTime, duration NullableInt32, fileCreatedAt NullableTime, fileModifiedAt NullableTime, height NullableInt32, id string, isEdited bool, isFavorite bool, libraryId NullableString, livePhotoVideoId NullableString, localDateTime NullableTime, originalFileName string, ownerId string, stackId NullableString, thumbhash NullableString, type_ AssetTypeEnum, visibility AssetVisibility, width NullableInt32) *SyncAssetV2 {
+func NewSyncAssetV2(checksum string, createdAt NullableTime, deletedAt NullableTime, duration NullableInt32, fileCreatedAt NullableTime, fileModifiedAt NullableTime, height NullableInt64, id string, isEdited bool, isFavorite bool, libraryId NullableString, livePhotoVideoId NullableString, localDateTime NullableTime, originalFileName string, ownerId string, stackId NullableString, thumbhash NullableString, type_ AssetTypeEnum, visibility AssetVisibility, width NullableInt64) *SyncAssetV2 {
 	this := SyncAssetV2{}
 	this.Checksum = checksum
 	this.CreatedAt = createdAt
@@ -256,10 +256,10 @@ func (o *SyncAssetV2) SetFileModifiedAt(v time.Time) {
 }
 
 // GetHeight returns the Height field value
-// If the value is explicit nil, the zero value for int32 will be returned
-func (o *SyncAssetV2) GetHeight() int32 {
+// If the value is explicit nil, the zero value for int64 will be returned
+func (o *SyncAssetV2) GetHeight() int64 {
 	if o == nil || o.Height.Get() == nil {
-		var ret int32
+		var ret int64
 		return ret
 	}
 
@@ -269,7 +269,7 @@ func (o *SyncAssetV2) GetHeight() int32 {
 // GetHeightOk returns a tuple with the Height field value
 // and a boolean to check if the value has been set.
 // NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *SyncAssetV2) GetHeightOk() (*int32, bool) {
+func (o *SyncAssetV2) GetHeightOk() (*int64, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -277,7 +277,7 @@ func (o *SyncAssetV2) GetHeightOk() (*int32, bool) {
 }
 
 // SetHeight sets field value
-func (o *SyncAssetV2) SetHeight(v int32) {
+func (o *SyncAssetV2) SetHeight(v int64) {
 	o.Height.Set(&v)
 }
 
@@ -580,10 +580,10 @@ func (o *SyncAssetV2) SetVisibility(v AssetVisibility) {
 }
 
 // GetWidth returns the Width field value
-// If the value is explicit nil, the zero value for int32 will be returned
-func (o *SyncAssetV2) GetWidth() int32 {
+// If the value is explicit nil, the zero value for int64 will be returned
+func (o *SyncAssetV2) GetWidth() int64 {
 	if o == nil || o.Width.Get() == nil {
-		var ret int32
+		var ret int64
 		return ret
 	}
 
@@ -593,7 +593,7 @@ func (o *SyncAssetV2) GetWidth() int32 {
 // GetWidthOk returns a tuple with the Width field value
 // and a boolean to check if the value has been set.
 // NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *SyncAssetV2) GetWidthOk() (*int32, bool) {
+func (o *SyncAssetV2) GetWidthOk() (*int64, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -601,7 +601,7 @@ func (o *SyncAssetV2) GetWidthOk() (*int32, bool) {
 }
 
 // SetWidth sets field value
-func (o *SyncAssetV2) SetWidth(v int32) {
+func (o *SyncAssetV2) SetWidth(v int64) {
 	o.Width.Set(&v)
 }
 

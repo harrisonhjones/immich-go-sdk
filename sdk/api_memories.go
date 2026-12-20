@@ -626,8 +626,8 @@ type ApiMemoriesStatisticsRequest struct {
 	isTrashed *bool
 	isUpcoming *bool
 	order *MemorySearchOrder
-	page *int32
-	size *int32
+	page *int64
+	size *int64
 	type_ *MemoryType
 }
 
@@ -667,13 +667,13 @@ func (r ApiMemoriesStatisticsRequest) Order(order MemorySearchOrder) ApiMemories
 }
 
 // Page number
-func (r ApiMemoriesStatisticsRequest) Page(page int32) ApiMemoriesStatisticsRequest {
+func (r ApiMemoriesStatisticsRequest) Page(page int64) ApiMemoriesStatisticsRequest {
 	r.page = &page
 	return r
 }
 
 // Number of memories to return
-func (r ApiMemoriesStatisticsRequest) Size(size int32) ApiMemoriesStatisticsRequest {
+func (r ApiMemoriesStatisticsRequest) Size(size int64) ApiMemoriesStatisticsRequest {
 	r.size = &size
 	return r
 }
@@ -955,8 +955,8 @@ type ApiSearchMemoriesRequest struct {
 	isTrashed *bool
 	isUpcoming *bool
 	order *MemorySearchOrder
-	page *int32
-	size *int32
+	page *int64
+	size *int64
 	type_ *MemoryType
 }
 
@@ -996,13 +996,13 @@ func (r ApiSearchMemoriesRequest) Order(order MemorySearchOrder) ApiSearchMemori
 }
 
 // Page number
-func (r ApiSearchMemoriesRequest) Page(page int32) ApiSearchMemoriesRequest {
+func (r ApiSearchMemoriesRequest) Page(page int64) ApiSearchMemoriesRequest {
 	r.page = &page
 	return r
 }
 
 // Number of memories to return
-func (r ApiSearchMemoriesRequest) Size(size int32) ApiSearchMemoriesRequest {
+func (r ApiSearchMemoriesRequest) Size(size int64) ApiSearchMemoriesRequest {
 	r.size = &size
 	return r
 }

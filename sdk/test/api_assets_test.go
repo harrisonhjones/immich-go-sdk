@@ -226,7 +226,7 @@ func Test_immich_AssetsAPIService(t *testing.T) {
 
 		var id string
 		var sessionId string
-		var variantIndex int32
+		var variantIndex int64
 
 		resp, httpRes, err := apiClient.AssetsAPI.GetMediaPlaylist(context.Background(), id, sessionId, variantIndex).Execute()
 
@@ -243,7 +243,7 @@ func Test_immich_AssetsAPIService(t *testing.T) {
 		var filename string
 		var id string
 		var sessionId string
-		var variantIndex int32
+		var variantIndex int64
 
 		resp, httpRes, err := apiClient.AssetsAPI.GetSegment(context.Background(), filename, id, sessionId, variantIndex).Execute()
 

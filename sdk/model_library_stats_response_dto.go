@@ -21,13 +21,13 @@ var _ MappedNullable = &LibraryStatsResponseDto{}
 // LibraryStatsResponseDto struct for LibraryStatsResponseDto
 type LibraryStatsResponseDto struct {
 	// Number of photos
-	Photos int32 `json:"photos"`
+	Photos int64 `json:"photos"`
 	// Total number of assets
-	Total int32 `json:"total"`
+	Total int64 `json:"total"`
 	// Storage usage in bytes
-	Usage int32 `json:"usage"`
+	Usage int64 `json:"usage"`
 	// Number of videos
-	Videos int32 `json:"videos"`
+	Videos int64 `json:"videos"`
 	AdditionalProperties map[string]interface{}
 }
 
@@ -37,7 +37,7 @@ type _LibraryStatsResponseDto LibraryStatsResponseDto
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewLibraryStatsResponseDto(photos int32, total int32, usage int32, videos int32) *LibraryStatsResponseDto {
+func NewLibraryStatsResponseDto(photos int64, total int64, usage int64, videos int64) *LibraryStatsResponseDto {
 	this := LibraryStatsResponseDto{}
 	this.Photos = photos
 	this.Total = total
@@ -55,9 +55,9 @@ func NewLibraryStatsResponseDtoWithDefaults() *LibraryStatsResponseDto {
 }
 
 // GetPhotos returns the Photos field value
-func (o *LibraryStatsResponseDto) GetPhotos() int32 {
+func (o *LibraryStatsResponseDto) GetPhotos() int64 {
 	if o == nil {
-		var ret int32
+		var ret int64
 		return ret
 	}
 
@@ -66,7 +66,7 @@ func (o *LibraryStatsResponseDto) GetPhotos() int32 {
 
 // GetPhotosOk returns a tuple with the Photos field value
 // and a boolean to check if the value has been set.
-func (o *LibraryStatsResponseDto) GetPhotosOk() (*int32, bool) {
+func (o *LibraryStatsResponseDto) GetPhotosOk() (*int64, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -74,14 +74,14 @@ func (o *LibraryStatsResponseDto) GetPhotosOk() (*int32, bool) {
 }
 
 // SetPhotos sets field value
-func (o *LibraryStatsResponseDto) SetPhotos(v int32) {
+func (o *LibraryStatsResponseDto) SetPhotos(v int64) {
 	o.Photos = v
 }
 
 // GetTotal returns the Total field value
-func (o *LibraryStatsResponseDto) GetTotal() int32 {
+func (o *LibraryStatsResponseDto) GetTotal() int64 {
 	if o == nil {
-		var ret int32
+		var ret int64
 		return ret
 	}
 
@@ -90,7 +90,7 @@ func (o *LibraryStatsResponseDto) GetTotal() int32 {
 
 // GetTotalOk returns a tuple with the Total field value
 // and a boolean to check if the value has been set.
-func (o *LibraryStatsResponseDto) GetTotalOk() (*int32, bool) {
+func (o *LibraryStatsResponseDto) GetTotalOk() (*int64, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -98,14 +98,14 @@ func (o *LibraryStatsResponseDto) GetTotalOk() (*int32, bool) {
 }
 
 // SetTotal sets field value
-func (o *LibraryStatsResponseDto) SetTotal(v int32) {
+func (o *LibraryStatsResponseDto) SetTotal(v int64) {
 	o.Total = v
 }
 
 // GetUsage returns the Usage field value
-func (o *LibraryStatsResponseDto) GetUsage() int32 {
+func (o *LibraryStatsResponseDto) GetUsage() int64 {
 	if o == nil {
-		var ret int32
+		var ret int64
 		return ret
 	}
 
@@ -114,7 +114,7 @@ func (o *LibraryStatsResponseDto) GetUsage() int32 {
 
 // GetUsageOk returns a tuple with the Usage field value
 // and a boolean to check if the value has been set.
-func (o *LibraryStatsResponseDto) GetUsageOk() (*int32, bool) {
+func (o *LibraryStatsResponseDto) GetUsageOk() (*int64, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -122,14 +122,14 @@ func (o *LibraryStatsResponseDto) GetUsageOk() (*int32, bool) {
 }
 
 // SetUsage sets field value
-func (o *LibraryStatsResponseDto) SetUsage(v int32) {
+func (o *LibraryStatsResponseDto) SetUsage(v int64) {
 	o.Usage = v
 }
 
 // GetVideos returns the Videos field value
-func (o *LibraryStatsResponseDto) GetVideos() int32 {
+func (o *LibraryStatsResponseDto) GetVideos() int64 {
 	if o == nil {
-		var ret int32
+		var ret int64
 		return ret
 	}
 
@@ -138,7 +138,7 @@ func (o *LibraryStatsResponseDto) GetVideos() int32 {
 
 // GetVideosOk returns a tuple with the Videos field value
 // and a boolean to check if the value has been set.
-func (o *LibraryStatsResponseDto) GetVideosOk() (*int32, bool) {
+func (o *LibraryStatsResponseDto) GetVideosOk() (*int64, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -146,7 +146,7 @@ func (o *LibraryStatsResponseDto) GetVideosOk() (*int32, bool) {
 }
 
 // SetVideos sets field value
-func (o *LibraryStatsResponseDto) SetVideos(v int32) {
+func (o *LibraryStatsResponseDto) SetVideos(v int64) {
 	o.Videos = v
 }
 

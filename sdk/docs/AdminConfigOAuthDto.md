@@ -11,7 +11,7 @@ Name | Type | Description | Notes
 **ButtonText** | **string** | Button text | 
 **ClientId** | **string** | Client ID | 
 **ClientSecret** | **string** | Client secret | 
-**DefaultStorageQuota** | **NullableInt32** | Default storage quota | 
+**DefaultStorageQuota** | **NullableInt64** | Default storage quota | 
 **Enabled** | **bool** | Enabled | 
 **EndSessionEndpoint** | **string** | End session endpoint | 
 **IssuerUrl** | **string** | Issuer URL | 
@@ -24,14 +24,14 @@ Name | Type | Description | Notes
 **SigningAlgorithm** | **string** | Signing algorithm | 
 **StorageLabelClaim** | **string** | Storage label claim | 
 **StorageQuotaClaim** | **string** | Storage quota claim | 
-**Timeout** | **int32** | Timeout | 
+**Timeout** | **int64** | Timeout | 
 **TokenEndpointAuthMethod** | [**OAuthTokenEndpointAuthMethod**](OAuthTokenEndpointAuthMethod.md) |  | 
 
 ## Methods
 
 ### NewAdminConfigOAuthDto
 
-`func NewAdminConfigOAuthDto(allowInsecureRequests bool, autoLaunch bool, autoRegister bool, buttonText string, clientId string, clientSecret string, defaultStorageQuota NullableInt32, enabled bool, endSessionEndpoint string, issuerUrl string, mobileOverrideEnabled bool, mobileRedirectUri string, profileSigningAlgorithm string, prompt string, roleClaim string, scope string, signingAlgorithm string, storageLabelClaim string, storageQuotaClaim string, timeout int32, tokenEndpointAuthMethod OAuthTokenEndpointAuthMethod, ) *AdminConfigOAuthDto`
+`func NewAdminConfigOAuthDto(allowInsecureRequests bool, autoLaunch bool, autoRegister bool, buttonText string, clientId string, clientSecret string, defaultStorageQuota NullableInt64, enabled bool, endSessionEndpoint string, issuerUrl string, mobileOverrideEnabled bool, mobileRedirectUri string, profileSigningAlgorithm string, prompt string, roleClaim string, scope string, signingAlgorithm string, storageLabelClaim string, storageQuotaClaim string, timeout int64, tokenEndpointAuthMethod OAuthTokenEndpointAuthMethod, ) *AdminConfigOAuthDto`
 
 NewAdminConfigOAuthDto instantiates a new AdminConfigOAuthDto object
 This constructor will assign default values to properties that have it defined,
@@ -193,20 +193,20 @@ SetClientSecret sets ClientSecret field to given value.
 
 ### GetDefaultStorageQuota
 
-`func (o *AdminConfigOAuthDto) GetDefaultStorageQuota() int32`
+`func (o *AdminConfigOAuthDto) GetDefaultStorageQuota() int64`
 
 GetDefaultStorageQuota returns the DefaultStorageQuota field if non-nil, zero value otherwise.
 
 ### GetDefaultStorageQuotaOk
 
-`func (o *AdminConfigOAuthDto) GetDefaultStorageQuotaOk() (*int32, bool)`
+`func (o *AdminConfigOAuthDto) GetDefaultStorageQuotaOk() (*int64, bool)`
 
 GetDefaultStorageQuotaOk returns a tuple with the DefaultStorageQuota field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetDefaultStorageQuota
 
-`func (o *AdminConfigOAuthDto) SetDefaultStorageQuota(v int32)`
+`func (o *AdminConfigOAuthDto) SetDefaultStorageQuota(v int64)`
 
 SetDefaultStorageQuota sets DefaultStorageQuota field to given value.
 
@@ -463,20 +463,20 @@ SetStorageQuotaClaim sets StorageQuotaClaim field to given value.
 
 ### GetTimeout
 
-`func (o *AdminConfigOAuthDto) GetTimeout() int32`
+`func (o *AdminConfigOAuthDto) GetTimeout() int64`
 
 GetTimeout returns the Timeout field if non-nil, zero value otherwise.
 
 ### GetTimeoutOk
 
-`func (o *AdminConfigOAuthDto) GetTimeoutOk() (*int32, bool)`
+`func (o *AdminConfigOAuthDto) GetTimeoutOk() (*int64, bool)`
 
 GetTimeoutOk returns a tuple with the Timeout field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetTimeout
 
-`func (o *AdminConfigOAuthDto) SetTimeout(v int32)`
+`func (o *AdminConfigOAuthDto) SetTimeout(v int64)`
 
 SetTimeout sets Timeout field to given value.
 

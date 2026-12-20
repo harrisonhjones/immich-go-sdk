@@ -4,13 +4,13 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**Count** | **int32** | Number of items in trash | 
+**Count** | **int64** | Number of items in trash | 
 
 ## Methods
 
 ### NewTrashResponseDto
 
-`func NewTrashResponseDto(count int32, ) *TrashResponseDto`
+`func NewTrashResponseDto(count int64, ) *TrashResponseDto`
 
 NewTrashResponseDto instantiates a new TrashResponseDto object
 This constructor will assign default values to properties that have it defined,
@@ -27,20 +27,20 @@ but it doesn't guarantee that properties required by API are set
 
 ### GetCount
 
-`func (o *TrashResponseDto) GetCount() int32`
+`func (o *TrashResponseDto) GetCount() int64`
 
 GetCount returns the Count field if non-nil, zero value otherwise.
 
 ### GetCountOk
 
-`func (o *TrashResponseDto) GetCountOk() (*int32, bool)`
+`func (o *TrashResponseDto) GetCountOk() (*int64, bool)`
 
 GetCountOk returns a tuple with the Count field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetCount
 
-`func (o *TrashResponseDto) SetCount(v int32)`
+`func (o *TrashResponseDto) SetCount(v int64)`
 
 SetCount sets Count field to given value.
 

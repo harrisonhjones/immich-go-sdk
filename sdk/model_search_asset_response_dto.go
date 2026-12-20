@@ -21,7 +21,7 @@ var _ MappedNullable = &SearchAssetResponseDto{}
 // SearchAssetResponseDto struct for SearchAssetResponseDto
 type SearchAssetResponseDto struct {
 	// Number of assets in this page
-	Count int32 `json:"count"`
+	Count int64 `json:"count"`
 	Items []AssetResponseDto `json:"items"`
 	// Cursor for the next page of results
 	NextCursor NullableString `json:"nextCursor"`
@@ -37,7 +37,7 @@ type _SearchAssetResponseDto SearchAssetResponseDto
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewSearchAssetResponseDto(count int32, items []AssetResponseDto, nextCursor NullableString, nextPage NullableString) *SearchAssetResponseDto {
+func NewSearchAssetResponseDto(count int64, items []AssetResponseDto, nextCursor NullableString, nextPage NullableString) *SearchAssetResponseDto {
 	this := SearchAssetResponseDto{}
 	this.Count = count
 	this.Items = items
@@ -55,9 +55,9 @@ func NewSearchAssetResponseDtoWithDefaults() *SearchAssetResponseDto {
 }
 
 // GetCount returns the Count field value
-func (o *SearchAssetResponseDto) GetCount() int32 {
+func (o *SearchAssetResponseDto) GetCount() int64 {
 	if o == nil {
-		var ret int32
+		var ret int64
 		return ret
 	}
 
@@ -66,7 +66,7 @@ func (o *SearchAssetResponseDto) GetCount() int32 {
 
 // GetCountOk returns a tuple with the Count field value
 // and a boolean to check if the value has been set.
-func (o *SearchAssetResponseDto) GetCountOk() (*int32, bool) {
+func (o *SearchAssetResponseDto) GetCountOk() (*int64, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -74,7 +74,7 @@ func (o *SearchAssetResponseDto) GetCountOk() (*int32, bool) {
 }
 
 // SetCount sets field value
-func (o *SearchAssetResponseDto) SetCount(v int32) {
+func (o *SearchAssetResponseDto) SetCount(v int64) {
 	o.Count = v
 }
 

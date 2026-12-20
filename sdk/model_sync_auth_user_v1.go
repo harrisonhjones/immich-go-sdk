@@ -41,9 +41,9 @@ type SyncAuthUserV1 struct {
 	// User profile changed at
 	ProfileChangedAt time.Time `json:"profileChangedAt" validate:"regexp=^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"`
 	// Quota size in bytes
-	QuotaSizeInBytes NullableInt32 `json:"quotaSizeInBytes"`
+	QuotaSizeInBytes NullableInt64 `json:"quotaSizeInBytes"`
 	// Quota usage in bytes
-	QuotaUsageInBytes int32 `json:"quotaUsageInBytes"`
+	QuotaUsageInBytes int64 `json:"quotaUsageInBytes"`
 	// User storage label
 	StorageLabel NullableString `json:"storageLabel"`
 	AdditionalProperties map[string]interface{}
@@ -55,7 +55,7 @@ type _SyncAuthUserV1 SyncAuthUserV1
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewSyncAuthUserV1(deletedAt NullableTime, email string, hasProfileImage bool, id string, isAdmin bool, name string, oauthId string, pinCode NullableString, profileChangedAt time.Time, quotaSizeInBytes NullableInt32, quotaUsageInBytes int32, storageLabel NullableString) *SyncAuthUserV1 {
+func NewSyncAuthUserV1(deletedAt NullableTime, email string, hasProfileImage bool, id string, isAdmin bool, name string, oauthId string, pinCode NullableString, profileChangedAt time.Time, quotaSizeInBytes NullableInt64, quotaUsageInBytes int64, storageLabel NullableString) *SyncAuthUserV1 {
 	this := SyncAuthUserV1{}
 	this.DeletedAt = deletedAt
 	this.Email = email
@@ -343,10 +343,10 @@ func (o *SyncAuthUserV1) SetProfileChangedAt(v time.Time) {
 }
 
 // GetQuotaSizeInBytes returns the QuotaSizeInBytes field value
-// If the value is explicit nil, the zero value for int32 will be returned
-func (o *SyncAuthUserV1) GetQuotaSizeInBytes() int32 {
+// If the value is explicit nil, the zero value for int64 will be returned
+func (o *SyncAuthUserV1) GetQuotaSizeInBytes() int64 {
 	if o == nil || o.QuotaSizeInBytes.Get() == nil {
-		var ret int32
+		var ret int64
 		return ret
 	}
 
@@ -356,7 +356,7 @@ func (o *SyncAuthUserV1) GetQuotaSizeInBytes() int32 {
 // GetQuotaSizeInBytesOk returns a tuple with the QuotaSizeInBytes field value
 // and a boolean to check if the value has been set.
 // NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *SyncAuthUserV1) GetQuotaSizeInBytesOk() (*int32, bool) {
+func (o *SyncAuthUserV1) GetQuotaSizeInBytesOk() (*int64, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -364,14 +364,14 @@ func (o *SyncAuthUserV1) GetQuotaSizeInBytesOk() (*int32, bool) {
 }
 
 // SetQuotaSizeInBytes sets field value
-func (o *SyncAuthUserV1) SetQuotaSizeInBytes(v int32) {
+func (o *SyncAuthUserV1) SetQuotaSizeInBytes(v int64) {
 	o.QuotaSizeInBytes.Set(&v)
 }
 
 // GetQuotaUsageInBytes returns the QuotaUsageInBytes field value
-func (o *SyncAuthUserV1) GetQuotaUsageInBytes() int32 {
+func (o *SyncAuthUserV1) GetQuotaUsageInBytes() int64 {
 	if o == nil {
-		var ret int32
+		var ret int64
 		return ret
 	}
 
@@ -380,7 +380,7 @@ func (o *SyncAuthUserV1) GetQuotaUsageInBytes() int32 {
 
 // GetQuotaUsageInBytesOk returns a tuple with the QuotaUsageInBytes field value
 // and a boolean to check if the value has been set.
-func (o *SyncAuthUserV1) GetQuotaUsageInBytesOk() (*int32, bool) {
+func (o *SyncAuthUserV1) GetQuotaUsageInBytesOk() (*int64, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -388,7 +388,7 @@ func (o *SyncAuthUserV1) GetQuotaUsageInBytesOk() (*int32, bool) {
 }
 
 // SetQuotaUsageInBytes sets field value
-func (o *SyncAuthUserV1) SetQuotaUsageInBytes(v int32) {
+func (o *SyncAuthUserV1) SetQuotaUsageInBytes(v int64) {
 	o.QuotaUsageInBytes = v
 }
 

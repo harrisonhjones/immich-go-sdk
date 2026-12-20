@@ -605,7 +605,7 @@ type ApiGetAllPeopleRequest struct {
 	isFavorite *bool
 	isHidden *bool
 	name *string
-	page *int32
+	page *int64
 	sharedById *string
 	sharedWithId *string
 	size *int32
@@ -643,7 +643,7 @@ func (r ApiGetAllPeopleRequest) Name(name string) ApiGetAllPeopleRequest {
 }
 
 // Page number for pagination
-func (r ApiGetAllPeopleRequest) Page(page int32) ApiGetAllPeopleRequest {
+func (r ApiGetAllPeopleRequest) Page(page int64) ApiGetAllPeopleRequest {
 	r.page = &page
 	return r
 }
@@ -730,7 +730,7 @@ func (a *PeopleAPIService) GetAllPeopleExecute(r ApiGetAllPeopleRequest) (*Peopl
 	if r.page != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "page", r.page, "form", "")
 	} else {
-		var defaultValue int32 = 1
+		var defaultValue int64 = 1
 		parameterAddToHeaderOrQuery(localVarQueryParams, "page", defaultValue, "form", "")
 		r.page = &defaultValue
 	}

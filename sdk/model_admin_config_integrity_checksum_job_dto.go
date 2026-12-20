@@ -27,7 +27,7 @@ type AdminConfigIntegrityChecksumJobDto struct {
 	// Percentage limit of the integrity checksum job
 	PercentageLimit float64 `json:"percentageLimit"`
 	// How long the integrity checksum job may run for
-	TimeLimit int32 `json:"timeLimit"`
+	TimeLimit int64 `json:"timeLimit"`
 	AdditionalProperties map[string]interface{}
 }
 
@@ -37,7 +37,7 @@ type _AdminConfigIntegrityChecksumJobDto AdminConfigIntegrityChecksumJobDto
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewAdminConfigIntegrityChecksumJobDto(cronExpression string, enabled bool, percentageLimit float64, timeLimit int32) *AdminConfigIntegrityChecksumJobDto {
+func NewAdminConfigIntegrityChecksumJobDto(cronExpression string, enabled bool, percentageLimit float64, timeLimit int64) *AdminConfigIntegrityChecksumJobDto {
 	this := AdminConfigIntegrityChecksumJobDto{}
 	this.CronExpression = cronExpression
 	this.Enabled = enabled
@@ -127,9 +127,9 @@ func (o *AdminConfigIntegrityChecksumJobDto) SetPercentageLimit(v float64) {
 }
 
 // GetTimeLimit returns the TimeLimit field value
-func (o *AdminConfigIntegrityChecksumJobDto) GetTimeLimit() int32 {
+func (o *AdminConfigIntegrityChecksumJobDto) GetTimeLimit() int64 {
 	if o == nil {
-		var ret int32
+		var ret int64
 		return ret
 	}
 
@@ -138,7 +138,7 @@ func (o *AdminConfigIntegrityChecksumJobDto) GetTimeLimit() int32 {
 
 // GetTimeLimitOk returns a tuple with the TimeLimit field value
 // and a boolean to check if the value has been set.
-func (o *AdminConfigIntegrityChecksumJobDto) GetTimeLimitOk() (*int32, bool) {
+func (o *AdminConfigIntegrityChecksumJobDto) GetTimeLimitOk() (*int64, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -146,7 +146,7 @@ func (o *AdminConfigIntegrityChecksumJobDto) GetTimeLimitOk() (*int32, bool) {
 }
 
 // SetTimeLimit sets field value
-func (o *AdminConfigIntegrityChecksumJobDto) SetTimeLimit(v int32) {
+func (o *AdminConfigIntegrityChecksumJobDto) SetTimeLimit(v int64) {
 	o.TimeLimit = v
 }
 

@@ -23,19 +23,19 @@ type SyncAssetFaceV1 struct {
 	// Asset ID
 	AssetId string `json:"assetId" validate:"regexp=^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-4[0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12})$"`
 	// Bounding box X1
-	BoundingBoxX1 int32 `json:"boundingBoxX1"`
+	BoundingBoxX1 int64 `json:"boundingBoxX1"`
 	// Bounding box X2
-	BoundingBoxX2 int32 `json:"boundingBoxX2"`
+	BoundingBoxX2 int64 `json:"boundingBoxX2"`
 	// Bounding box Y1
-	BoundingBoxY1 int32 `json:"boundingBoxY1"`
+	BoundingBoxY1 int64 `json:"boundingBoxY1"`
 	// Bounding box Y2
-	BoundingBoxY2 int32 `json:"boundingBoxY2"`
+	BoundingBoxY2 int64 `json:"boundingBoxY2"`
 	// Asset face ID
 	Id string `json:"id" validate:"regexp=^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-4[0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12})$"`
 	// Image height
-	ImageHeight int32 `json:"imageHeight"`
+	ImageHeight int64 `json:"imageHeight"`
 	// Image width
-	ImageWidth int32 `json:"imageWidth"`
+	ImageWidth int64 `json:"imageWidth"`
 	// Person ID
 	PersonId NullableString `json:"personId"`
 	// Source type
@@ -49,7 +49,7 @@ type _SyncAssetFaceV1 SyncAssetFaceV1
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewSyncAssetFaceV1(assetId string, boundingBoxX1 int32, boundingBoxX2 int32, boundingBoxY1 int32, boundingBoxY2 int32, id string, imageHeight int32, imageWidth int32, personId NullableString, sourceType string) *SyncAssetFaceV1 {
+func NewSyncAssetFaceV1(assetId string, boundingBoxX1 int64, boundingBoxX2 int64, boundingBoxY1 int64, boundingBoxY2 int64, id string, imageHeight int64, imageWidth int64, personId NullableString, sourceType string) *SyncAssetFaceV1 {
 	this := SyncAssetFaceV1{}
 	this.AssetId = assetId
 	this.BoundingBoxX1 = boundingBoxX1
@@ -97,9 +97,9 @@ func (o *SyncAssetFaceV1) SetAssetId(v string) {
 }
 
 // GetBoundingBoxX1 returns the BoundingBoxX1 field value
-func (o *SyncAssetFaceV1) GetBoundingBoxX1() int32 {
+func (o *SyncAssetFaceV1) GetBoundingBoxX1() int64 {
 	if o == nil {
-		var ret int32
+		var ret int64
 		return ret
 	}
 
@@ -108,7 +108,7 @@ func (o *SyncAssetFaceV1) GetBoundingBoxX1() int32 {
 
 // GetBoundingBoxX1Ok returns a tuple with the BoundingBoxX1 field value
 // and a boolean to check if the value has been set.
-func (o *SyncAssetFaceV1) GetBoundingBoxX1Ok() (*int32, bool) {
+func (o *SyncAssetFaceV1) GetBoundingBoxX1Ok() (*int64, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -116,14 +116,14 @@ func (o *SyncAssetFaceV1) GetBoundingBoxX1Ok() (*int32, bool) {
 }
 
 // SetBoundingBoxX1 sets field value
-func (o *SyncAssetFaceV1) SetBoundingBoxX1(v int32) {
+func (o *SyncAssetFaceV1) SetBoundingBoxX1(v int64) {
 	o.BoundingBoxX1 = v
 }
 
 // GetBoundingBoxX2 returns the BoundingBoxX2 field value
-func (o *SyncAssetFaceV1) GetBoundingBoxX2() int32 {
+func (o *SyncAssetFaceV1) GetBoundingBoxX2() int64 {
 	if o == nil {
-		var ret int32
+		var ret int64
 		return ret
 	}
 
@@ -132,7 +132,7 @@ func (o *SyncAssetFaceV1) GetBoundingBoxX2() int32 {
 
 // GetBoundingBoxX2Ok returns a tuple with the BoundingBoxX2 field value
 // and a boolean to check if the value has been set.
-func (o *SyncAssetFaceV1) GetBoundingBoxX2Ok() (*int32, bool) {
+func (o *SyncAssetFaceV1) GetBoundingBoxX2Ok() (*int64, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -140,14 +140,14 @@ func (o *SyncAssetFaceV1) GetBoundingBoxX2Ok() (*int32, bool) {
 }
 
 // SetBoundingBoxX2 sets field value
-func (o *SyncAssetFaceV1) SetBoundingBoxX2(v int32) {
+func (o *SyncAssetFaceV1) SetBoundingBoxX2(v int64) {
 	o.BoundingBoxX2 = v
 }
 
 // GetBoundingBoxY1 returns the BoundingBoxY1 field value
-func (o *SyncAssetFaceV1) GetBoundingBoxY1() int32 {
+func (o *SyncAssetFaceV1) GetBoundingBoxY1() int64 {
 	if o == nil {
-		var ret int32
+		var ret int64
 		return ret
 	}
 
@@ -156,7 +156,7 @@ func (o *SyncAssetFaceV1) GetBoundingBoxY1() int32 {
 
 // GetBoundingBoxY1Ok returns a tuple with the BoundingBoxY1 field value
 // and a boolean to check if the value has been set.
-func (o *SyncAssetFaceV1) GetBoundingBoxY1Ok() (*int32, bool) {
+func (o *SyncAssetFaceV1) GetBoundingBoxY1Ok() (*int64, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -164,14 +164,14 @@ func (o *SyncAssetFaceV1) GetBoundingBoxY1Ok() (*int32, bool) {
 }
 
 // SetBoundingBoxY1 sets field value
-func (o *SyncAssetFaceV1) SetBoundingBoxY1(v int32) {
+func (o *SyncAssetFaceV1) SetBoundingBoxY1(v int64) {
 	o.BoundingBoxY1 = v
 }
 
 // GetBoundingBoxY2 returns the BoundingBoxY2 field value
-func (o *SyncAssetFaceV1) GetBoundingBoxY2() int32 {
+func (o *SyncAssetFaceV1) GetBoundingBoxY2() int64 {
 	if o == nil {
-		var ret int32
+		var ret int64
 		return ret
 	}
 
@@ -180,7 +180,7 @@ func (o *SyncAssetFaceV1) GetBoundingBoxY2() int32 {
 
 // GetBoundingBoxY2Ok returns a tuple with the BoundingBoxY2 field value
 // and a boolean to check if the value has been set.
-func (o *SyncAssetFaceV1) GetBoundingBoxY2Ok() (*int32, bool) {
+func (o *SyncAssetFaceV1) GetBoundingBoxY2Ok() (*int64, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -188,7 +188,7 @@ func (o *SyncAssetFaceV1) GetBoundingBoxY2Ok() (*int32, bool) {
 }
 
 // SetBoundingBoxY2 sets field value
-func (o *SyncAssetFaceV1) SetBoundingBoxY2(v int32) {
+func (o *SyncAssetFaceV1) SetBoundingBoxY2(v int64) {
 	o.BoundingBoxY2 = v
 }
 
@@ -217,9 +217,9 @@ func (o *SyncAssetFaceV1) SetId(v string) {
 }
 
 // GetImageHeight returns the ImageHeight field value
-func (o *SyncAssetFaceV1) GetImageHeight() int32 {
+func (o *SyncAssetFaceV1) GetImageHeight() int64 {
 	if o == nil {
-		var ret int32
+		var ret int64
 		return ret
 	}
 
@@ -228,7 +228,7 @@ func (o *SyncAssetFaceV1) GetImageHeight() int32 {
 
 // GetImageHeightOk returns a tuple with the ImageHeight field value
 // and a boolean to check if the value has been set.
-func (o *SyncAssetFaceV1) GetImageHeightOk() (*int32, bool) {
+func (o *SyncAssetFaceV1) GetImageHeightOk() (*int64, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -236,14 +236,14 @@ func (o *SyncAssetFaceV1) GetImageHeightOk() (*int32, bool) {
 }
 
 // SetImageHeight sets field value
-func (o *SyncAssetFaceV1) SetImageHeight(v int32) {
+func (o *SyncAssetFaceV1) SetImageHeight(v int64) {
 	o.ImageHeight = v
 }
 
 // GetImageWidth returns the ImageWidth field value
-func (o *SyncAssetFaceV1) GetImageWidth() int32 {
+func (o *SyncAssetFaceV1) GetImageWidth() int64 {
 	if o == nil {
-		var ret int32
+		var ret int64
 		return ret
 	}
 
@@ -252,7 +252,7 @@ func (o *SyncAssetFaceV1) GetImageWidth() int32 {
 
 // GetImageWidthOk returns a tuple with the ImageWidth field value
 // and a boolean to check if the value has been set.
-func (o *SyncAssetFaceV1) GetImageWidthOk() (*int32, bool) {
+func (o *SyncAssetFaceV1) GetImageWidthOk() (*int64, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -260,7 +260,7 @@ func (o *SyncAssetFaceV1) GetImageWidthOk() (*int32, bool) {
 }
 
 // SetImageWidth sets field value
-func (o *SyncAssetFaceV1) SetImageWidth(v int32) {
+func (o *SyncAssetFaceV1) SetImageWidth(v int64) {
 	o.ImageWidth = v
 }
 

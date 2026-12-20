@@ -320,8 +320,8 @@ func main() {
 	isTrashed := true // bool | Include trashed memories (optional)
 	isUpcoming := true // bool | Filter by memories that have not been shown yet (optional)
 	order := openapiclient.MemorySearchOrder("asc") // MemorySearchOrder |  (optional)
-	page := int32(56) // int32 | Page number (optional)
-	size := int32(56) // int32 | Number of memories to return (optional)
+	page := int64(789) // int64 | Page number (optional)
+	size := int64(789) // int64 | Number of memories to return (optional)
 	type_ := openapiclient.MemoryType("on_this_day") // MemoryType |  (optional)
 
 	configuration := openapiclient.NewConfiguration()
@@ -353,8 +353,8 @@ Name | Type | Description  | Notes
  **isTrashed** | **bool** | Include trashed memories | 
  **isUpcoming** | **bool** | Filter by memories that have not been shown yet | 
  **order** | [**MemorySearchOrder**](MemorySearchOrder.md) |  | 
- **page** | **int32** | Page number | 
- **size** | **int32** | Number of memories to return | 
+ **page** | **int64** | Page number | 
+ **size** | **int64** | Number of memories to return | 
  **type_** | [**MemoryType**](MemoryType.md) |  | 
 
 ### Return type
@@ -475,8 +475,8 @@ func main() {
 	isTrashed := true // bool | Include trashed memories (optional)
 	isUpcoming := true // bool | Filter by memories that have not been shown yet (optional)
 	order := openapiclient.MemorySearchOrder("asc") // MemorySearchOrder |  (optional)
-	page := int32(56) // int32 | Page number (optional)
-	size := int32(56) // int32 | Number of memories to return (optional)
+	page := int64(789) // int64 | Page number (optional)
+	size := int64(789) // int64 | Number of memories to return (optional)
 	type_ := openapiclient.MemoryType("on_this_day") // MemoryType |  (optional)
 
 	configuration := openapiclient.NewConfiguration()
@@ -508,8 +508,8 @@ Name | Type | Description  | Notes
  **isTrashed** | **bool** | Include trashed memories | 
  **isUpcoming** | **bool** | Filter by memories that have not been shown yet | 
  **order** | [**MemorySearchOrder**](MemorySearchOrder.md) |  | 
- **page** | **int32** | Page number | 
- **size** | **int32** | Number of memories to return | 
+ **page** | **int64** | Page number | 
+ **size** | **int64** | Number of memories to return | 
  **type_** | [**MemoryType**](MemoryType.md) |  | 
 
 ### Return type

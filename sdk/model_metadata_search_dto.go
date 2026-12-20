@@ -92,7 +92,7 @@ type MetadataSearchDto struct {
 	OriginalPath *string `json:"originalPath,omitempty"`
 	// Page number
 	// Deprecated
-	Page *int32 `json:"page,omitempty"`
+	Page *int64 `json:"page,omitempty"`
 	// Filter by person IDs
 	// Deprecated
 	PersonIds []string `json:"personIds,omitempty"`
@@ -1098,9 +1098,9 @@ func (o *MetadataSearchDto) SetOriginalPath(v string) {
 
 // GetPage returns the Page field value if set, zero value otherwise.
 // Deprecated
-func (o *MetadataSearchDto) GetPage() int32 {
+func (o *MetadataSearchDto) GetPage() int64 {
 	if o == nil || IsNil(o.Page) {
-		var ret int32
+		var ret int64
 		return ret
 	}
 	return *o.Page
@@ -1109,7 +1109,7 @@ func (o *MetadataSearchDto) GetPage() int32 {
 // GetPageOk returns a tuple with the Page field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 // Deprecated
-func (o *MetadataSearchDto) GetPageOk() (*int32, bool) {
+func (o *MetadataSearchDto) GetPageOk() (*int64, bool) {
 	if o == nil || IsNil(o.Page) {
 		return nil, false
 	}
@@ -1125,9 +1125,9 @@ func (o *MetadataSearchDto) HasPage() bool {
 	return false
 }
 
-// SetPage gets a reference to the given int32 and assigns it to the Page field.
+// SetPage gets a reference to the given int64 and assigns it to the Page field.
 // Deprecated
-func (o *MetadataSearchDto) SetPage(v int32) {
+func (o *MetadataSearchDto) SetPage(v int64) {
 	o.Page = &v
 }
 

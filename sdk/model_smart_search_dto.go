@@ -72,7 +72,7 @@ type SmartSearchDto struct {
 	Ocr *string `json:"ocr,omitempty"`
 	// Page number
 	// Deprecated
-	Page *int32 `json:"page,omitempty"`
+	Page *int64 `json:"page,omitempty"`
 	// Filter by person IDs
 	// Deprecated
 	PersonIds []string `json:"personIds,omitempty"`
@@ -827,9 +827,9 @@ func (o *SmartSearchDto) SetOcr(v string) {
 
 // GetPage returns the Page field value if set, zero value otherwise.
 // Deprecated
-func (o *SmartSearchDto) GetPage() int32 {
+func (o *SmartSearchDto) GetPage() int64 {
 	if o == nil || IsNil(o.Page) {
-		var ret int32
+		var ret int64
 		return ret
 	}
 	return *o.Page
@@ -838,7 +838,7 @@ func (o *SmartSearchDto) GetPage() int32 {
 // GetPageOk returns a tuple with the Page field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 // Deprecated
-func (o *SmartSearchDto) GetPageOk() (*int32, bool) {
+func (o *SmartSearchDto) GetPageOk() (*int64, bool) {
 	if o == nil || IsNil(o.Page) {
 		return nil, false
 	}
@@ -854,9 +854,9 @@ func (o *SmartSearchDto) HasPage() bool {
 	return false
 }
 
-// SetPage gets a reference to the given int32 and assigns it to the Page field.
+// SetPage gets a reference to the given int64 and assigns it to the Page field.
 // Deprecated
-func (o *SmartSearchDto) SetPage(v int32) {
+func (o *SmartSearchDto) SetPage(v int64) {
 	o.Page = &v
 }
 

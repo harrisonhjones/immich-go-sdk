@@ -6,7 +6,7 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **Enabled** | **bool** | Whether the task is enabled | 
 **MaxDistance** | **float64** | Maximum distance threshold for face recognition | 
-**MinFaces** | **int32** | Minimum number of faces required for recognition | 
+**MinFaces** | **int64** | Minimum number of faces required for recognition | 
 **MinScore** | **float64** | Minimum confidence score for face detection | 
 **ModelName** | **string** | Name of the model to use | 
 
@@ -14,7 +14,7 @@ Name | Type | Description | Notes
 
 ### NewAdminConfigFacialRecognitionDto
 
-`func NewAdminConfigFacialRecognitionDto(enabled bool, maxDistance float64, minFaces int32, minScore float64, modelName string, ) *AdminConfigFacialRecognitionDto`
+`func NewAdminConfigFacialRecognitionDto(enabled bool, maxDistance float64, minFaces int64, minScore float64, modelName string, ) *AdminConfigFacialRecognitionDto`
 
 NewAdminConfigFacialRecognitionDto instantiates a new AdminConfigFacialRecognitionDto object
 This constructor will assign default values to properties that have it defined,
@@ -71,20 +71,20 @@ SetMaxDistance sets MaxDistance field to given value.
 
 ### GetMinFaces
 
-`func (o *AdminConfigFacialRecognitionDto) GetMinFaces() int32`
+`func (o *AdminConfigFacialRecognitionDto) GetMinFaces() int64`
 
 GetMinFaces returns the MinFaces field if non-nil, zero value otherwise.
 
 ### GetMinFacesOk
 
-`func (o *AdminConfigFacialRecognitionDto) GetMinFacesOk() (*int32, bool)`
+`func (o *AdminConfigFacialRecognitionDto) GetMinFacesOk() (*int64, bool)`
 
 GetMinFacesOk returns a tuple with the MinFaces field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetMinFaces
 
-`func (o *AdminConfigFacialRecognitionDto) SetMinFaces(v int32)`
+`func (o *AdminConfigFacialRecognitionDto) SetMinFaces(v int64)`
 
 SetMinFaces sets MinFaces field to given value.
 

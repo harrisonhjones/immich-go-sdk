@@ -460,7 +460,7 @@ import (
 
 func main() {
 	id := "38400000-8cf0-11bd-b23e-10b96e4ef00d" // string | 
-	assetEditsCreateDto := *openapiclient.NewAssetEditsCreateDto([]openapiclient.AssetEditActionItemDto{*openapiclient.NewAssetEditActionItemDto(openapiclient.AssetEditAction("crop"), *openapiclient.NewAssetEditActionItemDtoParameters(int32(123), int32(123), int32(123), int32(123), int32(123), openapiclient.MirrorAxis("horizontal")))}) // AssetEditsCreateDto | 
+	assetEditsCreateDto := *openapiclient.NewAssetEditsCreateDto([]openapiclient.AssetEditActionItemDto{*openapiclient.NewAssetEditActionItemDto(openapiclient.AssetEditAction("crop"), *openapiclient.NewAssetEditActionItemDtoParameters(int64(123), int64(123), int64(123), int64(123), int32(123), openapiclient.MirrorAxis("horizontal")))}) // AssetEditsCreateDto | 
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
@@ -1109,7 +1109,7 @@ import (
 func main() {
 	id := "38400000-8cf0-11bd-b23e-10b96e4ef00d" // string | 
 	sessionId := "38400000-8cf0-11bd-b23e-10b96e4ef00d" // string | 
-	variantIndex := int32(56) // int32 | 
+	variantIndex := int64(789) // int64 | 
 	key := "key_example" // string |  (optional)
 	slug := "slug_example" // string |  (optional)
 	xImmichHlsPos := float32(8.14) // float32 |  (optional)
@@ -1134,7 +1134,7 @@ Name | Type | Description  | Notes
 **ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
 **id** | **string** |  | 
 **sessionId** | **string** |  | 
-**variantIndex** | **int32** |  | 
+**variantIndex** | **int64** |  | 
 
 ### Other Parameters
 
@@ -1192,10 +1192,10 @@ func main() {
 	filename := "filename_example" // string | 
 	id := "38400000-8cf0-11bd-b23e-10b96e4ef00d" // string | 
 	sessionId := "38400000-8cf0-11bd-b23e-10b96e4ef00d" // string | 
-	variantIndex := int32(56) // int32 | 
+	variantIndex := int64(789) // int64 | 
 	key := "key_example" // string |  (optional)
 	slug := "slug_example" // string |  (optional)
-	xImmichHlsMsn := int32(56) // int32 |  (optional)
+	xImmichHlsMsn := int64(789) // int64 |  (optional)
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
@@ -1218,7 +1218,7 @@ Name | Type | Description  | Notes
 **filename** | **string** |  | 
 **id** | **string** |  | 
 **sessionId** | **string** |  | 
-**variantIndex** | **int32** |  | 
+**variantIndex** | **int64** |  | 
 
 ### Other Parameters
 
@@ -1233,7 +1233,7 @@ Name | Type | Description  | Notes
 
  **key** | **string** |  | 
  **slug** | **string** |  | 
- **xImmichHlsMsn** | **int32** |  | 
+ **xImmichHlsMsn** | **int64** |  | 
 
 ### Return type
 
@@ -1761,7 +1761,7 @@ func main() {
 	key := "key_example" // string |  (optional)
 	slug := "slug_example" // string |  (optional)
 	xImmichChecksum := "xImmichChecksum_example" // string | sha1 checksum that can be used for duplicate detection before the file is uploaded (optional)
-	duration := int32(56) // int32 | Duration in milliseconds (for videos) (optional)
+	duration := int64(789) // int64 | Duration in milliseconds (for videos) (optional)
 	filename := "filename_example" // string | Filename (optional)
 	isFavorite := true // bool | Mark as favorite (optional)
 	livePhotoVideoId := "38400000-8cf0-11bd-b23e-10b96e4ef00d" // string | Live photo video ID (optional)
@@ -1798,7 +1798,7 @@ Name | Type | Description  | Notes
  **key** | **string** |  | 
  **slug** | **string** |  | 
  **xImmichChecksum** | **string** | sha1 checksum that can be used for duplicate detection before the file is uploaded | 
- **duration** | **int32** | Duration in milliseconds (for videos) | 
+ **duration** | **int64** | Duration in milliseconds (for videos) | 
  **filename** | **string** | Filename | 
  **isFavorite** | **bool** | Mark as favorite | 
  **livePhotoVideoId** | **string** | Live photo video ID | 

@@ -8,7 +8,7 @@ Name | Type | Description | Notes
 **Active** | **bool** |  | 
 **Error** | Pointer to **string** |  | [optional] 
 **FutoBackupsJobId** | Pointer to **string** | FUTO Backups job ID | [optional] 
-**Progress** | Pointer to **int32** |  | [optional] 
+**Progress** | Pointer to **int64** |  | [optional] 
 **Task** | Pointer to **string** |  | [optional] 
 
 ## Methods
@@ -122,20 +122,20 @@ HasFutoBackupsJobId returns a boolean if a field has been set.
 
 ### GetProgress
 
-`func (o *MaintenanceStatusResponseDto) GetProgress() int32`
+`func (o *MaintenanceStatusResponseDto) GetProgress() int64`
 
 GetProgress returns the Progress field if non-nil, zero value otherwise.
 
 ### GetProgressOk
 
-`func (o *MaintenanceStatusResponseDto) GetProgressOk() (*int32, bool)`
+`func (o *MaintenanceStatusResponseDto) GetProgressOk() (*int64, bool)`
 
 GetProgressOk returns a tuple with the Progress field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetProgress
 
-`func (o *MaintenanceStatusResponseDto) SetProgress(v int32)`
+`func (o *MaintenanceStatusResponseDto) SetProgress(v int64)`
 
 SetProgress sets Progress field to given value.
 

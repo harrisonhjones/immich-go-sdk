@@ -5,7 +5,7 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **Enabled** | **bool** | Whether the task is enabled | 
-**MaxResolution** | **int32** | Maximum resolution for OCR processing | 
+**MaxResolution** | **int64** | Maximum resolution for OCR processing | 
 **MinDetectionScore** | **float64** | Minimum confidence score for text detection | 
 **MinRecognitionScore** | **float64** | Minimum confidence score for text recognition | 
 **ModelName** | **string** | Name of the model to use | 
@@ -14,7 +14,7 @@ Name | Type | Description | Notes
 
 ### NewAdminConfigOcrDto
 
-`func NewAdminConfigOcrDto(enabled bool, maxResolution int32, minDetectionScore float64, minRecognitionScore float64, modelName string, ) *AdminConfigOcrDto`
+`func NewAdminConfigOcrDto(enabled bool, maxResolution int64, minDetectionScore float64, minRecognitionScore float64, modelName string, ) *AdminConfigOcrDto`
 
 NewAdminConfigOcrDto instantiates a new AdminConfigOcrDto object
 This constructor will assign default values to properties that have it defined,
@@ -51,20 +51,20 @@ SetEnabled sets Enabled field to given value.
 
 ### GetMaxResolution
 
-`func (o *AdminConfigOcrDto) GetMaxResolution() int32`
+`func (o *AdminConfigOcrDto) GetMaxResolution() int64`
 
 GetMaxResolution returns the MaxResolution field if non-nil, zero value otherwise.
 
 ### GetMaxResolutionOk
 
-`func (o *AdminConfigOcrDto) GetMaxResolutionOk() (*int32, bool)`
+`func (o *AdminConfigOcrDto) GetMaxResolutionOk() (*int64, bool)`
 
 GetMaxResolutionOk returns a tuple with the MaxResolution field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetMaxResolution
 
-`func (o *AdminConfigOcrDto) SetMaxResolution(v int32)`
+`func (o *AdminConfigOcrDto) SetMaxResolution(v int64)`
 
 SetMaxResolution sets MaxResolution field to given value.
 

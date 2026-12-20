@@ -24,7 +24,7 @@ type SessionCreateDto struct {
 	// Device type
 	DeviceType NullableString `json:"deviceType,omitempty"`
 	// Session duration in seconds
-	Duration *int32 `json:"duration,omitempty"`
+	Duration *int64 `json:"duration,omitempty"`
 	AdditionalProperties map[string]interface{}
 }
 
@@ -132,9 +132,9 @@ func (o *SessionCreateDto) UnsetDeviceType() {
 }
 
 // GetDuration returns the Duration field value if set, zero value otherwise.
-func (o *SessionCreateDto) GetDuration() int32 {
+func (o *SessionCreateDto) GetDuration() int64 {
 	if o == nil || IsNil(o.Duration) {
-		var ret int32
+		var ret int64
 		return ret
 	}
 	return *o.Duration
@@ -142,7 +142,7 @@ func (o *SessionCreateDto) GetDuration() int32 {
 
 // GetDurationOk returns a tuple with the Duration field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *SessionCreateDto) GetDurationOk() (*int32, bool) {
+func (o *SessionCreateDto) GetDurationOk() (*int64, bool) {
 	if o == nil || IsNil(o.Duration) {
 		return nil, false
 	}
@@ -158,8 +158,8 @@ func (o *SessionCreateDto) HasDuration() bool {
 	return false
 }
 
-// SetDuration gets a reference to the given int32 and assigns it to the Duration field.
-func (o *SessionCreateDto) SetDuration(v int32) {
+// SetDuration gets a reference to the given int64 and assigns it to the Duration field.
+func (o *SessionCreateDto) SetDuration(v int64) {
 	o.Duration = &v
 }
 

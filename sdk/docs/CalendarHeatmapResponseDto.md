@@ -7,13 +7,13 @@ Name | Type | Description | Notes
 **From** | **string** | Start date in UTC | 
 **Series** | [**[]CalendarHeatmapResponseDtoSeriesInner**](CalendarHeatmapResponseDtoSeriesInner.md) |  | 
 **To** | **string** | End date in UTC | 
-**TotalCount** | **int32** | Total activity count over the period | 
+**TotalCount** | **int64** | Total activity count over the period | 
 
 ## Methods
 
 ### NewCalendarHeatmapResponseDto
 
-`func NewCalendarHeatmapResponseDto(from string, series []CalendarHeatmapResponseDtoSeriesInner, to string, totalCount int32, ) *CalendarHeatmapResponseDto`
+`func NewCalendarHeatmapResponseDto(from string, series []CalendarHeatmapResponseDtoSeriesInner, to string, totalCount int64, ) *CalendarHeatmapResponseDto`
 
 NewCalendarHeatmapResponseDto instantiates a new CalendarHeatmapResponseDto object
 This constructor will assign default values to properties that have it defined,
@@ -90,20 +90,20 @@ SetTo sets To field to given value.
 
 ### GetTotalCount
 
-`func (o *CalendarHeatmapResponseDto) GetTotalCount() int32`
+`func (o *CalendarHeatmapResponseDto) GetTotalCount() int64`
 
 GetTotalCount returns the TotalCount field if non-nil, zero value otherwise.
 
 ### GetTotalCountOk
 
-`func (o *CalendarHeatmapResponseDto) GetTotalCountOk() (*int32, bool)`
+`func (o *CalendarHeatmapResponseDto) GetTotalCountOk() (*int64, bool)`
 
 GetTotalCountOk returns a tuple with the TotalCount field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetTotalCount
 
-`func (o *CalendarHeatmapResponseDto) SetTotalCount(v int32)`
+`func (o *CalendarHeatmapResponseDto) SetTotalCount(v int64)`
 
 SetTotalCount sets TotalCount field to given value.
 

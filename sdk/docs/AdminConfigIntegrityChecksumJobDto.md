@@ -7,13 +7,13 @@ Name | Type | Description | Notes
 **CronExpression** | **string** | Cron expression for when the integrity check should run | 
 **Enabled** | **bool** | Enabled | 
 **PercentageLimit** | **float64** | Percentage limit of the integrity checksum job | 
-**TimeLimit** | **int32** | How long the integrity checksum job may run for | 
+**TimeLimit** | **int64** | How long the integrity checksum job may run for | 
 
 ## Methods
 
 ### NewAdminConfigIntegrityChecksumJobDto
 
-`func NewAdminConfigIntegrityChecksumJobDto(cronExpression string, enabled bool, percentageLimit float64, timeLimit int32, ) *AdminConfigIntegrityChecksumJobDto`
+`func NewAdminConfigIntegrityChecksumJobDto(cronExpression string, enabled bool, percentageLimit float64, timeLimit int64, ) *AdminConfigIntegrityChecksumJobDto`
 
 NewAdminConfigIntegrityChecksumJobDto instantiates a new AdminConfigIntegrityChecksumJobDto object
 This constructor will assign default values to properties that have it defined,
@@ -90,20 +90,20 @@ SetPercentageLimit sets PercentageLimit field to given value.
 
 ### GetTimeLimit
 
-`func (o *AdminConfigIntegrityChecksumJobDto) GetTimeLimit() int32`
+`func (o *AdminConfigIntegrityChecksumJobDto) GetTimeLimit() int64`
 
 GetTimeLimit returns the TimeLimit field if non-nil, zero value otherwise.
 
 ### GetTimeLimitOk
 
-`func (o *AdminConfigIntegrityChecksumJobDto) GetTimeLimitOk() (*int32, bool)`
+`func (o *AdminConfigIntegrityChecksumJobDto) GetTimeLimitOk() (*int64, bool)`
 
 GetTimeLimitOk returns a tuple with the TimeLimit field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetTimeLimit
 
-`func (o *AdminConfigIntegrityChecksumJobDto) SetTimeLimit(v int32)`
+`func (o *AdminConfigIntegrityChecksumJobDto) SetTimeLimit(v int64)`
 
 SetTimeLimit sets TimeLimit field to given value.
 

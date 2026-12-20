@@ -28,7 +28,7 @@ type AlbumResponseDto struct {
 	// First entry is always the album owner. Second entry is the auth user, if it differs from the owner. The rest are ordered alphabetically.
 	AlbumUsers []AlbumUserResponseDto `json:"albumUsers"`
 	// Number of assets
-	AssetCount int32 `json:"assetCount"`
+	AssetCount int64 `json:"assetCount"`
 	ContributorCounts []ContributorCountResponseDto `json:"contributorCounts,omitempty"`
 	// Creation date
 	CreatedAt time.Time `json:"createdAt"`
@@ -62,7 +62,7 @@ type _AlbumResponseDto AlbumResponseDto
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewAlbumResponseDto(albumName string, albumThumbnailAssetId NullableString, albumUsers []AlbumUserResponseDto, assetCount int32, createdAt time.Time, description NullableString, hasSharedLink bool, id string, isActivityEnabled bool, isPinned bool, shared bool, updatedAt time.Time) *AlbumResponseDto {
+func NewAlbumResponseDto(albumName string, albumThumbnailAssetId NullableString, albumUsers []AlbumUserResponseDto, assetCount int64, createdAt time.Time, description NullableString, hasSharedLink bool, id string, isActivityEnabled bool, isPinned bool, shared bool, updatedAt time.Time) *AlbumResponseDto {
 	this := AlbumResponseDto{}
 	this.AlbumName = albumName
 	this.AlbumThumbnailAssetId = albumThumbnailAssetId
@@ -162,9 +162,9 @@ func (o *AlbumResponseDto) SetAlbumUsers(v []AlbumUserResponseDto) {
 }
 
 // GetAssetCount returns the AssetCount field value
-func (o *AlbumResponseDto) GetAssetCount() int32 {
+func (o *AlbumResponseDto) GetAssetCount() int64 {
 	if o == nil {
-		var ret int32
+		var ret int64
 		return ret
 	}
 
@@ -173,7 +173,7 @@ func (o *AlbumResponseDto) GetAssetCount() int32 {
 
 // GetAssetCountOk returns a tuple with the AssetCount field value
 // and a boolean to check if the value has been set.
-func (o *AlbumResponseDto) GetAssetCountOk() (*int32, bool) {
+func (o *AlbumResponseDto) GetAssetCountOk() (*int64, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -181,7 +181,7 @@ func (o *AlbumResponseDto) GetAssetCountOk() (*int32, bool) {
 }
 
 // SetAssetCount sets field value
-func (o *AlbumResponseDto) SetAssetCount(v int32) {
+func (o *AlbumResponseDto) SetAssetCount(v int64) {
 	o.AssetCount = v
 }
 

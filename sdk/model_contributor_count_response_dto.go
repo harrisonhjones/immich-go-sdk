@@ -21,7 +21,7 @@ var _ MappedNullable = &ContributorCountResponseDto{}
 // ContributorCountResponseDto struct for ContributorCountResponseDto
 type ContributorCountResponseDto struct {
 	// Number of assets contributed
-	AssetCount int32 `json:"assetCount"`
+	AssetCount int64 `json:"assetCount"`
 	// User ID
 	UserId string `json:"userId" validate:"regexp=^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-4[0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12})$"`
 	AdditionalProperties map[string]interface{}
@@ -33,7 +33,7 @@ type _ContributorCountResponseDto ContributorCountResponseDto
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewContributorCountResponseDto(assetCount int32, userId string) *ContributorCountResponseDto {
+func NewContributorCountResponseDto(assetCount int64, userId string) *ContributorCountResponseDto {
 	this := ContributorCountResponseDto{}
 	this.AssetCount = assetCount
 	this.UserId = userId
@@ -49,9 +49,9 @@ func NewContributorCountResponseDtoWithDefaults() *ContributorCountResponseDto {
 }
 
 // GetAssetCount returns the AssetCount field value
-func (o *ContributorCountResponseDto) GetAssetCount() int32 {
+func (o *ContributorCountResponseDto) GetAssetCount() int64 {
 	if o == nil {
-		var ret int32
+		var ret int64
 		return ret
 	}
 
@@ -60,7 +60,7 @@ func (o *ContributorCountResponseDto) GetAssetCount() int32 {
 
 // GetAssetCountOk returns a tuple with the AssetCount field value
 // and a boolean to check if the value has been set.
-func (o *ContributorCountResponseDto) GetAssetCountOk() (*int32, bool) {
+func (o *ContributorCountResponseDto) GetAssetCountOk() (*int64, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -68,7 +68,7 @@ func (o *ContributorCountResponseDto) GetAssetCountOk() (*int32, bool) {
 }
 
 // SetAssetCount sets field value
-func (o *ContributorCountResponseDto) SetAssetCount(v int32) {
+func (o *ContributorCountResponseDto) SetAssetCount(v int64) {
 	o.AssetCount = v
 }
 

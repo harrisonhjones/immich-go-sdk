@@ -4,7 +4,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**AssetCount** | **int32** | Number of assets in stack | 
+**AssetCount** | **int64** | Number of assets in stack | 
 **Id** | **string** | Stack ID | 
 **PrimaryAssetId** | **string** | Primary asset ID | 
 
@@ -12,7 +12,7 @@ Name | Type | Description | Notes
 
 ### NewAssetStackResponseDto
 
-`func NewAssetStackResponseDto(assetCount int32, id string, primaryAssetId string, ) *AssetStackResponseDto`
+`func NewAssetStackResponseDto(assetCount int64, id string, primaryAssetId string, ) *AssetStackResponseDto`
 
 NewAssetStackResponseDto instantiates a new AssetStackResponseDto object
 This constructor will assign default values to properties that have it defined,
@@ -29,20 +29,20 @@ but it doesn't guarantee that properties required by API are set
 
 ### GetAssetCount
 
-`func (o *AssetStackResponseDto) GetAssetCount() int32`
+`func (o *AssetStackResponseDto) GetAssetCount() int64`
 
 GetAssetCount returns the AssetCount field if non-nil, zero value otherwise.
 
 ### GetAssetCountOk
 
-`func (o *AssetStackResponseDto) GetAssetCountOk() (*int32, bool)`
+`func (o *AssetStackResponseDto) GetAssetCountOk() (*int64, bool)`
 
 GetAssetCountOk returns a tuple with the AssetCount field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetAssetCount
 
-`func (o *AssetStackResponseDto) SetAssetCount(v int32)`
+`func (o *AssetStackResponseDto) SetAssetCount(v int64)`
 
 SetAssetCount sets AssetCount field to given value.
 

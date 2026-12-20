@@ -5,20 +5,20 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **AssetId** | **string** | Asset ID | 
-**Height** | **int32** | Face bounding box height | 
-**ImageHeight** | **int32** | Image height in pixels | 
-**ImageWidth** | **int32** | Image width in pixels | 
+**Height** | **int64** | Face bounding box height | 
+**ImageHeight** | **int64** | Image height in pixels | 
+**ImageWidth** | **int64** | Image width in pixels | 
 **PersonId** | **string** | Person ID | 
 **UserId** | Pointer to **string** | User ID | [optional] 
-**Width** | **int32** | Face bounding box width | 
-**X** | **int32** | Face bounding box X coordinate | 
-**Y** | **int32** | Face bounding box Y coordinate | 
+**Width** | **int64** | Face bounding box width | 
+**X** | **int64** | Face bounding box X coordinate | 
+**Y** | **int64** | Face bounding box Y coordinate | 
 
 ## Methods
 
 ### NewAssetFaceCreateDto
 
-`func NewAssetFaceCreateDto(assetId string, height int32, imageHeight int32, imageWidth int32, personId string, width int32, x int32, y int32, ) *AssetFaceCreateDto`
+`func NewAssetFaceCreateDto(assetId string, height int64, imageHeight int64, imageWidth int64, personId string, width int64, x int64, y int64, ) *AssetFaceCreateDto`
 
 NewAssetFaceCreateDto instantiates a new AssetFaceCreateDto object
 This constructor will assign default values to properties that have it defined,
@@ -55,60 +55,60 @@ SetAssetId sets AssetId field to given value.
 
 ### GetHeight
 
-`func (o *AssetFaceCreateDto) GetHeight() int32`
+`func (o *AssetFaceCreateDto) GetHeight() int64`
 
 GetHeight returns the Height field if non-nil, zero value otherwise.
 
 ### GetHeightOk
 
-`func (o *AssetFaceCreateDto) GetHeightOk() (*int32, bool)`
+`func (o *AssetFaceCreateDto) GetHeightOk() (*int64, bool)`
 
 GetHeightOk returns a tuple with the Height field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetHeight
 
-`func (o *AssetFaceCreateDto) SetHeight(v int32)`
+`func (o *AssetFaceCreateDto) SetHeight(v int64)`
 
 SetHeight sets Height field to given value.
 
 
 ### GetImageHeight
 
-`func (o *AssetFaceCreateDto) GetImageHeight() int32`
+`func (o *AssetFaceCreateDto) GetImageHeight() int64`
 
 GetImageHeight returns the ImageHeight field if non-nil, zero value otherwise.
 
 ### GetImageHeightOk
 
-`func (o *AssetFaceCreateDto) GetImageHeightOk() (*int32, bool)`
+`func (o *AssetFaceCreateDto) GetImageHeightOk() (*int64, bool)`
 
 GetImageHeightOk returns a tuple with the ImageHeight field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetImageHeight
 
-`func (o *AssetFaceCreateDto) SetImageHeight(v int32)`
+`func (o *AssetFaceCreateDto) SetImageHeight(v int64)`
 
 SetImageHeight sets ImageHeight field to given value.
 
 
 ### GetImageWidth
 
-`func (o *AssetFaceCreateDto) GetImageWidth() int32`
+`func (o *AssetFaceCreateDto) GetImageWidth() int64`
 
 GetImageWidth returns the ImageWidth field if non-nil, zero value otherwise.
 
 ### GetImageWidthOk
 
-`func (o *AssetFaceCreateDto) GetImageWidthOk() (*int32, bool)`
+`func (o *AssetFaceCreateDto) GetImageWidthOk() (*int64, bool)`
 
 GetImageWidthOk returns a tuple with the ImageWidth field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetImageWidth
 
-`func (o *AssetFaceCreateDto) SetImageWidth(v int32)`
+`func (o *AssetFaceCreateDto) SetImageWidth(v int64)`
 
 SetImageWidth sets ImageWidth field to given value.
 
@@ -160,60 +160,60 @@ HasUserId returns a boolean if a field has been set.
 
 ### GetWidth
 
-`func (o *AssetFaceCreateDto) GetWidth() int32`
+`func (o *AssetFaceCreateDto) GetWidth() int64`
 
 GetWidth returns the Width field if non-nil, zero value otherwise.
 
 ### GetWidthOk
 
-`func (o *AssetFaceCreateDto) GetWidthOk() (*int32, bool)`
+`func (o *AssetFaceCreateDto) GetWidthOk() (*int64, bool)`
 
 GetWidthOk returns a tuple with the Width field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetWidth
 
-`func (o *AssetFaceCreateDto) SetWidth(v int32)`
+`func (o *AssetFaceCreateDto) SetWidth(v int64)`
 
 SetWidth sets Width field to given value.
 
 
 ### GetX
 
-`func (o *AssetFaceCreateDto) GetX() int32`
+`func (o *AssetFaceCreateDto) GetX() int64`
 
 GetX returns the X field if non-nil, zero value otherwise.
 
 ### GetXOk
 
-`func (o *AssetFaceCreateDto) GetXOk() (*int32, bool)`
+`func (o *AssetFaceCreateDto) GetXOk() (*int64, bool)`
 
 GetXOk returns a tuple with the X field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetX
 
-`func (o *AssetFaceCreateDto) SetX(v int32)`
+`func (o *AssetFaceCreateDto) SetX(v int64)`
 
 SetX sets X field to given value.
 
 
 ### GetY
 
-`func (o *AssetFaceCreateDto) GetY() int32`
+`func (o *AssetFaceCreateDto) GetY() int64`
 
 GetY returns the Y field if non-nil, zero value otherwise.
 
 ### GetYOk
 
-`func (o *AssetFaceCreateDto) GetYOk() (*int32, bool)`
+`func (o *AssetFaceCreateDto) GetYOk() (*int64, bool)`
 
 GetYOk returns a tuple with the Y field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetY
 
-`func (o *AssetFaceCreateDto) SetY(v int32)`
+`func (o *AssetFaceCreateDto) SetY(v int64)`
 
 SetY sets Y field to given value.
 

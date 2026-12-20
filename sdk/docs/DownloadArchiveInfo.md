@@ -5,13 +5,13 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **AssetIds** | **[]string** | Asset IDs in this archive | 
-**Size** | **int32** | Archive size in bytes | 
+**Size** | **int64** | Archive size in bytes | 
 
 ## Methods
 
 ### NewDownloadArchiveInfo
 
-`func NewDownloadArchiveInfo(assetIds []string, size int32, ) *DownloadArchiveInfo`
+`func NewDownloadArchiveInfo(assetIds []string, size int64, ) *DownloadArchiveInfo`
 
 NewDownloadArchiveInfo instantiates a new DownloadArchiveInfo object
 This constructor will assign default values to properties that have it defined,
@@ -48,20 +48,20 @@ SetAssetIds sets AssetIds field to given value.
 
 ### GetSize
 
-`func (o *DownloadArchiveInfo) GetSize() int32`
+`func (o *DownloadArchiveInfo) GetSize() int64`
 
 GetSize returns the Size field if non-nil, zero value otherwise.
 
 ### GetSizeOk
 
-`func (o *DownloadArchiveInfo) GetSizeOk() (*int32, bool)`
+`func (o *DownloadArchiveInfo) GetSizeOk() (*int64, bool)`
 
 GetSizeOk returns a tuple with the Size field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetSize
 
-`func (o *DownloadArchiveInfo) SetSize(v int32)`
+`func (o *DownloadArchiveInfo) SetSize(v int64)`
 
 SetSize sets Size field to given value.
 

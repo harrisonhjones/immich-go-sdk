@@ -29,7 +29,7 @@ Name | Type | Description | Notes
 **OrderBy** | Pointer to [**SearchOrder**](SearchOrder.md) |  | [optional] 
 **OriginalFileName** | Pointer to **string** | Filter by original file name | [optional] 
 **OriginalPath** | Pointer to **string** | Filter by original file path | [optional] 
-**Page** | Pointer to **int32** | Page number | [optional] 
+**Page** | Pointer to **int64** | Page number | [optional] 
 **PersonIds** | Pointer to **[]string** | Filter by person IDs | [optional] 
 **PreviewPath** | Pointer to **string** | Filter by preview file path | [optional] 
 **Rating** | Pointer to **NullableInt32** | Filter by rating [1-5], or null for unrated | [optional] 
@@ -756,20 +756,20 @@ HasOriginalPath returns a boolean if a field has been set.
 
 ### GetPage
 
-`func (o *MetadataSearchDto) GetPage() int32`
+`func (o *MetadataSearchDto) GetPage() int64`
 
 GetPage returns the Page field if non-nil, zero value otherwise.
 
 ### GetPageOk
 
-`func (o *MetadataSearchDto) GetPageOk() (*int32, bool)`
+`func (o *MetadataSearchDto) GetPageOk() (*int64, bool)`
 
 GetPageOk returns a tuple with the Page field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetPage
 
-`func (o *MetadataSearchDto) SetPage(v int32)`
+`func (o *MetadataSearchDto) SetPage(v int64)`
 
 SetPage sets Page field to given value.
 

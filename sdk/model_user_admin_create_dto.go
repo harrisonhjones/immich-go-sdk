@@ -34,7 +34,7 @@ type UserAdminCreateDto struct {
 	// PIN code
 	PinCode NullableString `json:"pinCode,omitempty" validate:"nullableRegexp=^\\d{6}$"`
 	// Storage quota in bytes
-	QuotaSizeInBytes NullableInt32 `json:"quotaSizeInBytes,omitempty"`
+	QuotaSizeInBytes NullableInt64 `json:"quotaSizeInBytes,omitempty"`
 	// Require password change on next login
 	ShouldChangePassword *bool `json:"shouldChangePassword,omitempty"`
 	// Storage label
@@ -294,9 +294,9 @@ func (o *UserAdminCreateDto) UnsetPinCode() {
 }
 
 // GetQuotaSizeInBytes returns the QuotaSizeInBytes field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *UserAdminCreateDto) GetQuotaSizeInBytes() int32 {
+func (o *UserAdminCreateDto) GetQuotaSizeInBytes() int64 {
 	if o == nil || IsNil(o.QuotaSizeInBytes.Get()) {
-		var ret int32
+		var ret int64
 		return ret
 	}
 	return *o.QuotaSizeInBytes.Get()
@@ -305,7 +305,7 @@ func (o *UserAdminCreateDto) GetQuotaSizeInBytes() int32 {
 // GetQuotaSizeInBytesOk returns a tuple with the QuotaSizeInBytes field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 // NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *UserAdminCreateDto) GetQuotaSizeInBytesOk() (*int32, bool) {
+func (o *UserAdminCreateDto) GetQuotaSizeInBytesOk() (*int64, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -321,8 +321,8 @@ func (o *UserAdminCreateDto) HasQuotaSizeInBytes() bool {
 	return false
 }
 
-// SetQuotaSizeInBytes gets a reference to the given NullableInt32 and assigns it to the QuotaSizeInBytes field.
-func (o *UserAdminCreateDto) SetQuotaSizeInBytes(v int32) {
+// SetQuotaSizeInBytes gets a reference to the given NullableInt64 and assigns it to the QuotaSizeInBytes field.
+func (o *UserAdminCreateDto) SetQuotaSizeInBytes(v int64) {
 	o.QuotaSizeInBytes.Set(&v)
 }
 // SetQuotaSizeInBytesNil sets the value for QuotaSizeInBytes to be an explicit nil

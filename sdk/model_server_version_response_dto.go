@@ -21,15 +21,15 @@ var _ MappedNullable = &ServerVersionResponseDto{}
 // ServerVersionResponseDto struct for ServerVersionResponseDto
 type ServerVersionResponseDto struct {
 	// Highest feature level supported by the server, which increments independently of the release version
-	FeatureLevel int32 `json:"featureLevel"`
+	FeatureLevel int64 `json:"featureLevel"`
 	// Major version number
-	Major int32 `json:"major"`
+	Major int64 `json:"major"`
 	// Minor version number
-	Minor int32 `json:"minor"`
+	Minor int64 `json:"minor"`
 	// Patch version number
-	Patch int32 `json:"patch"`
+	Patch int64 `json:"patch"`
 	// Pre-release version number
-	Prerelease NullableInt32 `json:"prerelease"`
+	Prerelease NullableInt64 `json:"prerelease"`
 	AdditionalProperties map[string]interface{}
 }
 
@@ -39,7 +39,7 @@ type _ServerVersionResponseDto ServerVersionResponseDto
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewServerVersionResponseDto(featureLevel int32, major int32, minor int32, patch int32, prerelease NullableInt32) *ServerVersionResponseDto {
+func NewServerVersionResponseDto(featureLevel int64, major int64, minor int64, patch int64, prerelease NullableInt64) *ServerVersionResponseDto {
 	this := ServerVersionResponseDto{}
 	this.FeatureLevel = featureLevel
 	this.Major = major
@@ -58,9 +58,9 @@ func NewServerVersionResponseDtoWithDefaults() *ServerVersionResponseDto {
 }
 
 // GetFeatureLevel returns the FeatureLevel field value
-func (o *ServerVersionResponseDto) GetFeatureLevel() int32 {
+func (o *ServerVersionResponseDto) GetFeatureLevel() int64 {
 	if o == nil {
-		var ret int32
+		var ret int64
 		return ret
 	}
 
@@ -69,7 +69,7 @@ func (o *ServerVersionResponseDto) GetFeatureLevel() int32 {
 
 // GetFeatureLevelOk returns a tuple with the FeatureLevel field value
 // and a boolean to check if the value has been set.
-func (o *ServerVersionResponseDto) GetFeatureLevelOk() (*int32, bool) {
+func (o *ServerVersionResponseDto) GetFeatureLevelOk() (*int64, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -77,14 +77,14 @@ func (o *ServerVersionResponseDto) GetFeatureLevelOk() (*int32, bool) {
 }
 
 // SetFeatureLevel sets field value
-func (o *ServerVersionResponseDto) SetFeatureLevel(v int32) {
+func (o *ServerVersionResponseDto) SetFeatureLevel(v int64) {
 	o.FeatureLevel = v
 }
 
 // GetMajor returns the Major field value
-func (o *ServerVersionResponseDto) GetMajor() int32 {
+func (o *ServerVersionResponseDto) GetMajor() int64 {
 	if o == nil {
-		var ret int32
+		var ret int64
 		return ret
 	}
 
@@ -93,7 +93,7 @@ func (o *ServerVersionResponseDto) GetMajor() int32 {
 
 // GetMajorOk returns a tuple with the Major field value
 // and a boolean to check if the value has been set.
-func (o *ServerVersionResponseDto) GetMajorOk() (*int32, bool) {
+func (o *ServerVersionResponseDto) GetMajorOk() (*int64, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -101,14 +101,14 @@ func (o *ServerVersionResponseDto) GetMajorOk() (*int32, bool) {
 }
 
 // SetMajor sets field value
-func (o *ServerVersionResponseDto) SetMajor(v int32) {
+func (o *ServerVersionResponseDto) SetMajor(v int64) {
 	o.Major = v
 }
 
 // GetMinor returns the Minor field value
-func (o *ServerVersionResponseDto) GetMinor() int32 {
+func (o *ServerVersionResponseDto) GetMinor() int64 {
 	if o == nil {
-		var ret int32
+		var ret int64
 		return ret
 	}
 
@@ -117,7 +117,7 @@ func (o *ServerVersionResponseDto) GetMinor() int32 {
 
 // GetMinorOk returns a tuple with the Minor field value
 // and a boolean to check if the value has been set.
-func (o *ServerVersionResponseDto) GetMinorOk() (*int32, bool) {
+func (o *ServerVersionResponseDto) GetMinorOk() (*int64, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -125,14 +125,14 @@ func (o *ServerVersionResponseDto) GetMinorOk() (*int32, bool) {
 }
 
 // SetMinor sets field value
-func (o *ServerVersionResponseDto) SetMinor(v int32) {
+func (o *ServerVersionResponseDto) SetMinor(v int64) {
 	o.Minor = v
 }
 
 // GetPatch returns the Patch field value
-func (o *ServerVersionResponseDto) GetPatch() int32 {
+func (o *ServerVersionResponseDto) GetPatch() int64 {
 	if o == nil {
-		var ret int32
+		var ret int64
 		return ret
 	}
 
@@ -141,7 +141,7 @@ func (o *ServerVersionResponseDto) GetPatch() int32 {
 
 // GetPatchOk returns a tuple with the Patch field value
 // and a boolean to check if the value has been set.
-func (o *ServerVersionResponseDto) GetPatchOk() (*int32, bool) {
+func (o *ServerVersionResponseDto) GetPatchOk() (*int64, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -149,15 +149,15 @@ func (o *ServerVersionResponseDto) GetPatchOk() (*int32, bool) {
 }
 
 // SetPatch sets field value
-func (o *ServerVersionResponseDto) SetPatch(v int32) {
+func (o *ServerVersionResponseDto) SetPatch(v int64) {
 	o.Patch = v
 }
 
 // GetPrerelease returns the Prerelease field value
-// If the value is explicit nil, the zero value for int32 will be returned
-func (o *ServerVersionResponseDto) GetPrerelease() int32 {
+// If the value is explicit nil, the zero value for int64 will be returned
+func (o *ServerVersionResponseDto) GetPrerelease() int64 {
 	if o == nil || o.Prerelease.Get() == nil {
-		var ret int32
+		var ret int64
 		return ret
 	}
 
@@ -167,7 +167,7 @@ func (o *ServerVersionResponseDto) GetPrerelease() int32 {
 // GetPrereleaseOk returns a tuple with the Prerelease field value
 // and a boolean to check if the value has been set.
 // NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *ServerVersionResponseDto) GetPrereleaseOk() (*int32, bool) {
+func (o *ServerVersionResponseDto) GetPrereleaseOk() (*int64, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -175,7 +175,7 @@ func (o *ServerVersionResponseDto) GetPrereleaseOk() (*int32, bool) {
 }
 
 // SetPrerelease sets field value
-func (o *ServerVersionResponseDto) SetPrerelease(v int32) {
+func (o *ServerVersionResponseDto) SetPrerelease(v int64) {
 	o.Prerelease.Set(&v)
 }
 

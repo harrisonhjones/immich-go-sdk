@@ -28,7 +28,7 @@ type SyncAssetEditV1 struct {
 	// Edit parameters
 	Parameters map[string]*interface{} `json:"parameters"`
 	// Edit sequence
-	Sequence int32 `json:"sequence"`
+	Sequence int64 `json:"sequence"`
 	AdditionalProperties map[string]interface{}
 }
 
@@ -38,7 +38,7 @@ type _SyncAssetEditV1 SyncAssetEditV1
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewSyncAssetEditV1(action AssetEditAction, assetId string, id string, parameters map[string]*interface{}, sequence int32) *SyncAssetEditV1 {
+func NewSyncAssetEditV1(action AssetEditAction, assetId string, id string, parameters map[string]*interface{}, sequence int64) *SyncAssetEditV1 {
 	this := SyncAssetEditV1{}
 	this.Action = action
 	this.AssetId = assetId
@@ -153,9 +153,9 @@ func (o *SyncAssetEditV1) SetParameters(v map[string]*interface{}) {
 }
 
 // GetSequence returns the Sequence field value
-func (o *SyncAssetEditV1) GetSequence() int32 {
+func (o *SyncAssetEditV1) GetSequence() int64 {
 	if o == nil {
-		var ret int32
+		var ret int64
 		return ret
 	}
 
@@ -164,7 +164,7 @@ func (o *SyncAssetEditV1) GetSequence() int32 {
 
 // GetSequenceOk returns a tuple with the Sequence field value
 // and a boolean to check if the value has been set.
-func (o *SyncAssetEditV1) GetSequenceOk() (*int32, bool) {
+func (o *SyncAssetEditV1) GetSequenceOk() (*int64, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -172,7 +172,7 @@ func (o *SyncAssetEditV1) GetSequenceOk() (*int32, bool) {
 }
 
 // SetSequence sets field value
-func (o *SyncAssetEditV1) SetSequence(v int32) {
+func (o *SyncAssetEditV1) SetSequence(v int64) {
 	o.Sequence = v
 }
 

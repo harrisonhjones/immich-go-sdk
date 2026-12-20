@@ -5,13 +5,13 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **Archives** | [**[]DownloadArchiveInfo**](DownloadArchiveInfo.md) | Archive information | 
-**TotalSize** | **int32** | Total size in bytes | 
+**TotalSize** | **int64** | Total size in bytes | 
 
 ## Methods
 
 ### NewDownloadResponseDto
 
-`func NewDownloadResponseDto(archives []DownloadArchiveInfo, totalSize int32, ) *DownloadResponseDto`
+`func NewDownloadResponseDto(archives []DownloadArchiveInfo, totalSize int64, ) *DownloadResponseDto`
 
 NewDownloadResponseDto instantiates a new DownloadResponseDto object
 This constructor will assign default values to properties that have it defined,
@@ -48,20 +48,20 @@ SetArchives sets Archives field to given value.
 
 ### GetTotalSize
 
-`func (o *DownloadResponseDto) GetTotalSize() int32`
+`func (o *DownloadResponseDto) GetTotalSize() int64`
 
 GetTotalSize returns the TotalSize field if non-nil, zero value otherwise.
 
 ### GetTotalSizeOk
 
-`func (o *DownloadResponseDto) GetTotalSizeOk() (*int32, bool)`
+`func (o *DownloadResponseDto) GetTotalSizeOk() (*int64, bool)`
 
 GetTotalSizeOk returns a tuple with the TotalSize field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetTotalSize
 
-`func (o *DownloadResponseDto) SetTotalSize(v int32)`
+`func (o *DownloadResponseDto) SetTotalSize(v int64)`
 
 SetTotalSize sets TotalSize field to given value.
 

@@ -4,7 +4,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**Count** | **int32** | Number of assets in this page | 
+**Count** | **int64** | Number of assets in this page | 
 **Items** | [**[]AssetResponseDto**](AssetResponseDto.md) |  | 
 **NextCursor** | **NullableString** | Cursor for the next page of results | 
 **NextPage** | **NullableString** | Next page token | 
@@ -13,7 +13,7 @@ Name | Type | Description | Notes
 
 ### NewSearchAssetResponseDto
 
-`func NewSearchAssetResponseDto(count int32, items []AssetResponseDto, nextCursor NullableString, nextPage NullableString, ) *SearchAssetResponseDto`
+`func NewSearchAssetResponseDto(count int64, items []AssetResponseDto, nextCursor NullableString, nextPage NullableString, ) *SearchAssetResponseDto`
 
 NewSearchAssetResponseDto instantiates a new SearchAssetResponseDto object
 This constructor will assign default values to properties that have it defined,
@@ -30,20 +30,20 @@ but it doesn't guarantee that properties required by API are set
 
 ### GetCount
 
-`func (o *SearchAssetResponseDto) GetCount() int32`
+`func (o *SearchAssetResponseDto) GetCount() int64`
 
 GetCount returns the Count field if non-nil, zero value otherwise.
 
 ### GetCountOk
 
-`func (o *SearchAssetResponseDto) GetCountOk() (*int32, bool)`
+`func (o *SearchAssetResponseDto) GetCountOk() (*int64, bool)`
 
 GetCountOk returns a tuple with the Count field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetCount
 
-`func (o *SearchAssetResponseDto) SetCount(v int32)`
+`func (o *SearchAssetResponseDto) SetCount(v int64)`
 
 SetCount sets Count field to given value.
 

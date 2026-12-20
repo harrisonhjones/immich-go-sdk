@@ -14,15 +14,15 @@ Name | Type | Description | Notes
 **OauthId** | **string** | User OAuth ID | 
 **PinCode** | **NullableString** | User pin code | 
 **ProfileChangedAt** | **time.Time** | User profile changed at | 
-**QuotaSizeInBytes** | **NullableInt32** | Quota size in bytes | 
-**QuotaUsageInBytes** | **int32** | Quota usage in bytes | 
+**QuotaSizeInBytes** | **NullableInt64** | Quota size in bytes | 
+**QuotaUsageInBytes** | **int64** | Quota usage in bytes | 
 **StorageLabel** | **NullableString** | User storage label | 
 
 ## Methods
 
 ### NewSyncAuthUserV1
 
-`func NewSyncAuthUserV1(deletedAt NullableTime, email string, hasProfileImage bool, id string, isAdmin bool, name string, oauthId string, pinCode NullableString, profileChangedAt time.Time, quotaSizeInBytes NullableInt32, quotaUsageInBytes int32, storageLabel NullableString, ) *SyncAuthUserV1`
+`func NewSyncAuthUserV1(deletedAt NullableTime, email string, hasProfileImage bool, id string, isAdmin bool, name string, oauthId string, pinCode NullableString, profileChangedAt time.Time, quotaSizeInBytes NullableInt64, quotaUsageInBytes int64, storageLabel NullableString, ) *SyncAuthUserV1`
 
 NewSyncAuthUserV1 instantiates a new SyncAuthUserV1 object
 This constructor will assign default values to properties that have it defined,
@@ -274,20 +274,20 @@ SetProfileChangedAt sets ProfileChangedAt field to given value.
 
 ### GetQuotaSizeInBytes
 
-`func (o *SyncAuthUserV1) GetQuotaSizeInBytes() int32`
+`func (o *SyncAuthUserV1) GetQuotaSizeInBytes() int64`
 
 GetQuotaSizeInBytes returns the QuotaSizeInBytes field if non-nil, zero value otherwise.
 
 ### GetQuotaSizeInBytesOk
 
-`func (o *SyncAuthUserV1) GetQuotaSizeInBytesOk() (*int32, bool)`
+`func (o *SyncAuthUserV1) GetQuotaSizeInBytesOk() (*int64, bool)`
 
 GetQuotaSizeInBytesOk returns a tuple with the QuotaSizeInBytes field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetQuotaSizeInBytes
 
-`func (o *SyncAuthUserV1) SetQuotaSizeInBytes(v int32)`
+`func (o *SyncAuthUserV1) SetQuotaSizeInBytes(v int64)`
 
 SetQuotaSizeInBytes sets QuotaSizeInBytes field to given value.
 
@@ -304,20 +304,20 @@ SetQuotaSizeInBytes sets QuotaSizeInBytes field to given value.
 UnsetQuotaSizeInBytes ensures that no value is present for QuotaSizeInBytes, not even an explicit nil
 ### GetQuotaUsageInBytes
 
-`func (o *SyncAuthUserV1) GetQuotaUsageInBytes() int32`
+`func (o *SyncAuthUserV1) GetQuotaUsageInBytes() int64`
 
 GetQuotaUsageInBytes returns the QuotaUsageInBytes field if non-nil, zero value otherwise.
 
 ### GetQuotaUsageInBytesOk
 
-`func (o *SyncAuthUserV1) GetQuotaUsageInBytesOk() (*int32, bool)`
+`func (o *SyncAuthUserV1) GetQuotaUsageInBytesOk() (*int64, bool)`
 
 GetQuotaUsageInBytesOk returns a tuple with the QuotaUsageInBytes field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetQuotaUsageInBytes
 
-`func (o *SyncAuthUserV1) SetQuotaUsageInBytes(v int32)`
+`func (o *SyncAuthUserV1) SetQuotaUsageInBytes(v int64)`
 
 SetQuotaUsageInBytes sets QuotaUsageInBytes field to given value.
 

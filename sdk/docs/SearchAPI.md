@@ -388,7 +388,7 @@ func main() {
 	lensModel := "lensModel_example" // string | Filter by lens model (optional)
 	libraryId := "38400000-8cf0-11bd-b23e-10b96e4ef00d" // string | Library ID to filter by (optional)
 	make := "make_example" // string | Filter by camera make (optional)
-	minFileSize := int32(56) // int32 | Minimum file size in bytes (optional)
+	minFileSize := int64(789) // int64 | Minimum file size in bytes (optional)
 	model := "model_example" // string | Filter by camera model (optional)
 	ocr := "ocr_example" // string | Filter by OCR text content (optional)
 	personIds := []string{"Inner_example"} // []string | Filter by person IDs (optional)
@@ -443,7 +443,7 @@ Name | Type | Description  | Notes
  **lensModel** | **string** | Filter by lens model | 
  **libraryId** | **string** | Library ID to filter by | 
  **make** | **string** | Filter by camera make | 
- **minFileSize** | **int32** | Minimum file size in bytes | 
+ **minFileSize** | **int64** | Minimum file size in bytes | 
  **model** | **string** | Filter by camera model | 
  **ocr** | **string** | Filter by OCR text content | 
  **personIds** | **[]string** | Filter by person IDs | 

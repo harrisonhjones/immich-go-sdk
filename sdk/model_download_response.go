@@ -21,7 +21,7 @@ var _ MappedNullable = &DownloadResponse{}
 // DownloadResponse struct for DownloadResponse
 type DownloadResponse struct {
 	// Maximum archive size in bytes
-	ArchiveSize int32 `json:"archiveSize"`
+	ArchiveSize int64 `json:"archiveSize"`
 	// Whether to include embedded videos in downloads
 	IncludeEmbeddedVideos bool `json:"includeEmbeddedVideos"`
 	AdditionalProperties map[string]interface{}
@@ -33,7 +33,7 @@ type _DownloadResponse DownloadResponse
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewDownloadResponse(archiveSize int32, includeEmbeddedVideos bool) *DownloadResponse {
+func NewDownloadResponse(archiveSize int64, includeEmbeddedVideos bool) *DownloadResponse {
 	this := DownloadResponse{}
 	this.ArchiveSize = archiveSize
 	this.IncludeEmbeddedVideos = includeEmbeddedVideos
@@ -49,9 +49,9 @@ func NewDownloadResponseWithDefaults() *DownloadResponse {
 }
 
 // GetArchiveSize returns the ArchiveSize field value
-func (o *DownloadResponse) GetArchiveSize() int32 {
+func (o *DownloadResponse) GetArchiveSize() int64 {
 	if o == nil {
-		var ret int32
+		var ret int64
 		return ret
 	}
 
@@ -60,7 +60,7 @@ func (o *DownloadResponse) GetArchiveSize() int32 {
 
 // GetArchiveSizeOk returns a tuple with the ArchiveSize field value
 // and a boolean to check if the value has been set.
-func (o *DownloadResponse) GetArchiveSizeOk() (*int32, bool) {
+func (o *DownloadResponse) GetArchiveSizeOk() (*int64, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -68,7 +68,7 @@ func (o *DownloadResponse) GetArchiveSizeOk() (*int32, bool) {
 }
 
 // SetArchiveSize sets field value
-func (o *DownloadResponse) SetArchiveSize(v int32) {
+func (o *DownloadResponse) SetArchiveSize(v int64) {
 	o.ArchiveSize = v
 }
 

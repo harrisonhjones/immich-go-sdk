@@ -21,7 +21,7 @@ var _ MappedNullable = &MemoriesResponse{}
 // MemoriesResponse struct for MemoriesResponse
 type MemoriesResponse struct {
 	// Memory duration in seconds
-	Duration int32 `json:"duration"`
+	Duration int64 `json:"duration"`
 	// Whether memories are enabled
 	Enabled bool `json:"enabled"`
 	// Whether memories appear in web sidebar
@@ -35,7 +35,7 @@ type _MemoriesResponse MemoriesResponse
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewMemoriesResponse(duration int32, enabled bool, sidebarWeb bool) *MemoriesResponse {
+func NewMemoriesResponse(duration int64, enabled bool, sidebarWeb bool) *MemoriesResponse {
 	this := MemoriesResponse{}
 	this.Duration = duration
 	this.Enabled = enabled
@@ -52,9 +52,9 @@ func NewMemoriesResponseWithDefaults() *MemoriesResponse {
 }
 
 // GetDuration returns the Duration field value
-func (o *MemoriesResponse) GetDuration() int32 {
+func (o *MemoriesResponse) GetDuration() int64 {
 	if o == nil {
-		var ret int32
+		var ret int64
 		return ret
 	}
 
@@ -63,7 +63,7 @@ func (o *MemoriesResponse) GetDuration() int32 {
 
 // GetDurationOk returns a tuple with the Duration field value
 // and a boolean to check if the value has been set.
-func (o *MemoriesResponse) GetDurationOk() (*int32, bool) {
+func (o *MemoriesResponse) GetDurationOk() (*int64, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -71,7 +71,7 @@ func (o *MemoriesResponse) GetDurationOk() (*int32, bool) {
 }
 
 // SetDuration sets field value
-func (o *MemoriesResponse) SetDuration(v int32) {
+func (o *MemoriesResponse) SetDuration(v int64) {
 	o.Duration = v
 }
 

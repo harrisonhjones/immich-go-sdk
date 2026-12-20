@@ -21,7 +21,7 @@ var _ MappedNullable = &AdminConfigJobSettingsDto{}
 // AdminConfigJobSettingsDto struct for AdminConfigJobSettingsDto
 type AdminConfigJobSettingsDto struct {
 	// Concurrency
-	Concurrency int32 `json:"concurrency"`
+	Concurrency int64 `json:"concurrency"`
 	AdditionalProperties map[string]interface{}
 }
 
@@ -31,7 +31,7 @@ type _AdminConfigJobSettingsDto AdminConfigJobSettingsDto
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewAdminConfigJobSettingsDto(concurrency int32) *AdminConfigJobSettingsDto {
+func NewAdminConfigJobSettingsDto(concurrency int64) *AdminConfigJobSettingsDto {
 	this := AdminConfigJobSettingsDto{}
 	this.Concurrency = concurrency
 	return &this
@@ -46,9 +46,9 @@ func NewAdminConfigJobSettingsDtoWithDefaults() *AdminConfigJobSettingsDto {
 }
 
 // GetConcurrency returns the Concurrency field value
-func (o *AdminConfigJobSettingsDto) GetConcurrency() int32 {
+func (o *AdminConfigJobSettingsDto) GetConcurrency() int64 {
 	if o == nil {
-		var ret int32
+		var ret int64
 		return ret
 	}
 
@@ -57,7 +57,7 @@ func (o *AdminConfigJobSettingsDto) GetConcurrency() int32 {
 
 // GetConcurrencyOk returns a tuple with the Concurrency field value
 // and a boolean to check if the value has been set.
-func (o *AdminConfigJobSettingsDto) GetConcurrencyOk() (*int32, bool) {
+func (o *AdminConfigJobSettingsDto) GetConcurrencyOk() (*int64, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -65,7 +65,7 @@ func (o *AdminConfigJobSettingsDto) GetConcurrencyOk() (*int32, bool) {
 }
 
 // SetConcurrency sets field value
-func (o *AdminConfigJobSettingsDto) SetConcurrency(v int32) {
+func (o *AdminConfigJobSettingsDto) SetConcurrency(v int64) {
 	o.Concurrency = v
 }
 

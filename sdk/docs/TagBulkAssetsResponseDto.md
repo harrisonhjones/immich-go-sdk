@@ -4,13 +4,13 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**Count** | **int32** | Number of assets tagged/untagged | 
+**Count** | **int64** | Number of assets tagged/untagged | 
 
 ## Methods
 
 ### NewTagBulkAssetsResponseDto
 
-`func NewTagBulkAssetsResponseDto(count int32, ) *TagBulkAssetsResponseDto`
+`func NewTagBulkAssetsResponseDto(count int64, ) *TagBulkAssetsResponseDto`
 
 NewTagBulkAssetsResponseDto instantiates a new TagBulkAssetsResponseDto object
 This constructor will assign default values to properties that have it defined,
@@ -27,20 +27,20 @@ but it doesn't guarantee that properties required by API are set
 
 ### GetCount
 
-`func (o *TagBulkAssetsResponseDto) GetCount() int32`
+`func (o *TagBulkAssetsResponseDto) GetCount() int64`
 
 GetCount returns the Count field if non-nil, zero value otherwise.
 
 ### GetCountOk
 
-`func (o *TagBulkAssetsResponseDto) GetCountOk() (*int32, bool)`
+`func (o *TagBulkAssetsResponseDto) GetCountOk() (*int64, bool)`
 
 GetCountOk returns a tuple with the Count field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetCount
 
-`func (o *TagBulkAssetsResponseDto) SetCount(v int32)`
+`func (o *TagBulkAssetsResponseDto) SetCount(v int64)`
 
 SetCount sets Count field to given value.
 

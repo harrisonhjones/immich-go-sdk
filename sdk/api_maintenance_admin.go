@@ -378,7 +378,7 @@ type ApiGetIntegrityReportRequest struct {
 	ApiService MaintenanceAdminAPI
 	type_ *IntegrityReport
 	cursor *string
-	limit *int32
+	limit *int64
 }
 
 func (r ApiGetIntegrityReportRequest) Type_(type_ IntegrityReport) ApiGetIntegrityReportRequest {
@@ -393,7 +393,7 @@ func (r ApiGetIntegrityReportRequest) Cursor(cursor string) ApiGetIntegrityRepor
 }
 
 // Number of items per page
-func (r ApiGetIntegrityReportRequest) Limit(limit int32) ApiGetIntegrityReportRequest {
+func (r ApiGetIntegrityReportRequest) Limit(limit int64) ApiGetIntegrityReportRequest {
 	r.limit = &limit
 	return r
 }
@@ -447,7 +447,7 @@ func (a *MaintenanceAdminAPIService) GetIntegrityReportExecute(r ApiGetIntegrity
 	if r.limit != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "limit", r.limit, "form", "")
 	} else {
-		var defaultValue int32 = 500
+		var defaultValue int64 = 500
 		parameterAddToHeaderOrQuery(localVarQueryParams, "limit", defaultValue, "form", "")
 		r.limit = &defaultValue
 	}

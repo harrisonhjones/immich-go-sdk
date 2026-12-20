@@ -23,7 +23,7 @@ type AdminConfigOcrDto struct {
 	// Whether the task is enabled
 	Enabled bool `json:"enabled"`
 	// Maximum resolution for OCR processing
-	MaxResolution int32 `json:"maxResolution"`
+	MaxResolution int64 `json:"maxResolution"`
 	// Minimum confidence score for text detection
 	MinDetectionScore float64 `json:"minDetectionScore"`
 	// Minimum confidence score for text recognition
@@ -39,7 +39,7 @@ type _AdminConfigOcrDto AdminConfigOcrDto
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewAdminConfigOcrDto(enabled bool, maxResolution int32, minDetectionScore float64, minRecognitionScore float64, modelName string) *AdminConfigOcrDto {
+func NewAdminConfigOcrDto(enabled bool, maxResolution int64, minDetectionScore float64, minRecognitionScore float64, modelName string) *AdminConfigOcrDto {
 	this := AdminConfigOcrDto{}
 	this.Enabled = enabled
 	this.MaxResolution = maxResolution
@@ -82,9 +82,9 @@ func (o *AdminConfigOcrDto) SetEnabled(v bool) {
 }
 
 // GetMaxResolution returns the MaxResolution field value
-func (o *AdminConfigOcrDto) GetMaxResolution() int32 {
+func (o *AdminConfigOcrDto) GetMaxResolution() int64 {
 	if o == nil {
-		var ret int32
+		var ret int64
 		return ret
 	}
 
@@ -93,7 +93,7 @@ func (o *AdminConfigOcrDto) GetMaxResolution() int32 {
 
 // GetMaxResolutionOk returns a tuple with the MaxResolution field value
 // and a boolean to check if the value has been set.
-func (o *AdminConfigOcrDto) GetMaxResolutionOk() (*int32, bool) {
+func (o *AdminConfigOcrDto) GetMaxResolutionOk() (*int64, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -101,7 +101,7 @@ func (o *AdminConfigOcrDto) GetMaxResolutionOk() (*int32, bool) {
 }
 
 // SetMaxResolution sets field value
-func (o *AdminConfigOcrDto) SetMaxResolution(v int32) {
+func (o *AdminConfigOcrDto) SetMaxResolution(v int64) {
 	o.MaxResolution = v
 }
 
