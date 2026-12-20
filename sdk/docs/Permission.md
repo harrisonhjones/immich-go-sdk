@@ -23,6 +23,8 @@
 
 * `API_KEY_DELETE` (value: `"apiKey.delete"`)
 
+* `API_KEY_ROTATE` (value: `"apiKey.rotate"`)
+
 * `ASSET_READ` (value: `"asset.read"`)
 
 * `ASSET_UPDATE` (value: `"asset.update"`)
@@ -42,6 +44,12 @@
 * `ASSET_COPY` (value: `"asset.copy"`)
 
 * `ASSET_DERIVE` (value: `"asset.derive"`)
+
+* `ASSET_FILE_READ` (value: `"assetFile.read"`)
+
+* `ASSET_FILE_DELETE` (value: `"assetFile.delete"`)
+
+* `ASSET_FILE_DOWNLOAD` (value: `"assetFile.download"`)
 
 * `ASSET_EDIT_GET` (value: `"asset.edit.get"`)
 
@@ -86,6 +94,24 @@
 * `BACKUP_UPLOAD` (value: `"backup.upload"`)
 
 * `BACKUP_DELETE` (value: `"backup.delete"`)
+
+* `CLUSTER_GROUP_READ` (value: `"clusterGroup.read"`)
+
+* `CLUSTER_GROUP_LEAVE` (value: `"clusterGroup.leave"`)
+
+* `CLUSTER_GROUP_ADMIN` (value: `"clusterGroup.admin"`)
+
+* `CLUSTER_GROUP_REQUEST_CREATE` (value: `"clusterGroupRequest.create"`)
+
+* `CLUSTER_GROUP_REQUEST_READ` (value: `"clusterGroupRequest.read"`)
+
+* `CLUSTER_GROUP_REQUEST_DELETE` (value: `"clusterGroupRequest.delete"`)
+
+* `ADMIN_CONFIG_READ` (value: `"adminConfig.read"`)
+
+* `ADMIN_CONFIG_UPDATE` (value: `"adminConfig.update"`)
+
+* `USER_CONFIG_READ` (value: `"userConfig.read"`)
 
 * `DUPLICATE_READ` (value: `"duplicate.read"`)
 
@@ -154,6 +180,12 @@
 * `PARTNER_UPDATE` (value: `"partner.update"`)
 
 * `PARTNER_DELETE` (value: `"partner.delete"`)
+
+* `PASSKEY_READ` (value: `"passkey.read"`)
+
+* `PASSKEY_UPDATE` (value: `"passkey.update"`)
+
+* `PASSKEY_DELETE` (value: `"passkey.delete"`)
 
 * `PERSON_CREATE` (value: `"person.create"`)
 
@@ -300,6 +332,8 @@
 * `WORKFLOW_UPDATE` (value: `"workflow.update"`)
 
 * `WORKFLOW_DELETE` (value: `"workflow.delete"`)
+
+* `WORKFLOW_LOGS` (value: `"workflow.logs"`)
 
 * `ADMIN_USER_CREATE` (value: `"adminUser.create"`)
 

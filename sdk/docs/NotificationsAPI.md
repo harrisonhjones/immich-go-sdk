@@ -6,6 +6,7 @@ Method | HTTP request | Description
 ------------- | ------------- | -------------
 [**DeleteNotification**](NotificationsAPI.md#DeleteNotification) | **Delete** /notifications/{id} | Delete a notification
 [**DeleteNotifications**](NotificationsAPI.md#DeleteNotifications) | **Delete** /notifications | Delete notifications
+[**GetAppriseTags**](NotificationsAPI.md#GetAppriseTags) | **Get** /notifications/apprise/tags | Retrieve Apprise tags
 [**GetNotification**](NotificationsAPI.md#GetNotification) | **Get** /notifications/{id} | Get a notification
 [**GetNotifications**](NotificationsAPI.md#GetNotifications) | **Get** /notifications | Retrieve notifications
 [**UpdateNotification**](NotificationsAPI.md#UpdateNotification) | **Put** /notifications/{id} | Update a notification
@@ -139,6 +140,67 @@ Name | Type | Description  | Notes
 
 - **Content-Type**: application/json
 - **Accept**: Not defined
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to Model list]](../README.md#documentation-for-models)
+[[Back to README]](../README.md)
+
+
+## GetAppriseTags
+
+> AppriseTagsResponseDto GetAppriseTags(ctx).Execute()
+
+Retrieve Apprise tags
+
+
+
+### Example
+
+```go
+package main
+
+import (
+	"context"
+	"fmt"
+	"os"
+	openapiclient "harrisonhjones.com/immich-go-sdk/sdk"
+)
+
+func main() {
+
+	configuration := openapiclient.NewConfiguration()
+	apiClient := openapiclient.NewAPIClient(configuration)
+	resp, r, err := apiClient.NotificationsAPI.GetAppriseTags(context.Background()).Execute()
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "Error when calling `NotificationsAPI.GetAppriseTags``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+	}
+	// response from `GetAppriseTags`: AppriseTagsResponseDto
+	fmt.Fprintf(os.Stdout, "Response from `NotificationsAPI.GetAppriseTags`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+This endpoint does not need any parameter.
+
+### Other Parameters
+
+Other parameters are passed through a pointer to a apiGetAppriseTagsRequest struct via the builder pattern
+
+
+### Return type
+
+[**AppriseTagsResponseDto**](AppriseTagsResponseDto.md)
+
+### Authorization
+
+[cookie](../README.md#cookie), [api_key](../README.md#api_key), [bearer](../README.md#bearer)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
 [[Back to Model list]](../README.md#documentation-for-models)

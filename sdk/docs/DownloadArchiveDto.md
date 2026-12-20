@@ -4,6 +4,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
+**ArchiveName** | Pointer to **string** | The name of the archive to download, without extension | [optional] 
 **AssetIds** | **[]string** | Asset IDs | 
 **Edited** | Pointer to **bool** | Download edited asset if available | [optional] 
 
@@ -25,6 +26,31 @@ will change when the set of required properties is changed
 NewDownloadArchiveDtoWithDefaults instantiates a new DownloadArchiveDto object
 This constructor will only assign default values to properties that have it defined,
 but it doesn't guarantee that properties required by API are set
+
+### GetArchiveName
+
+`func (o *DownloadArchiveDto) GetArchiveName() string`
+
+GetArchiveName returns the ArchiveName field if non-nil, zero value otherwise.
+
+### GetArchiveNameOk
+
+`func (o *DownloadArchiveDto) GetArchiveNameOk() (*string, bool)`
+
+GetArchiveNameOk returns a tuple with the ArchiveName field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetArchiveName
+
+`func (o *DownloadArchiveDto) SetArchiveName(v string)`
+
+SetArchiveName sets ArchiveName field to given value.
+
+### HasArchiveName
+
+`func (o *DownloadArchiveDto) HasArchiveName() bool`
+
+HasArchiveName returns a boolean if a field has been set.
 
 ### GetAssetIds
 

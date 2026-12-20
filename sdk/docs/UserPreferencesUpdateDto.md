@@ -5,6 +5,7 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **Albums** | Pointer to [**AlbumsUpdate**](AlbumsUpdate.md) |  | [optional] 
+**AppriseNotifications** | Pointer to [**AppriseNotificationsUpdate**](AppriseNotificationsUpdate.md) |  | [optional] 
 **Avatar** | Pointer to [**AvatarUpdate**](AvatarUpdate.md) |  | [optional] 
 **Cast** | Pointer to [**CastUpdate**](CastUpdate.md) |  | [optional] 
 **Download** | Pointer to [**DownloadUpdate**](DownloadUpdate.md) |  | [optional] 
@@ -14,6 +15,7 @@ Name | Type | Description | Notes
 **People** | Pointer to [**PeopleUpdate**](PeopleUpdate.md) |  | [optional] 
 **Purchase** | Pointer to [**PurchaseUpdate**](PurchaseUpdate.md) |  | [optional] 
 **Ratings** | Pointer to [**RatingsUpdate**](RatingsUpdate.md) |  | [optional] 
+**RecentlyAdded** | Pointer to [**RecentlyAddedUpdate**](RecentlyAddedUpdate.md) |  | [optional] 
 **SharedLinks** | Pointer to [**SharedLinksUpdate**](SharedLinksUpdate.md) |  | [optional] 
 **Tags** | Pointer to [**TagsUpdate**](TagsUpdate.md) |  | [optional] 
 
@@ -60,6 +62,31 @@ SetAlbums sets Albums field to given value.
 `func (o *UserPreferencesUpdateDto) HasAlbums() bool`
 
 HasAlbums returns a boolean if a field has been set.
+
+### GetAppriseNotifications
+
+`func (o *UserPreferencesUpdateDto) GetAppriseNotifications() AppriseNotificationsUpdate`
+
+GetAppriseNotifications returns the AppriseNotifications field if non-nil, zero value otherwise.
+
+### GetAppriseNotificationsOk
+
+`func (o *UserPreferencesUpdateDto) GetAppriseNotificationsOk() (*AppriseNotificationsUpdate, bool)`
+
+GetAppriseNotificationsOk returns a tuple with the AppriseNotifications field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetAppriseNotifications
+
+`func (o *UserPreferencesUpdateDto) SetAppriseNotifications(v AppriseNotificationsUpdate)`
+
+SetAppriseNotifications sets AppriseNotifications field to given value.
+
+### HasAppriseNotifications
+
+`func (o *UserPreferencesUpdateDto) HasAppriseNotifications() bool`
+
+HasAppriseNotifications returns a boolean if a field has been set.
 
 ### GetAvatar
 
@@ -285,6 +312,31 @@ SetRatings sets Ratings field to given value.
 `func (o *UserPreferencesUpdateDto) HasRatings() bool`
 
 HasRatings returns a boolean if a field has been set.
+
+### GetRecentlyAdded
+
+`func (o *UserPreferencesUpdateDto) GetRecentlyAdded() RecentlyAddedUpdate`
+
+GetRecentlyAdded returns the RecentlyAdded field if non-nil, zero value otherwise.
+
+### GetRecentlyAddedOk
+
+`func (o *UserPreferencesUpdateDto) GetRecentlyAddedOk() (*RecentlyAddedUpdate, bool)`
+
+GetRecentlyAddedOk returns a tuple with the RecentlyAdded field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetRecentlyAdded
+
+`func (o *UserPreferencesUpdateDto) SetRecentlyAdded(v RecentlyAddedUpdate)`
+
+SetRecentlyAdded sets RecentlyAdded field to given value.
+
+### HasRecentlyAdded
+
+`func (o *UserPreferencesUpdateDto) HasRecentlyAdded() bool`
+
+HasRecentlyAdded returns a boolean if a field has been set.
 
 ### GetSharedLinks
 

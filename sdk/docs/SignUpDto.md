@@ -5,14 +5,14 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **Email** | **string** | User email | 
-**Name** | **string** | User name | 
+**Name** | **NullableString** | User name | 
 **Password** | **string** | User password | 
 
 ## Methods
 
 ### NewSignUpDto
 
-`func NewSignUpDto(email string, name string, password string, ) *SignUpDto`
+`func NewSignUpDto(email string, name NullableString, password string, ) *SignUpDto`
 
 NewSignUpDto instantiates a new SignUpDto object
 This constructor will assign default values to properties that have it defined,
@@ -67,6 +67,16 @@ and a boolean to check if the value has been set.
 SetName sets Name field to given value.
 
 
+### SetNameNil
+
+`func (o *SignUpDto) SetNameNil(b bool)`
+
+ SetNameNil sets the value for Name to be an explicit nil
+
+### UnsetName
+`func (o *SignUpDto) UnsetName()`
+
+UnsetName ensures that no value is present for Name, not even an explicit nil
 ### GetPassword
 
 `func (o *SignUpDto) GetPassword() string`

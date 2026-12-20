@@ -6,8 +6,9 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **AlbumName** | Pointer to **string** | Album name | [optional] 
 **AlbumThumbnailAssetId** | Pointer to **string** | Album thumbnail asset ID | [optional] 
-**Description** | Pointer to **string** | Album description | [optional] 
+**Description** | Pointer to **NullableString** | Album description | [optional] 
 **IsActivityEnabled** | Pointer to **bool** | Enable activity feed | [optional] 
+**IsPinned** | Pointer to **bool** | Is album pinned | [optional] 
 **Order** | Pointer to [**AssetOrder**](AssetOrder.md) |  | [optional] 
 
 ## Methods
@@ -104,6 +105,16 @@ SetDescription sets Description field to given value.
 
 HasDescription returns a boolean if a field has been set.
 
+### SetDescriptionNil
+
+`func (o *UpdateAlbumDto) SetDescriptionNil(b bool)`
+
+ SetDescriptionNil sets the value for Description to be an explicit nil
+
+### UnsetDescription
+`func (o *UpdateAlbumDto) UnsetDescription()`
+
+UnsetDescription ensures that no value is present for Description, not even an explicit nil
 ### GetIsActivityEnabled
 
 `func (o *UpdateAlbumDto) GetIsActivityEnabled() bool`
@@ -128,6 +139,31 @@ SetIsActivityEnabled sets IsActivityEnabled field to given value.
 `func (o *UpdateAlbumDto) HasIsActivityEnabled() bool`
 
 HasIsActivityEnabled returns a boolean if a field has been set.
+
+### GetIsPinned
+
+`func (o *UpdateAlbumDto) GetIsPinned() bool`
+
+GetIsPinned returns the IsPinned field if non-nil, zero value otherwise.
+
+### GetIsPinnedOk
+
+`func (o *UpdateAlbumDto) GetIsPinnedOk() (*bool, bool)`
+
+GetIsPinnedOk returns a tuple with the IsPinned field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetIsPinned
+
+`func (o *UpdateAlbumDto) SetIsPinned(v bool)`
+
+SetIsPinned sets IsPinned field to given value.
+
+### HasIsPinned
+
+`func (o *UpdateAlbumDto) HasIsPinned() bool`
+
+HasIsPinned returns a boolean if a field has been set.
 
 ### GetOrder
 

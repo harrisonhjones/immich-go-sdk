@@ -6,6 +6,8 @@ Method | HTTP request | Description
 ------------- | ------------- | -------------
 [**CreateNotification**](NotificationsAdminAPI.md#CreateNotification) | **Post** /admin/notifications | Create a notification
 [**GetNotificationTemplateAdmin**](NotificationsAdminAPI.md#GetNotificationTemplateAdmin) | **Post** /admin/notifications/templates/{name} | Render email template
+[**PreviewNotificationTemplateAdmin**](NotificationsAdminAPI.md#PreviewNotificationTemplateAdmin) | **Post** /admin/notifications/templates/{name}/preview | Preview email template
+[**SendTestAppriseAdmin**](NotificationsAdminAPI.md#SendTestAppriseAdmin) | **Post** /admin/notifications/test-apprise | Test Apprise connection
 [**SendTestEmailAdmin**](NotificationsAdminAPI.md#SendTestEmailAdmin) | **Post** /admin/notifications/test-email | Send test email
 
 
@@ -148,9 +150,145 @@ Name | Type | Description  | Notes
 [[Back to README]](../README.md)
 
 
+## PreviewNotificationTemplateAdmin
+
+> string PreviewNotificationTemplateAdmin(ctx, name).TemplateDto(templateDto).Execute()
+
+Preview email template
+
+
+
+### Example
+
+```go
+package main
+
+import (
+	"context"
+	"fmt"
+	"os"
+	openapiclient "harrisonhjones.com/immich-go-sdk/sdk"
+)
+
+func main() {
+	name := openapiclient.EmailTemplate("test") // EmailTemplate | 
+	templateDto := *openapiclient.NewTemplateDto("Template_example") // TemplateDto | 
+
+	configuration := openapiclient.NewConfiguration()
+	apiClient := openapiclient.NewAPIClient(configuration)
+	resp, r, err := apiClient.NotificationsAdminAPI.PreviewNotificationTemplateAdmin(context.Background(), name).TemplateDto(templateDto).Execute()
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "Error when calling `NotificationsAdminAPI.PreviewNotificationTemplateAdmin``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+	}
+	// response from `PreviewNotificationTemplateAdmin`: string
+	fmt.Fprintf(os.Stdout, "Response from `NotificationsAdminAPI.PreviewNotificationTemplateAdmin`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+**ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
+**name** | [**EmailTemplate**](.md) |  | 
+
+### Other Parameters
+
+Other parameters are passed through a pointer to a apiPreviewNotificationTemplateAdminRequest struct via the builder pattern
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+
+ **templateDto** | [**TemplateDto**](TemplateDto.md) |  | 
+
+### Return type
+
+**string**
+
+### Authorization
+
+[cookie](../README.md#cookie), [api_key](../README.md#api_key), [bearer](../README.md#bearer)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: text/html
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to Model list]](../README.md#documentation-for-models)
+[[Back to README]](../README.md)
+
+
+## SendTestAppriseAdmin
+
+> SendTestAppriseAdmin(ctx).AdminConfigAppriseDto(adminConfigAppriseDto).Execute()
+
+Test Apprise connection
+
+
+
+### Example
+
+```go
+package main
+
+import (
+	"context"
+	"fmt"
+	"os"
+	openapiclient "harrisonhjones.com/immich-go-sdk/sdk"
+)
+
+func main() {
+	adminConfigAppriseDto := *openapiclient.NewAdminConfigAppriseDto("ConfigId_example", false, "Password_example", int32(123), "Url_example", "Username_example") // AdminConfigAppriseDto | 
+
+	configuration := openapiclient.NewConfiguration()
+	apiClient := openapiclient.NewAPIClient(configuration)
+	r, err := apiClient.NotificationsAdminAPI.SendTestAppriseAdmin(context.Background()).AdminConfigAppriseDto(adminConfigAppriseDto).Execute()
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "Error when calling `NotificationsAdminAPI.SendTestAppriseAdmin``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+	}
+}
+```
+
+### Path Parameters
+
+
+
+### Other Parameters
+
+Other parameters are passed through a pointer to a apiSendTestAppriseAdminRequest struct via the builder pattern
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **adminConfigAppriseDto** | [**AdminConfigAppriseDto**](AdminConfigAppriseDto.md) |  | 
+
+### Return type
+
+ (empty response body)
+
+### Authorization
+
+[cookie](../README.md#cookie), [api_key](../README.md#api_key), [bearer](../README.md#bearer)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: Not defined
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to Model list]](../README.md#documentation-for-models)
+[[Back to README]](../README.md)
+
+
 ## SendTestEmailAdmin
 
-> TestEmailResponseDto SendTestEmailAdmin(ctx).SystemConfigSmtpDto(systemConfigSmtpDto).Execute()
+> TestEmailResponseDto SendTestEmailAdmin(ctx).AdminConfigSmtpDto(adminConfigSmtpDto).Execute()
 
 Send test email
 
@@ -169,11 +307,11 @@ import (
 )
 
 func main() {
-	systemConfigSmtpDto := *openapiclient.NewSystemConfigSmtpDto(false, "From_example", "ReplyTo_example", *openapiclient.NewSystemConfigSmtpTransportDto("Host_example", false, "Password_example", int32(123), false, "Username_example")) // SystemConfigSmtpDto | 
+	adminConfigSmtpDto := *openapiclient.NewAdminConfigSmtpDto(false, "From_example", "ReplyTo_example", *openapiclient.NewAdminConfigSmtpTransportDto("Host_example", false, "Password_example", int32(123), false, "Username_example")) // AdminConfigSmtpDto | 
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.NotificationsAdminAPI.SendTestEmailAdmin(context.Background()).SystemConfigSmtpDto(systemConfigSmtpDto).Execute()
+	resp, r, err := apiClient.NotificationsAdminAPI.SendTestEmailAdmin(context.Background()).AdminConfigSmtpDto(adminConfigSmtpDto).Execute()
 	if err != nil {
 		fmt.Fprintf(os.Stderr, "Error when calling `NotificationsAdminAPI.SendTestEmailAdmin``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -194,7 +332,7 @@ Other parameters are passed through a pointer to a apiSendTestEmailAdminRequest 
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **systemConfigSmtpDto** | [**SystemConfigSmtpDto**](SystemConfigSmtpDto.md) |  | 
+ **adminConfigSmtpDto** | [**AdminConfigSmtpDto**](AdminConfigSmtpDto.md) |  | 
 
 ### Return type
 

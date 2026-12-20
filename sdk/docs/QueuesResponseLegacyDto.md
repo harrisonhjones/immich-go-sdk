@@ -10,6 +10,7 @@ Name | Type | Description | Notes
 **Editor** | [**QueueResponseLegacyDto**](QueueResponseLegacyDto.md) |  | 
 **FaceDetection** | [**QueueResponseLegacyDto**](QueueResponseLegacyDto.md) |  | 
 **FacialRecognition** | [**QueueResponseLegacyDto**](QueueResponseLegacyDto.md) |  | 
+**IntegrityCheck** | [**QueueResponseLegacyDto**](QueueResponseLegacyDto.md) |  | 
 **Library** | [**QueueResponseLegacyDto**](QueueResponseLegacyDto.md) |  | 
 **MetadataExtraction** | [**QueueResponseLegacyDto**](QueueResponseLegacyDto.md) |  | 
 **Migration** | [**QueueResponseLegacyDto**](QueueResponseLegacyDto.md) |  | 
@@ -27,7 +28,7 @@ Name | Type | Description | Notes
 
 ### NewQueuesResponseLegacyDto
 
-`func NewQueuesResponseLegacyDto(backgroundTask QueueResponseLegacyDto, backupDatabase QueueResponseLegacyDto, duplicateDetection QueueResponseLegacyDto, editor QueueResponseLegacyDto, faceDetection QueueResponseLegacyDto, facialRecognition QueueResponseLegacyDto, library QueueResponseLegacyDto, metadataExtraction QueueResponseLegacyDto, migration QueueResponseLegacyDto, notifications QueueResponseLegacyDto, ocr QueueResponseLegacyDto, search QueueResponseLegacyDto, sidecar QueueResponseLegacyDto, smartSearch QueueResponseLegacyDto, storageTemplateMigration QueueResponseLegacyDto, thumbnailGeneration QueueResponseLegacyDto, videoConversion QueueResponseLegacyDto, workflow QueueResponseLegacyDto, ) *QueuesResponseLegacyDto`
+`func NewQueuesResponseLegacyDto(backgroundTask QueueResponseLegacyDto, backupDatabase QueueResponseLegacyDto, duplicateDetection QueueResponseLegacyDto, editor QueueResponseLegacyDto, faceDetection QueueResponseLegacyDto, facialRecognition QueueResponseLegacyDto, integrityCheck QueueResponseLegacyDto, library QueueResponseLegacyDto, metadataExtraction QueueResponseLegacyDto, migration QueueResponseLegacyDto, notifications QueueResponseLegacyDto, ocr QueueResponseLegacyDto, search QueueResponseLegacyDto, sidecar QueueResponseLegacyDto, smartSearch QueueResponseLegacyDto, storageTemplateMigration QueueResponseLegacyDto, thumbnailGeneration QueueResponseLegacyDto, videoConversion QueueResponseLegacyDto, workflow QueueResponseLegacyDto, ) *QueuesResponseLegacyDto`
 
 NewQueuesResponseLegacyDto instantiates a new QueuesResponseLegacyDto object
 This constructor will assign default values to properties that have it defined,
@@ -160,6 +161,26 @@ and a boolean to check if the value has been set.
 `func (o *QueuesResponseLegacyDto) SetFacialRecognition(v QueueResponseLegacyDto)`
 
 SetFacialRecognition sets FacialRecognition field to given value.
+
+
+### GetIntegrityCheck
+
+`func (o *QueuesResponseLegacyDto) GetIntegrityCheck() QueueResponseLegacyDto`
+
+GetIntegrityCheck returns the IntegrityCheck field if non-nil, zero value otherwise.
+
+### GetIntegrityCheckOk
+
+`func (o *QueuesResponseLegacyDto) GetIntegrityCheckOk() (*QueueResponseLegacyDto, bool)`
+
+GetIntegrityCheckOk returns a tuple with the IntegrityCheck field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetIntegrityCheck
+
+`func (o *QueuesResponseLegacyDto) SetIntegrityCheck(v QueueResponseLegacyDto)`
+
+SetIntegrityCheck sets IntegrityCheck field to given value.
 
 
 ### GetLibrary

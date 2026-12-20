@@ -8,16 +8,17 @@ Name | Type | Description | Notes
 **Description** | **NullableString** | Workflow description | 
 **Enabled** | **bool** | Workflow enabled | 
 **Id** | **string** | Workflow ID | 
+**Logging** | **bool** | Workflow logs run results | 
 **Name** | **NullableString** | Workflow name | 
 **Steps** | [**[]WorkflowStepDto**](WorkflowStepDto.md) | Workflow steps | 
-**Trigger** | [**WorkflowTrigger**](WorkflowTrigger.md) |  | 
+**Trigger** | [**WorkflowTrigger**](WorkflowTrigger.md) | Workflow trigger type | 
 **UpdatedAt** | **string** | Update date | 
 
 ## Methods
 
 ### NewWorkflowResponseDto
 
-`func NewWorkflowResponseDto(createdAt string, description NullableString, enabled bool, id string, name NullableString, steps []WorkflowStepDto, trigger WorkflowTrigger, updatedAt string, ) *WorkflowResponseDto`
+`func NewWorkflowResponseDto(createdAt string, description NullableString, enabled bool, id string, logging bool, name NullableString, steps []WorkflowStepDto, trigger WorkflowTrigger, updatedAt string, ) *WorkflowResponseDto`
 
 NewWorkflowResponseDto instantiates a new WorkflowResponseDto object
 This constructor will assign default values to properties that have it defined,
@@ -120,6 +121,26 @@ and a boolean to check if the value has been set.
 `func (o *WorkflowResponseDto) SetId(v string)`
 
 SetId sets Id field to given value.
+
+
+### GetLogging
+
+`func (o *WorkflowResponseDto) GetLogging() bool`
+
+GetLogging returns the Logging field if non-nil, zero value otherwise.
+
+### GetLoggingOk
+
+`func (o *WorkflowResponseDto) GetLoggingOk() (*bool, bool)`
+
+GetLoggingOk returns a tuple with the Logging field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetLogging
+
+`func (o *WorkflowResponseDto) SetLogging(v bool)`
+
+SetLogging sets Logging field to given value.
 
 
 ### GetName

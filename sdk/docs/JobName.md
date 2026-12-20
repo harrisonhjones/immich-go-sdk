@@ -33,7 +33,13 @@
 
 * `ASSET_GENERATE_THUMBNAILS` (value: `"AssetGenerateThumbnails"`)
 
+* `ASSET_UPLOAD_CLEANUP` (value: `"AssetUploadCleanup"`)
+
+* `ASSET_UPLOAD_CLEANUP_QUEUE_ALL` (value: `"AssetUploadCleanupQueueAll"`)
+
 * `AUDIT_TABLE_CLEANUP` (value: `"AuditTableCleanup"`)
+
+* `AUTH_CHALLENGE_CLEANUP` (value: `"AuthChallengeCleanup"`)
 
 * `DATABASE_BACKUP` (value: `"DatabaseBackup"`)
 
@@ -49,17 +55,15 @@
 
 * `LIBRARY_DELETE` (value: `"LibraryDelete"`)
 
-* `LIBRARY_REMOVE_ASSET` (value: `"LibraryRemoveAsset"`)
-
-* `LIBRARY_SCAN_ASSETS_QUEUE_ALL` (value: `"LibraryScanAssetsQueueAll"`)
-
-* `LIBRARY_SYNC_ASSETS` (value: `"LibrarySyncAssets"`)
+* `LIBRARY_OFFLINE_ASSETS` (value: `"LibraryOfflineAssets"`)
 
 * `LIBRARY_SYNC_FILES_QUEUE_ALL` (value: `"LibrarySyncFilesQueueAll"`)
 
 * `LIBRARY_SYNC_FILES` (value: `"LibrarySyncFiles"`)
 
 * `LIBRARY_SCAN_QUEUE_ALL` (value: `"LibraryScanQueueAll"`)
+
+* `HLS_SESSION_CLEANUP` (value: `"HlsSessionCleanup"`)
 
 * `MEMORY_CLEANUP` (value: `"MemoryCleanup"`)
 
@@ -89,6 +93,8 @@
 
 * `SEND_MAIL` (value: `"SendMail"`)
 
+* `SEND_APPRISE` (value: `"SendApprise"`)
+
 * `SIDECAR_QUEUE_ALL` (value: `"SidecarQueueAll"`)
 
 * `SIDECAR_CHECK` (value: `"SidecarCheck"`)
@@ -112,6 +118,26 @@
 * `OCR` (value: `"Ocr"`)
 
 * `WORKFLOW_ASSET_TRIGGER` (value: `"WorkflowAssetTrigger"`)
+
+* `INTEGRITY_UNTRACKED_FILES_QUEUE_ALL` (value: `"IntegrityUntrackedFilesQueueAll"`)
+
+* `INTEGRITY_UNTRACKED_FILES` (value: `"IntegrityUntrackedFiles"`)
+
+* `INTEGRITY_UNTRACKED_REFRESH` (value: `"IntegrityUntrackedRefresh"`)
+
+* `INTEGRITY_MISSING_FILES_QUEUE_ALL` (value: `"IntegrityMissingFilesQueueAll"`)
+
+* `INTEGRITY_MISSING_FILES` (value: `"IntegrityMissingFiles"`)
+
+* `INTEGRITY_MISSING_FILES_REFRESH` (value: `"IntegrityMissingFilesRefresh"`)
+
+* `INTEGRITY_CHECKSUM_FILES` (value: `"IntegrityChecksumFiles"`)
+
+* `INTEGRITY_CHECKSUM_FILES_REFRESH` (value: `"IntegrityChecksumFilesRefresh"`)
+
+* `INTEGRITY_DELETE_REPORT_TYPE` (value: `"IntegrityDeleteReportType"`)
+
+* `INTEGRITY_DELETE_REPORTS` (value: `"IntegrityDeleteReports"`)
 
 
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)

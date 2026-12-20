@@ -10,7 +10,7 @@ Method | HTTP request | Description
 [**GetLibrary**](LibrariesAPI.md#GetLibrary) | **Get** /libraries/{id} | Retrieve a library
 [**GetLibraryStatistics**](LibrariesAPI.md#GetLibraryStatistics) | **Get** /libraries/{id}/statistics | Retrieve library statistics
 [**ScanLibrary**](LibrariesAPI.md#ScanLibrary) | **Post** /libraries/{id}/scan | Scan a library
-[**UpdateLibrary**](LibrariesAPI.md#UpdateLibrary) | **Put** /libraries/{id} | Update a library
+[**UpdateLibrary**](LibrariesAPI.md#UpdateLibrary) | **Patch** /libraries/{id} | Update a library
 [**Validate**](LibrariesAPI.md#Validate) | **Post** /libraries/{id}/validate | Validate library settings
 
 

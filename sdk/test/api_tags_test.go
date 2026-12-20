@@ -34,6 +34,18 @@ func Test_immich_TagsAPIService(t *testing.T) {
 
 	})
 
+	t.Run("Test TagsAPIService BulkUntagAssets", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		resp, httpRes, err := apiClient.TagsAPI.BulkUntagAssets(context.Background()).Execute()
+
+		require.Nil(t, err)
+		require.NotNil(t, resp)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
 	t.Run("Test TagsAPIService CreateTag", func(t *testing.T) {
 
 		t.Skip("skip test")  // remove to run test
@@ -78,6 +90,18 @@ func Test_immich_TagsAPIService(t *testing.T) {
 		var id string
 
 		resp, httpRes, err := apiClient.TagsAPI.GetTagById(context.Background(), id).Execute()
+
+		require.Nil(t, err)
+		require.NotNil(t, resp)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
+	t.Run("Test TagsAPIService QueryTagsForAssets", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		resp, httpRes, err := apiClient.TagsAPI.QueryTagsForAssets(context.Background()).Execute()
 
 		require.Nil(t, err)
 		require.NotNil(t, resp)

@@ -6,15 +6,15 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **Admin1name** | Pointer to **string** | Administrative level 1 name (state/province) | [optional] 
 **Admin2name** | Pointer to **string** | Administrative level 2 name (county/district) | [optional] 
-**Latitude** | **float32** | Latitude coordinate | 
-**Longitude** | **float32** | Longitude coordinate | 
+**Latitude** | **float64** | Latitude coordinate | 
+**Longitude** | **float64** | Longitude coordinate | 
 **Name** | **string** | Place name | 
 
 ## Methods
 
 ### NewPlacesResponseDto
 
-`func NewPlacesResponseDto(latitude float32, longitude float32, name string, ) *PlacesResponseDto`
+`func NewPlacesResponseDto(latitude float64, longitude float64, name string, ) *PlacesResponseDto`
 
 NewPlacesResponseDto instantiates a new PlacesResponseDto object
 This constructor will assign default values to properties that have it defined,
@@ -81,40 +81,40 @@ HasAdmin2name returns a boolean if a field has been set.
 
 ### GetLatitude
 
-`func (o *PlacesResponseDto) GetLatitude() float32`
+`func (o *PlacesResponseDto) GetLatitude() float64`
 
 GetLatitude returns the Latitude field if non-nil, zero value otherwise.
 
 ### GetLatitudeOk
 
-`func (o *PlacesResponseDto) GetLatitudeOk() (*float32, bool)`
+`func (o *PlacesResponseDto) GetLatitudeOk() (*float64, bool)`
 
 GetLatitudeOk returns a tuple with the Latitude field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetLatitude
 
-`func (o *PlacesResponseDto) SetLatitude(v float32)`
+`func (o *PlacesResponseDto) SetLatitude(v float64)`
 
 SetLatitude sets Latitude field to given value.
 
 
 ### GetLongitude
 
-`func (o *PlacesResponseDto) GetLongitude() float32`
+`func (o *PlacesResponseDto) GetLongitude() float64`
 
 GetLongitude returns the Longitude field if non-nil, zero value otherwise.
 
 ### GetLongitudeOk
 
-`func (o *PlacesResponseDto) GetLongitudeOk() (*float32, bool)`
+`func (o *PlacesResponseDto) GetLongitudeOk() (*float64, bool)`
 
 GetLongitudeOk returns a tuple with the Longitude field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetLongitude
 
-`func (o *PlacesResponseDto) SetLongitude(v float32)`
+`func (o *PlacesResponseDto) SetLongitude(v float64)`
 
 SetLongitude sets Longitude field to given value.
 

@@ -12,7 +12,7 @@ Name | Type | Description | Notes
 
 ### NewSyncUserMetadataV1
 
-`func NewSyncUserMetadataV1(key UserMetadataKey, userId string, value map[string]interface{}, ) *SyncUserMetadataV1`
+`func NewSyncUserMetadataV1(key UserMetadataKey, userId string, value map[string]*interface{}, ) *SyncUserMetadataV1`
 
 NewSyncUserMetadataV1 instantiates a new SyncUserMetadataV1 object
 This constructor will assign default values to properties that have it defined,
@@ -69,20 +69,20 @@ SetUserId sets UserId field to given value.
 
 ### GetValue
 
-`func (o *SyncUserMetadataV1) GetValue() map[string]interface{}`
+`func (o *SyncUserMetadataV1) GetValue() map[string]*interface{}`
 
 GetValue returns the Value field if non-nil, zero value otherwise.
 
 ### GetValueOk
 
-`func (o *SyncUserMetadataV1) GetValueOk() (*map[string]interface{}, bool)`
+`func (o *SyncUserMetadataV1) GetValueOk() (*map[string]*interface{}, bool)`
 
 GetValueOk returns a tuple with the Value field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetValue
 
-`func (o *SyncUserMetadataV1) SetValue(v map[string]interface{})`
+`func (o *SyncUserMetadataV1) SetValue(v map[string]*interface{})`
 
 SetValue sets Value field to given value.
 

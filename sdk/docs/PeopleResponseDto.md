@@ -5,15 +5,15 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **HasNextPage** | Pointer to **bool** | Whether there are more pages | [optional] 
-**Hidden** | **int32** | Number of hidden people | 
+**Hidden** | **int64** | Number of hidden people | 
 **People** | [**[]PersonResponseDto**](PersonResponseDto.md) |  | 
-**Total** | **int32** | Total number of people | 
+**Total** | **int64** | Total number of people | 
 
 ## Methods
 
 ### NewPeopleResponseDto
 
-`func NewPeopleResponseDto(hidden int32, people []PersonResponseDto, total int32, ) *PeopleResponseDto`
+`func NewPeopleResponseDto(hidden int64, people []PersonResponseDto, total int64, ) *PeopleResponseDto`
 
 NewPeopleResponseDto instantiates a new PeopleResponseDto object
 This constructor will assign default values to properties that have it defined,
@@ -55,20 +55,20 @@ HasHasNextPage returns a boolean if a field has been set.
 
 ### GetHidden
 
-`func (o *PeopleResponseDto) GetHidden() int32`
+`func (o *PeopleResponseDto) GetHidden() int64`
 
 GetHidden returns the Hidden field if non-nil, zero value otherwise.
 
 ### GetHiddenOk
 
-`func (o *PeopleResponseDto) GetHiddenOk() (*int32, bool)`
+`func (o *PeopleResponseDto) GetHiddenOk() (*int64, bool)`
 
 GetHiddenOk returns a tuple with the Hidden field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetHidden
 
-`func (o *PeopleResponseDto) SetHidden(v int32)`
+`func (o *PeopleResponseDto) SetHidden(v int64)`
 
 SetHidden sets Hidden field to given value.
 
@@ -95,20 +95,20 @@ SetPeople sets People field to given value.
 
 ### GetTotal
 
-`func (o *PeopleResponseDto) GetTotal() int32`
+`func (o *PeopleResponseDto) GetTotal() int64`
 
 GetTotal returns the Total field if non-nil, zero value otherwise.
 
 ### GetTotalOk
 
-`func (o *PeopleResponseDto) GetTotalOk() (*int32, bool)`
+`func (o *PeopleResponseDto) GetTotalOk() (*int64, bool)`
 
 GetTotalOk returns a tuple with the Total field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetTotal
 
-`func (o *PeopleResponseDto) SetTotal(v int32)`
+`func (o *PeopleResponseDto) SetTotal(v int64)`
 
 SetTotal sets Total field to given value.
 

@@ -8,7 +8,7 @@ Name | Type | Description | Notes
 **Key** | **string** | Template key (unique across all templates) | 
 **Steps** | [**[]PluginTemplateStepResponseDto**](PluginTemplateStepResponseDto.md) | Workflow steps | 
 **Title** | **string** | Template title | 
-**Trigger** | [**WorkflowTrigger**](WorkflowTrigger.md) |  | 
+**Trigger** | [**WorkflowTrigger**](WorkflowTrigger.md) | Workflow trigger | 
 **UiHints** | **[]string** | Ui hints, for example \&quot;smart-album\&quot; | 
 
 ## Methods

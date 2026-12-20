@@ -9,15 +9,18 @@ Name | Type | Description | Notes
 **Id** | **string** | Person ID | 
 **IsFavorite** | Pointer to **bool** | Is favorite | [optional] 
 **IsHidden** | **bool** | Is hidden | 
-**Name** | **string** | Person name | 
-**ThumbnailPath** | **string** | Thumbnail path | 
+**Name** | **NullableString** | Person name | 
+**OtherPeople** | [**[]PersonOtherResponseDto**](PersonOtherResponseDto.md) |  | 
+**SharedBy** | [**[]PeopleUserResponseDto**](PeopleUserResponseDto.md) | Users that gave the current user access to this person | 
+**SharedWith** | [**[]PeopleUserResponseDto**](PeopleUserResponseDto.md) | Users the current user gave access to this person | 
+**ThumbnailPath** | **NullableString** | Thumbnail path | 
 **UpdatedAt** | Pointer to **time.Time** | Last update date | [optional] 
 
 ## Methods
 
 ### NewPersonResponseDto
 
-`func NewPersonResponseDto(birthDate NullableString, id string, isHidden bool, name string, thumbnailPath string, ) *PersonResponseDto`
+`func NewPersonResponseDto(birthDate NullableString, id string, isHidden bool, name NullableString, otherPeople []PersonOtherResponseDto, sharedBy []PeopleUserResponseDto, sharedWith []PeopleUserResponseDto, thumbnailPath NullableString, ) *PersonResponseDto`
 
 NewPersonResponseDto instantiates a new PersonResponseDto object
 This constructor will assign default values to properties that have it defined,
@@ -172,6 +175,76 @@ and a boolean to check if the value has been set.
 SetName sets Name field to given value.
 
 
+### SetNameNil
+
+`func (o *PersonResponseDto) SetNameNil(b bool)`
+
+ SetNameNil sets the value for Name to be an explicit nil
+
+### UnsetName
+`func (o *PersonResponseDto) UnsetName()`
+
+UnsetName ensures that no value is present for Name, not even an explicit nil
+### GetOtherPeople
+
+`func (o *PersonResponseDto) GetOtherPeople() []PersonOtherResponseDto`
+
+GetOtherPeople returns the OtherPeople field if non-nil, zero value otherwise.
+
+### GetOtherPeopleOk
+
+`func (o *PersonResponseDto) GetOtherPeopleOk() (*[]PersonOtherResponseDto, bool)`
+
+GetOtherPeopleOk returns a tuple with the OtherPeople field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetOtherPeople
+
+`func (o *PersonResponseDto) SetOtherPeople(v []PersonOtherResponseDto)`
+
+SetOtherPeople sets OtherPeople field to given value.
+
+
+### GetSharedBy
+
+`func (o *PersonResponseDto) GetSharedBy() []PeopleUserResponseDto`
+
+GetSharedBy returns the SharedBy field if non-nil, zero value otherwise.
+
+### GetSharedByOk
+
+`func (o *PersonResponseDto) GetSharedByOk() (*[]PeopleUserResponseDto, bool)`
+
+GetSharedByOk returns a tuple with the SharedBy field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetSharedBy
+
+`func (o *PersonResponseDto) SetSharedBy(v []PeopleUserResponseDto)`
+
+SetSharedBy sets SharedBy field to given value.
+
+
+### GetSharedWith
+
+`func (o *PersonResponseDto) GetSharedWith() []PeopleUserResponseDto`
+
+GetSharedWith returns the SharedWith field if non-nil, zero value otherwise.
+
+### GetSharedWithOk
+
+`func (o *PersonResponseDto) GetSharedWithOk() (*[]PeopleUserResponseDto, bool)`
+
+GetSharedWithOk returns a tuple with the SharedWith field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetSharedWith
+
+`func (o *PersonResponseDto) SetSharedWith(v []PeopleUserResponseDto)`
+
+SetSharedWith sets SharedWith field to given value.
+
+
 ### GetThumbnailPath
 
 `func (o *PersonResponseDto) GetThumbnailPath() string`
@@ -192,6 +265,16 @@ and a boolean to check if the value has been set.
 SetThumbnailPath sets ThumbnailPath field to given value.
 
 
+### SetThumbnailPathNil
+
+`func (o *PersonResponseDto) SetThumbnailPathNil(b bool)`
+
+ SetThumbnailPathNil sets the value for ThumbnailPath to be an explicit nil
+
+### UnsetThumbnailPath
+`func (o *PersonResponseDto) UnsetThumbnailPath()`
+
+UnsetThumbnailPath ensures that no value is present for ThumbnailPath, not even an explicit nil
 ### GetUpdatedAt
 
 `func (o *PersonResponseDto) GetUpdatedAt() time.Time`

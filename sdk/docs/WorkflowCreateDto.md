@@ -6,9 +6,10 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **Description** | Pointer to **NullableString** | Workflow description | [optional] 
 **Enabled** | Pointer to **bool** | Workflow enabled | [optional] 
+**Logging** | Pointer to **bool** | Workflow logs run results | [optional] 
 **Name** | Pointer to **NullableString** | Workflow name | [optional] 
 **Steps** | Pointer to [**[]WorkflowStepDto**](WorkflowStepDto.md) |  | [optional] 
-**Trigger** | [**WorkflowTrigger**](WorkflowTrigger.md) |  | 
+**Trigger** | [**WorkflowTrigger**](WorkflowTrigger.md) | Workflow trigger type | 
 
 ## Methods
 
@@ -88,6 +89,31 @@ SetEnabled sets Enabled field to given value.
 `func (o *WorkflowCreateDto) HasEnabled() bool`
 
 HasEnabled returns a boolean if a field has been set.
+
+### GetLogging
+
+`func (o *WorkflowCreateDto) GetLogging() bool`
+
+GetLogging returns the Logging field if non-nil, zero value otherwise.
+
+### GetLoggingOk
+
+`func (o *WorkflowCreateDto) GetLoggingOk() (*bool, bool)`
+
+GetLoggingOk returns a tuple with the Logging field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetLogging
+
+`func (o *WorkflowCreateDto) SetLogging(v bool)`
+
+SetLogging sets Logging field to given value.
+
+### HasLogging
+
+`func (o *WorkflowCreateDto) HasLogging() bool`
+
+HasLogging returns a boolean if a field has been set.
 
 ### GetName
 

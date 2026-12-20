@@ -4,7 +4,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**Trigger** | [**WorkflowTrigger**](WorkflowTrigger.md) |  | 
+**Trigger** | [**WorkflowTrigger**](WorkflowTrigger.md) | Trigger type | 
 **Types** | [**[]WorkflowType**](WorkflowType.md) | Workflow types | 
 
 ## Methods

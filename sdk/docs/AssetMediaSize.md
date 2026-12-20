@@ -3,8 +3,6 @@
 ## Enum
 
 
-* `ORIGINAL` (value: `"original"`)
-
 * `FULLSIZE` (value: `"fullsize"`)
 
 * `PREVIEW` (value: `"preview"`)

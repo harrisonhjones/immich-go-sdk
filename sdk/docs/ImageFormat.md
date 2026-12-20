@@ -5,6 +5,8 @@
 
 * `JPEG` (value: `"jpeg"`)
 
+* `JXL` (value: `"jxl"`)
+
 * `WEBP` (value: `"webp"`)
 
 

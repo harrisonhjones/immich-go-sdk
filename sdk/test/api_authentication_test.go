@@ -45,6 +45,30 @@ func Test_immich_AuthenticationAPIService(t *testing.T) {
 
 	})
 
+	t.Run("Test AuthenticationAPIService CreateAuthCode", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		resp, httpRes, err := apiClient.AuthenticationAPI.CreateAuthCode(context.Background()).Execute()
+
+		require.Nil(t, err)
+		require.NotNil(t, resp)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
+	t.Run("Test AuthenticationAPIService ExchangeAuthCode", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		resp, httpRes, err := apiClient.AuthenticationAPI.ExchangeAuthCode(context.Background()).Execute()
+
+		require.Nil(t, err)
+		require.NotNil(t, resp)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
 	t.Run("Test AuthenticationAPIService FinishOAuth", func(t *testing.T) {
 
 		t.Skip("skip test")  // remove to run test

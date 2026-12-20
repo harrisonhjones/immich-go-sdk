@@ -7,7 +7,9 @@
 
 * `ASSET_METADATA_EXTRACTION` (value: `"AssetMetadataExtraction"`)
 
-* `PERSON_RECOGNIZED` (value: `"PersonRecognized"`)
+* `ASSET_OCR_EXTRACTION` (value: `"AssetOcrExtraction"`)
+
+* `ASSET_TAGGED` (value: `"AssetTagged"`)
 
 
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)

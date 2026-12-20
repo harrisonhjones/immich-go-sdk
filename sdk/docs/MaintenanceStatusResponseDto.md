@@ -7,7 +7,8 @@ Name | Type | Description | Notes
 **Action** | [**MaintenanceAction**](MaintenanceAction.md) |  | 
 **Active** | **bool** |  | 
 **Error** | Pointer to **string** |  | [optional] 
-**Progress** | Pointer to **int32** |  | [optional] 
+**FutoBackupsJobId** | Pointer to **string** | FUTO Backups job ID | [optional] 
+**Progress** | Pointer to **int64** |  | [optional] 
 **Task** | Pointer to **string** |  | [optional] 
 
 ## Methods
@@ -94,22 +95,47 @@ SetError sets Error field to given value.
 
 HasError returns a boolean if a field has been set.
 
+### GetFutoBackupsJobId
+
+`func (o *MaintenanceStatusResponseDto) GetFutoBackupsJobId() string`
+
+GetFutoBackupsJobId returns the FutoBackupsJobId field if non-nil, zero value otherwise.
+
+### GetFutoBackupsJobIdOk
+
+`func (o *MaintenanceStatusResponseDto) GetFutoBackupsJobIdOk() (*string, bool)`
+
+GetFutoBackupsJobIdOk returns a tuple with the FutoBackupsJobId field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetFutoBackupsJobId
+
+`func (o *MaintenanceStatusResponseDto) SetFutoBackupsJobId(v string)`
+
+SetFutoBackupsJobId sets FutoBackupsJobId field to given value.
+
+### HasFutoBackupsJobId
+
+`func (o *MaintenanceStatusResponseDto) HasFutoBackupsJobId() bool`
+
+HasFutoBackupsJobId returns a boolean if a field has been set.
+
 ### GetProgress
 
-`func (o *MaintenanceStatusResponseDto) GetProgress() int32`
+`func (o *MaintenanceStatusResponseDto) GetProgress() int64`
 
 GetProgress returns the Progress field if non-nil, zero value otherwise.
 
 ### GetProgressOk
 
-`func (o *MaintenanceStatusResponseDto) GetProgressOk() (*int32, bool)`
+`func (o *MaintenanceStatusResponseDto) GetProgressOk() (*int64, bool)`
 
 GetProgressOk returns a tuple with the Progress field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetProgress
 
-`func (o *MaintenanceStatusResponseDto) SetProgress(v int32)`
+`func (o *MaintenanceStatusResponseDto) SetProgress(v int64)`
 
 SetProgress sets Progress field to given value.
 

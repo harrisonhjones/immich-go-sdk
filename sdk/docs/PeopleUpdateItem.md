@@ -10,7 +10,8 @@ Name | Type | Description | Notes
 **Id** | **string** | Person ID | 
 **IsFavorite** | Pointer to **bool** | Mark as favorite | [optional] 
 **IsHidden** | Pointer to **bool** | Person visibility (hidden) | [optional] 
-**Name** | Pointer to **string** | Person name | [optional] 
+**Name** | Pointer to **NullableString** | Person name | [optional] 
+**UserId** | Pointer to **string** | Restrict the update to the person record of this User ID | [optional] 
 
 ## Methods
 
@@ -220,6 +221,41 @@ SetName sets Name field to given value.
 `func (o *PeopleUpdateItem) HasName() bool`
 
 HasName returns a boolean if a field has been set.
+
+### SetNameNil
+
+`func (o *PeopleUpdateItem) SetNameNil(b bool)`
+
+ SetNameNil sets the value for Name to be an explicit nil
+
+### UnsetName
+`func (o *PeopleUpdateItem) UnsetName()`
+
+UnsetName ensures that no value is present for Name, not even an explicit nil
+### GetUserId
+
+`func (o *PeopleUpdateItem) GetUserId() string`
+
+GetUserId returns the UserId field if non-nil, zero value otherwise.
+
+### GetUserIdOk
+
+`func (o *PeopleUpdateItem) GetUserIdOk() (*string, bool)`
+
+GetUserIdOk returns a tuple with the UserId field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetUserId
+
+`func (o *PeopleUpdateItem) SetUserId(v string)`
+
+SetUserId sets UserId field to given value.
+
+### HasUserId
+
+`func (o *PeopleUpdateItem) HasUserId() bool`
+
+HasUserId returns a boolean if a field has been set.
 
 
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)

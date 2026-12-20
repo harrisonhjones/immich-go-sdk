@@ -5,6 +5,7 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **Albums** | [**AlbumsResponse**](AlbumsResponse.md) |  | 
+**AppriseNotifications** | [**AppriseNotificationsResponse**](AppriseNotificationsResponse.md) |  | 
 **Cast** | [**CastResponse**](CastResponse.md) |  | 
 **Download** | [**DownloadResponse**](DownloadResponse.md) |  | 
 **EmailNotifications** | [**EmailNotificationsResponse**](EmailNotificationsResponse.md) |  | 
@@ -13,6 +14,7 @@ Name | Type | Description | Notes
 **People** | [**PeopleResponse**](PeopleResponse.md) |  | 
 **Purchase** | [**PurchaseResponse**](PurchaseResponse.md) |  | 
 **Ratings** | [**RatingsResponse**](RatingsResponse.md) |  | 
+**RecentlyAdded** | [**RecentlyAddedResponse**](RecentlyAddedResponse.md) |  | 
 **SharedLinks** | [**SharedLinksResponse**](SharedLinksResponse.md) |  | 
 **Tags** | [**TagsResponse**](TagsResponse.md) |  | 
 
@@ -20,7 +22,7 @@ Name | Type | Description | Notes
 
 ### NewUserPreferencesResponseDto
 
-`func NewUserPreferencesResponseDto(albums AlbumsResponse, cast CastResponse, download DownloadResponse, emailNotifications EmailNotificationsResponse, folders FoldersResponse, memories MemoriesResponse, people PeopleResponse, purchase PurchaseResponse, ratings RatingsResponse, sharedLinks SharedLinksResponse, tags TagsResponse, ) *UserPreferencesResponseDto`
+`func NewUserPreferencesResponseDto(albums AlbumsResponse, appriseNotifications AppriseNotificationsResponse, cast CastResponse, download DownloadResponse, emailNotifications EmailNotificationsResponse, folders FoldersResponse, memories MemoriesResponse, people PeopleResponse, purchase PurchaseResponse, ratings RatingsResponse, recentlyAdded RecentlyAddedResponse, sharedLinks SharedLinksResponse, tags TagsResponse, ) *UserPreferencesResponseDto`
 
 NewUserPreferencesResponseDto instantiates a new UserPreferencesResponseDto object
 This constructor will assign default values to properties that have it defined,
@@ -53,6 +55,26 @@ and a boolean to check if the value has been set.
 `func (o *UserPreferencesResponseDto) SetAlbums(v AlbumsResponse)`
 
 SetAlbums sets Albums field to given value.
+
+
+### GetAppriseNotifications
+
+`func (o *UserPreferencesResponseDto) GetAppriseNotifications() AppriseNotificationsResponse`
+
+GetAppriseNotifications returns the AppriseNotifications field if non-nil, zero value otherwise.
+
+### GetAppriseNotificationsOk
+
+`func (o *UserPreferencesResponseDto) GetAppriseNotificationsOk() (*AppriseNotificationsResponse, bool)`
+
+GetAppriseNotificationsOk returns a tuple with the AppriseNotifications field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetAppriseNotifications
+
+`func (o *UserPreferencesResponseDto) SetAppriseNotifications(v AppriseNotificationsResponse)`
+
+SetAppriseNotifications sets AppriseNotifications field to given value.
 
 
 ### GetCast
@@ -213,6 +235,26 @@ and a boolean to check if the value has been set.
 `func (o *UserPreferencesResponseDto) SetRatings(v RatingsResponse)`
 
 SetRatings sets Ratings field to given value.
+
+
+### GetRecentlyAdded
+
+`func (o *UserPreferencesResponseDto) GetRecentlyAdded() RecentlyAddedResponse`
+
+GetRecentlyAdded returns the RecentlyAdded field if non-nil, zero value otherwise.
+
+### GetRecentlyAddedOk
+
+`func (o *UserPreferencesResponseDto) GetRecentlyAddedOk() (*RecentlyAddedResponse, bool)`
+
+GetRecentlyAddedOk returns a tuple with the RecentlyAdded field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetRecentlyAdded
+
+`func (o *UserPreferencesResponseDto) SetRecentlyAdded(v RecentlyAddedResponse)`
+
+SetRecentlyAdded sets RecentlyAdded field to given value.
 
 
 ### GetSharedLinks

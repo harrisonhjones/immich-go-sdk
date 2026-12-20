@@ -7,25 +7,26 @@ Name | Type | Description | Notes
 **AlbumName** | **string** | Album name | 
 **AlbumThumbnailAssetId** | **NullableString** | Thumbnail asset ID | 
 **AlbumUsers** | [**[]AlbumUserResponseDto**](AlbumUserResponseDto.md) | First entry is always the album owner. Second entry is the auth user, if it differs from the owner. The rest are ordered alphabetically. | 
-**AssetCount** | **int32** | Number of assets | 
+**AssetCount** | **int64** | Number of assets | 
 **ContributorCounts** | Pointer to [**[]ContributorCountResponseDto**](ContributorCountResponseDto.md) |  | [optional] 
 **CreatedAt** | **time.Time** | Creation date | 
-**Description** | **string** | Album description | 
-**EndDate** | Pointer to **time.Time** | End date (latest asset) | [optional] 
+**Description** | **NullableString** | Album description | 
+**EndDate** | Pointer to **time.Time** | UTC representation of (local) end date (latest asset) | [optional] 
 **HasSharedLink** | **bool** | Has shared link | 
 **Id** | **string** | Album ID | 
 **IsActivityEnabled** | **bool** | Activity feed enabled | 
+**IsPinned** | **bool** | Is album pinned | 
 **LastModifiedAssetTimestamp** | Pointer to **time.Time** | Last modified asset timestamp | [optional] 
 **Order** | Pointer to [**AssetOrder**](AssetOrder.md) |  | [optional] 
 **Shared** | **bool** | Is shared album | 
-**StartDate** | Pointer to **time.Time** | Start date (earliest asset) | [optional] 
+**StartDate** | Pointer to **time.Time** | UTC representation of (local) start date (earliest asset) | [optional] 
 **UpdatedAt** | **time.Time** | Last update date | 
 
 ## Methods
 
 ### NewAlbumResponseDto
 
-`func NewAlbumResponseDto(albumName string, albumThumbnailAssetId NullableString, albumUsers []AlbumUserResponseDto, assetCount int32, createdAt time.Time, description string, hasSharedLink bool, id string, isActivityEnabled bool, shared bool, updatedAt time.Time, ) *AlbumResponseDto`
+`func NewAlbumResponseDto(albumName string, albumThumbnailAssetId NullableString, albumUsers []AlbumUserResponseDto, assetCount int64, createdAt time.Time, description NullableString, hasSharedLink bool, id string, isActivityEnabled bool, isPinned bool, shared bool, updatedAt time.Time, ) *AlbumResponseDto`
 
 NewAlbumResponseDto instantiates a new AlbumResponseDto object
 This constructor will assign default values to properties that have it defined,
@@ -112,20 +113,20 @@ SetAlbumUsers sets AlbumUsers field to given value.
 
 ### GetAssetCount
 
-`func (o *AlbumResponseDto) GetAssetCount() int32`
+`func (o *AlbumResponseDto) GetAssetCount() int64`
 
 GetAssetCount returns the AssetCount field if non-nil, zero value otherwise.
 
 ### GetAssetCountOk
 
-`func (o *AlbumResponseDto) GetAssetCountOk() (*int32, bool)`
+`func (o *AlbumResponseDto) GetAssetCountOk() (*int64, bool)`
 
 GetAssetCountOk returns a tuple with the AssetCount field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetAssetCount
 
-`func (o *AlbumResponseDto) SetAssetCount(v int32)`
+`func (o *AlbumResponseDto) SetAssetCount(v int64)`
 
 SetAssetCount sets AssetCount field to given value.
 
@@ -195,6 +196,16 @@ and a boolean to check if the value has been set.
 SetDescription sets Description field to given value.
 
 
+### SetDescriptionNil
+
+`func (o *AlbumResponseDto) SetDescriptionNil(b bool)`
+
+ SetDescriptionNil sets the value for Description to be an explicit nil
+
+### UnsetDescription
+`func (o *AlbumResponseDto) UnsetDescription()`
+
+UnsetDescription ensures that no value is present for Description, not even an explicit nil
 ### GetEndDate
 
 `func (o *AlbumResponseDto) GetEndDate() time.Time`
@@ -278,6 +289,26 @@ and a boolean to check if the value has been set.
 `func (o *AlbumResponseDto) SetIsActivityEnabled(v bool)`
 
 SetIsActivityEnabled sets IsActivityEnabled field to given value.
+
+
+### GetIsPinned
+
+`func (o *AlbumResponseDto) GetIsPinned() bool`
+
+GetIsPinned returns the IsPinned field if non-nil, zero value otherwise.
+
+### GetIsPinnedOk
+
+`func (o *AlbumResponseDto) GetIsPinnedOk() (*bool, bool)`
+
+GetIsPinnedOk returns a tuple with the IsPinned field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetIsPinned
+
+`func (o *AlbumResponseDto) SetIsPinned(v bool)`
+
+SetIsPinned sets IsPinned field to given value.
 
 
 ### GetLastModifiedAssetTimestamp

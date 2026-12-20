@@ -12,7 +12,7 @@ Name | Type | Description | Notes
 
 ### NewAssetMetadataBulkUpsertItemDto
 
-`func NewAssetMetadataBulkUpsertItemDto(assetId string, key string, value map[string]interface{}, ) *AssetMetadataBulkUpsertItemDto`
+`func NewAssetMetadataBulkUpsertItemDto(assetId string, key string, value map[string]*interface{}, ) *AssetMetadataBulkUpsertItemDto`
 
 NewAssetMetadataBulkUpsertItemDto instantiates a new AssetMetadataBulkUpsertItemDto object
 This constructor will assign default values to properties that have it defined,
@@ -69,20 +69,20 @@ SetKey sets Key field to given value.
 
 ### GetValue
 
-`func (o *AssetMetadataBulkUpsertItemDto) GetValue() map[string]interface{}`
+`func (o *AssetMetadataBulkUpsertItemDto) GetValue() map[string]*interface{}`
 
 GetValue returns the Value field if non-nil, zero value otherwise.
 
 ### GetValueOk
 
-`func (o *AssetMetadataBulkUpsertItemDto) GetValueOk() (*map[string]interface{}, bool)`
+`func (o *AssetMetadataBulkUpsertItemDto) GetValueOk() (*map[string]*interface{}, bool)`
 
 GetValueOk returns a tuple with the Value field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetValue
 
-`func (o *AssetMetadataBulkUpsertItemDto) SetValue(v map[string]interface{})`
+`func (o *AssetMetadataBulkUpsertItemDto) SetValue(v map[string]*interface{})`
 
 SetValue sets Value field to given value.
 

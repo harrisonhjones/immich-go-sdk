@@ -7,15 +7,15 @@ Name | Type | Description | Notes
 **AvatarColor** | [**UserAvatarColor**](UserAvatarColor.md) |  | 
 **Email** | **string** | User email | 
 **Id** | **string** | User ID | 
-**Name** | **string** | User name | 
+**Name** | **NullableString** | User name | 
 **ProfileChangedAt** | **time.Time** | Profile change date | 
-**ProfileImagePath** | **string** | Profile image path | 
+**ProfileImagePath** | **NullableString** | Profile image path | 
 
 ## Methods
 
 ### NewUserResponseDto
 
-`func NewUserResponseDto(avatarColor UserAvatarColor, email string, id string, name string, profileChangedAt time.Time, profileImagePath string, ) *UserResponseDto`
+`func NewUserResponseDto(avatarColor UserAvatarColor, email string, id string, name NullableString, profileChangedAt time.Time, profileImagePath NullableString, ) *UserResponseDto`
 
 NewUserResponseDto instantiates a new UserResponseDto object
 This constructor will assign default values to properties that have it defined,
@@ -110,6 +110,16 @@ and a boolean to check if the value has been set.
 SetName sets Name field to given value.
 
 
+### SetNameNil
+
+`func (o *UserResponseDto) SetNameNil(b bool)`
+
+ SetNameNil sets the value for Name to be an explicit nil
+
+### UnsetName
+`func (o *UserResponseDto) UnsetName()`
+
+UnsetName ensures that no value is present for Name, not even an explicit nil
 ### GetProfileChangedAt
 
 `func (o *UserResponseDto) GetProfileChangedAt() time.Time`
@@ -150,6 +160,16 @@ and a boolean to check if the value has been set.
 SetProfileImagePath sets ProfileImagePath field to given value.
 
 
+### SetProfileImagePathNil
+
+`func (o *UserResponseDto) SetProfileImagePathNil(b bool)`
+
+ SetProfileImagePathNil sets the value for ProfileImagePath to be an explicit nil
+
+### UnsetProfileImagePath
+`func (o *UserResponseDto) UnsetProfileImagePath()`
+
+UnsetProfileImagePath ensures that no value is present for ProfileImagePath, not even an explicit nil
 
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 

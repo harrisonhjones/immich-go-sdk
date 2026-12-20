@@ -109,6 +109,20 @@ func Test_immich_AssetsAPIService(t *testing.T) {
 
 	})
 
+	t.Run("Test AssetsAPIService EndSession", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		var id string
+		var sessionId string
+
+		httpRes, err := apiClient.AssetsAPI.EndSession(context.Background(), id, sessionId).Execute()
+
+		require.Nil(t, err)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
 	t.Run("Test AssetsAPIService GetAssetEdits", func(t *testing.T) {
 
 		t.Skip("skip test")  // remove to run test
@@ -185,6 +199,53 @@ func Test_immich_AssetsAPIService(t *testing.T) {
 		t.Skip("skip test")  // remove to run test
 
 		resp, httpRes, err := apiClient.AssetsAPI.GetAssetStatistics(context.Background()).Execute()
+
+		require.Nil(t, err)
+		require.NotNil(t, resp)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
+	t.Run("Test AssetsAPIService GetMainPlaylist", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		var id string
+
+		resp, httpRes, err := apiClient.AssetsAPI.GetMainPlaylist(context.Background(), id).Execute()
+
+		require.Nil(t, err)
+		require.NotNil(t, resp)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
+	t.Run("Test AssetsAPIService GetMediaPlaylist", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		var id string
+		var sessionId string
+		var variantIndex int64
+
+		resp, httpRes, err := apiClient.AssetsAPI.GetMediaPlaylist(context.Background(), id, sessionId, variantIndex).Execute()
+
+		require.Nil(t, err)
+		require.NotNil(t, resp)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
+	t.Run("Test AssetsAPIService GetSegment", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		var filename string
+		var id string
+		var sessionId string
+		var variantIndex int64
+
+		resp, httpRes, err := apiClient.AssetsAPI.GetSegment(context.Background(), filename, id, sessionId, variantIndex).Execute()
 
 		require.Nil(t, err)
 		require.NotNil(t, resp)

@@ -9,6 +9,8 @@ Name | Type | Description | Notes
 **Country** | Pointer to **NullableString** | Filter by country name | [optional] 
 **CreatedAfter** | Pointer to **time.Time** | Filter by creation date (after) | [optional] 
 **CreatedBefore** | Pointer to **time.Time** | Filter by creation date (before) | [optional] 
+**Cursor** | Pointer to **string** | Cursor for the next page of results | [optional] 
+**Filter** | Pointer to [**SearchFilter**](SearchFilter.md) |  | [optional] 
 **IsEncoded** | Pointer to **bool** | Filter by encoded status | [optional] 
 **IsFavorite** | Pointer to **bool** | Filter by favorite status | [optional] 
 **IsMotion** | Pointer to **bool** | Filter by motion photo status | [optional] 
@@ -20,12 +22,12 @@ Name | Type | Description | Notes
 **Make** | Pointer to **NullableString** | Filter by camera make | [optional] 
 **Model** | Pointer to **NullableString** | Filter by camera model | [optional] 
 **Ocr** | Pointer to **string** | Filter by OCR text content | [optional] 
-**Page** | Pointer to **int32** | Page number | [optional] 
+**Page** | Pointer to **int64** | Page number | [optional] 
 **PersonIds** | Pointer to **[]string** | Filter by person IDs | [optional] 
 **Query** | Pointer to **string** | Natural language search query | [optional] 
 **QueryAssetId** | Pointer to **string** | Asset ID to use as search reference | [optional] 
 **Rating** | Pointer to **NullableInt32** | Filter by rating [1-5], or null for unrated | [optional] 
-**Size** | Pointer to **int32** | Number of results to return | [optional] 
+**Size** | Pointer to **int32** | Number of results to return | [optional] [default to 100]
 **State** | Pointer to **NullableString** | Filter by state/province name | [optional] 
 **TagIds** | Pointer to **[]string** | Filter by tag IDs | [optional] 
 **TakenAfter** | Pointer to **time.Time** | Filter by taken date (after) | [optional] 
@@ -202,6 +204,56 @@ SetCreatedBefore sets CreatedBefore field to given value.
 `func (o *SmartSearchDto) HasCreatedBefore() bool`
 
 HasCreatedBefore returns a boolean if a field has been set.
+
+### GetCursor
+
+`func (o *SmartSearchDto) GetCursor() string`
+
+GetCursor returns the Cursor field if non-nil, zero value otherwise.
+
+### GetCursorOk
+
+`func (o *SmartSearchDto) GetCursorOk() (*string, bool)`
+
+GetCursorOk returns a tuple with the Cursor field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetCursor
+
+`func (o *SmartSearchDto) SetCursor(v string)`
+
+SetCursor sets Cursor field to given value.
+
+### HasCursor
+
+`func (o *SmartSearchDto) HasCursor() bool`
+
+HasCursor returns a boolean if a field has been set.
+
+### GetFilter
+
+`func (o *SmartSearchDto) GetFilter() SearchFilter`
+
+GetFilter returns the Filter field if non-nil, zero value otherwise.
+
+### GetFilterOk
+
+`func (o *SmartSearchDto) GetFilterOk() (*SearchFilter, bool)`
+
+GetFilterOk returns a tuple with the Filter field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetFilter
+
+`func (o *SmartSearchDto) SetFilter(v SearchFilter)`
+
+SetFilter sets Filter field to given value.
+
+### HasFilter
+
+`func (o *SmartSearchDto) HasFilter() bool`
+
+HasFilter returns a boolean if a field has been set.
 
 ### GetIsEncoded
 
@@ -520,20 +572,20 @@ HasOcr returns a boolean if a field has been set.
 
 ### GetPage
 
-`func (o *SmartSearchDto) GetPage() int32`
+`func (o *SmartSearchDto) GetPage() int64`
 
 GetPage returns the Page field if non-nil, zero value otherwise.
 
 ### GetPageOk
 
-`func (o *SmartSearchDto) GetPageOk() (*int32, bool)`
+`func (o *SmartSearchDto) GetPageOk() (*int64, bool)`
 
 GetPageOk returns a tuple with the Page field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetPage
 
-`func (o *SmartSearchDto) SetPage(v int32)`
+`func (o *SmartSearchDto) SetPage(v int64)`
 
 SetPage sets Page field to given value.
 

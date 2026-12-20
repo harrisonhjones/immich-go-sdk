@@ -4,9 +4,9 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**NewPinCode** | **string** | New PIN code (4-6 digits) | 
+**NewPinCode** | **string** | New PIN code (6 digits) | 
 **Password** | Pointer to **string** | User password (required if PIN code is not provided) | [optional] 
-**PinCode** | Pointer to **string** | New PIN code (4-6 digits) | [optional] 
+**PinCode** | Pointer to **string** | New PIN code (6 digits) | [optional] 
 
 ## Methods
 

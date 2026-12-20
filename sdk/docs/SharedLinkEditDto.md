@@ -6,7 +6,6 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **AllowDownload** | Pointer to **bool** | Allow downloads | [optional] 
 **AllowUpload** | Pointer to **bool** | Allow uploads | [optional] 
-**ChangeExpiryTime** | Pointer to **bool** | Whether to change the expiry time. Few clients cannot send null to set the expiryTime to never. Setting this flag and not sending expiryAt is considered as null instead. Clients that can send null values can ignore this. | [optional] 
 **Description** | Pointer to **NullableString** | Link description | [optional] 
 **ExpiresAt** | Pointer to **NullableTime** | Expiration date | [optional] 
 **Password** | Pointer to **NullableString** | Link password | [optional] 
@@ -81,31 +80,6 @@ SetAllowUpload sets AllowUpload field to given value.
 `func (o *SharedLinkEditDto) HasAllowUpload() bool`
 
 HasAllowUpload returns a boolean if a field has been set.
-
-### GetChangeExpiryTime
-
-`func (o *SharedLinkEditDto) GetChangeExpiryTime() bool`
-
-GetChangeExpiryTime returns the ChangeExpiryTime field if non-nil, zero value otherwise.
-
-### GetChangeExpiryTimeOk
-
-`func (o *SharedLinkEditDto) GetChangeExpiryTimeOk() (*bool, bool)`
-
-GetChangeExpiryTimeOk returns a tuple with the ChangeExpiryTime field if it's non-nil, zero value otherwise
-and a boolean to check if the value has been set.
-
-### SetChangeExpiryTime
-
-`func (o *SharedLinkEditDto) SetChangeExpiryTime(v bool)`
-
-SetChangeExpiryTime sets ChangeExpiryTime field to given value.
-
-### HasChangeExpiryTime
-
-`func (o *SharedLinkEditDto) HasChangeExpiryTime() bool`
-
-HasChangeExpiryTime returns a boolean if a field has been set.
 
 ### GetDescription
 

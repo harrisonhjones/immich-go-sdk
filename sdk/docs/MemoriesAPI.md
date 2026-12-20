@@ -11,7 +11,7 @@ Method | HTTP request | Description
 [**MemoriesStatistics**](MemoriesAPI.md#MemoriesStatistics) | **Get** /memories/statistics | Retrieve memories statistics
 [**RemoveMemoryAssets**](MemoriesAPI.md#RemoveMemoryAssets) | **Delete** /memories/{id}/assets | Remove assets from a memory
 [**SearchMemories**](MemoriesAPI.md#SearchMemories) | **Get** /memories | Retrieve memories
-[**UpdateMemory**](MemoriesAPI.md#UpdateMemory) | **Put** /memories/{id} | Update a memory
+[**UpdateMemory**](MemoriesAPI.md#UpdateMemory) | **Patch** /memories/{id} | Update a memory
 
 
 
@@ -109,7 +109,7 @@ import (
 )
 
 func main() {
-	memoryCreateDto := *openapiclient.NewMemoryCreateDto(*openapiclient.NewOnThisDayDto(int32(123)), time.Now(), openapiclient.MemoryType("on_this_day")) // MemoryCreateDto | 
+	memoryCreateDto := *openapiclient.NewMemoryCreateDto(*openapiclient.NewMemoryDataDto(int32(123)), time.Now(), openapiclient.MemoryType("on_this_day")) // MemoryCreateDto | 
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
@@ -294,7 +294,7 @@ Name | Type | Description  | Notes
 
 ## MemoriesStatistics
 
-> MemoryStatisticsResponseDto MemoriesStatistics(ctx).For_(for_).IsSaved(isSaved).IsTrashed(isTrashed).Order(order).Size(size).Type_(type_).Execute()
+> MemoryStatisticsResponseDto MemoriesStatistics(ctx).For_(for_).Id(id).IsSaved(isSaved).IsTrashed(isTrashed).IsUpcoming(isUpcoming).Order(order).Page(page).Size(size).Type_(type_).Execute()
 
 Retrieve memories statistics
 
@@ -314,16 +314,19 @@ import (
 )
 
 func main() {
-	for_ := time.Now() // time.Time | Filter by date (optional)
+	for_ := time.Now() // string | Filter by date (optional)
+	id := "38400000-8cf0-11bd-b23e-10b96e4ef00d" // string | Memory ID (optional)
 	isSaved := true // bool | Filter by saved status (optional)
 	isTrashed := true // bool | Include trashed memories (optional)
+	isUpcoming := true // bool | Filter by memories that have not been shown yet (optional)
 	order := openapiclient.MemorySearchOrder("asc") // MemorySearchOrder |  (optional)
-	size := int32(56) // int32 | Number of memories to return (optional)
+	page := int64(789) // int64 | Page number (optional)
+	size := int64(789) // int64 | Number of memories to return (optional)
 	type_ := openapiclient.MemoryType("on_this_day") // MemoryType |  (optional)
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.MemoriesAPI.MemoriesStatistics(context.Background()).For_(for_).IsSaved(isSaved).IsTrashed(isTrashed).Order(order).Size(size).Type_(type_).Execute()
+	resp, r, err := apiClient.MemoriesAPI.MemoriesStatistics(context.Background()).For_(for_).Id(id).IsSaved(isSaved).IsTrashed(isTrashed).IsUpcoming(isUpcoming).Order(order).Page(page).Size(size).Type_(type_).Execute()
 	if err != nil {
 		fmt.Fprintf(os.Stderr, "Error when calling `MemoriesAPI.MemoriesStatistics``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -344,11 +347,14 @@ Other parameters are passed through a pointer to a apiMemoriesStatisticsRequest 
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **for_** | **time.Time** | Filter by date | 
+ **for_** | **string** | Filter by date | 
+ **id** | **string** | Memory ID | 
  **isSaved** | **bool** | Filter by saved status | 
  **isTrashed** | **bool** | Include trashed memories | 
+ **isUpcoming** | **bool** | Filter by memories that have not been shown yet | 
  **order** | [**MemorySearchOrder**](MemorySearchOrder.md) |  | 
- **size** | **int32** | Number of memories to return | 
+ **page** | **int64** | Page number | 
+ **size** | **int64** | Number of memories to return | 
  **type_** | [**MemoryType**](MemoryType.md) |  | 
 
 ### Return type
@@ -443,7 +449,7 @@ Name | Type | Description  | Notes
 
 ## SearchMemories
 
-> []MemoryResponseDto SearchMemories(ctx).For_(for_).IsSaved(isSaved).IsTrashed(isTrashed).Order(order).Size(size).Type_(type_).Execute()
+> []MemoryResponseDto SearchMemories(ctx).For_(for_).Id(id).IsSaved(isSaved).IsTrashed(isTrashed).IsUpcoming(isUpcoming).Order(order).Page(page).Size(size).Type_(type_).Execute()
 
 Retrieve memories
 
@@ -463,16 +469,19 @@ import (
 )
 
 func main() {
-	for_ := time.Now() // time.Time | Filter by date (optional)
+	for_ := time.Now() // string | Filter by date (optional)
+	id := "38400000-8cf0-11bd-b23e-10b96e4ef00d" // string | Memory ID (optional)
 	isSaved := true // bool | Filter by saved status (optional)
 	isTrashed := true // bool | Include trashed memories (optional)
+	isUpcoming := true // bool | Filter by memories that have not been shown yet (optional)
 	order := openapiclient.MemorySearchOrder("asc") // MemorySearchOrder |  (optional)
-	size := int32(56) // int32 | Number of memories to return (optional)
+	page := int64(789) // int64 | Page number (optional)
+	size := int64(789) // int64 | Number of memories to return (optional)
 	type_ := openapiclient.MemoryType("on_this_day") // MemoryType |  (optional)
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.MemoriesAPI.SearchMemories(context.Background()).For_(for_).IsSaved(isSaved).IsTrashed(isTrashed).Order(order).Size(size).Type_(type_).Execute()
+	resp, r, err := apiClient.MemoriesAPI.SearchMemories(context.Background()).For_(for_).Id(id).IsSaved(isSaved).IsTrashed(isTrashed).IsUpcoming(isUpcoming).Order(order).Page(page).Size(size).Type_(type_).Execute()
 	if err != nil {
 		fmt.Fprintf(os.Stderr, "Error when calling `MemoriesAPI.SearchMemories``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -493,11 +502,14 @@ Other parameters are passed through a pointer to a apiSearchMemoriesRequest stru
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **for_** | **time.Time** | Filter by date | 
+ **for_** | **string** | Filter by date | 
+ **id** | **string** | Memory ID | 
  **isSaved** | **bool** | Filter by saved status | 
  **isTrashed** | **bool** | Include trashed memories | 
+ **isUpcoming** | **bool** | Filter by memories that have not been shown yet | 
  **order** | [**MemorySearchOrder**](MemorySearchOrder.md) |  | 
- **size** | **int32** | Number of memories to return | 
+ **page** | **int64** | Page number | 
+ **size** | **int64** | Number of memories to return | 
  **type_** | [**MemoryType**](MemoryType.md) |  | 
 
 ### Return type

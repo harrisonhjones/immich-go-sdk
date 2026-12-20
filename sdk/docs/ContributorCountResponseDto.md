@@ -4,14 +4,14 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**AssetCount** | **int32** | Number of assets contributed | 
+**AssetCount** | **int64** | Number of assets contributed | 
 **UserId** | **string** | User ID | 
 
 ## Methods
 
 ### NewContributorCountResponseDto
 
-`func NewContributorCountResponseDto(assetCount int32, userId string, ) *ContributorCountResponseDto`
+`func NewContributorCountResponseDto(assetCount int64, userId string, ) *ContributorCountResponseDto`
 
 NewContributorCountResponseDto instantiates a new ContributorCountResponseDto object
 This constructor will assign default values to properties that have it defined,
@@ -28,20 +28,20 @@ but it doesn't guarantee that properties required by API are set
 
 ### GetAssetCount
 
-`func (o *ContributorCountResponseDto) GetAssetCount() int32`
+`func (o *ContributorCountResponseDto) GetAssetCount() int64`
 
 GetAssetCount returns the AssetCount field if non-nil, zero value otherwise.
 
 ### GetAssetCountOk
 
-`func (o *ContributorCountResponseDto) GetAssetCountOk() (*int32, bool)`
+`func (o *ContributorCountResponseDto) GetAssetCountOk() (*int64, bool)`
 
 GetAssetCountOk returns a tuple with the AssetCount field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetAssetCount
 
-`func (o *ContributorCountResponseDto) SetAssetCount(v int32)`
+`func (o *ContributorCountResponseDto) SetAssetCount(v int64)`
 
 SetAssetCount sets AssetCount field to given value.
 

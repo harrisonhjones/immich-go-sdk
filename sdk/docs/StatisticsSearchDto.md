@@ -10,6 +10,7 @@ Name | Type | Description | Notes
 **CreatedAfter** | Pointer to **time.Time** | Filter by creation date (after) | [optional] 
 **CreatedBefore** | Pointer to **time.Time** | Filter by creation date (before) | [optional] 
 **Description** | Pointer to **string** | Filter by description text | [optional] 
+**Filter** | Pointer to [**SearchFilter**](SearchFilter.md) |  | [optional] 
 **IsEncoded** | Pointer to **bool** | Filter by encoded status | [optional] 
 **IsFavorite** | Pointer to **bool** | Filter by favorite status | [optional] 
 **IsMotion** | Pointer to **bool** | Filter by motion photo status | [optional] 
@@ -221,6 +222,31 @@ SetDescription sets Description field to given value.
 `func (o *StatisticsSearchDto) HasDescription() bool`
 
 HasDescription returns a boolean if a field has been set.
+
+### GetFilter
+
+`func (o *StatisticsSearchDto) GetFilter() SearchFilter`
+
+GetFilter returns the Filter field if non-nil, zero value otherwise.
+
+### GetFilterOk
+
+`func (o *StatisticsSearchDto) GetFilterOk() (*SearchFilter, bool)`
+
+GetFilterOk returns a tuple with the Filter field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetFilter
+
+`func (o *StatisticsSearchDto) SetFilter(v SearchFilter)`
+
+SetFilter sets Filter field to given value.
+
+### HasFilter
+
+`func (o *StatisticsSearchDto) HasFilter() bool`
+
+HasFilter returns a boolean if a field has been set.
 
 ### GetIsEncoded
 

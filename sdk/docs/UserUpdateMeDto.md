@@ -6,8 +6,7 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **AvatarColor** | Pointer to [**NullableUserAvatarColor**](UserAvatarColor.md) |  | [optional] 
 **Email** | Pointer to **string** | User email | [optional] 
-**Name** | Pointer to **string** | User name | [optional] 
-**Password** | Pointer to **string** | User password (deprecated, use change password endpoint) | [optional] 
+**Name** | Pointer to **NullableString** | User name | [optional] 
 
 ## Methods
 
@@ -113,31 +112,16 @@ SetName sets Name field to given value.
 
 HasName returns a boolean if a field has been set.
 
-### GetPassword
+### SetNameNil
 
-`func (o *UserUpdateMeDto) GetPassword() string`
+`func (o *UserUpdateMeDto) SetNameNil(b bool)`
 
-GetPassword returns the Password field if non-nil, zero value otherwise.
+ SetNameNil sets the value for Name to be an explicit nil
 
-### GetPasswordOk
+### UnsetName
+`func (o *UserUpdateMeDto) UnsetName()`
 
-`func (o *UserUpdateMeDto) GetPasswordOk() (*string, bool)`
-
-GetPasswordOk returns a tuple with the Password field if it's non-nil, zero value otherwise
-and a boolean to check if the value has been set.
-
-### SetPassword
-
-`func (o *UserUpdateMeDto) SetPassword(v string)`
-
-SetPassword sets Password field to given value.
-
-### HasPassword
-
-`func (o *UserUpdateMeDto) HasPassword() bool`
-
-HasPassword returns a boolean if a field has been set.
-
+UnsetName ensures that no value is present for Name, not even an explicit nil
 
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 

@@ -10,7 +10,7 @@ Name | Type | Description | Notes
 **Duration** | **NullableString** | Duration | 
 **FileCreatedAt** | **NullableTime** | File created at | 
 **FileModifiedAt** | **NullableTime** | File modified at | 
-**Height** | **NullableInt32** | Asset height | 
+**Height** | **NullableInt64** | Asset height | 
 **Id** | **string** | Asset ID | 
 **IsEdited** | **bool** | Is edited | 
 **IsFavorite** | **bool** | Is favorite | 
@@ -23,13 +23,13 @@ Name | Type | Description | Notes
 **Thumbhash** | **NullableString** | Thumbhash | 
 **Type** | [**AssetTypeEnum**](AssetTypeEnum.md) |  | 
 **Visibility** | [**AssetVisibility**](AssetVisibility.md) |  | 
-**Width** | **NullableInt32** | Asset width | 
+**Width** | **NullableInt64** | Asset width | 
 
 ## Methods
 
 ### NewSyncAssetV1
 
-`func NewSyncAssetV1(checksum string, createdAt NullableTime, deletedAt NullableTime, duration NullableString, fileCreatedAt NullableTime, fileModifiedAt NullableTime, height NullableInt32, id string, isEdited bool, isFavorite bool, libraryId NullableString, livePhotoVideoId NullableString, localDateTime NullableTime, originalFileName string, ownerId string, stackId NullableString, thumbhash NullableString, type_ AssetTypeEnum, visibility AssetVisibility, width NullableInt32, ) *SyncAssetV1`
+`func NewSyncAssetV1(checksum string, createdAt NullableTime, deletedAt NullableTime, duration NullableString, fileCreatedAt NullableTime, fileModifiedAt NullableTime, height NullableInt64, id string, isEdited bool, isFavorite bool, libraryId NullableString, livePhotoVideoId NullableString, localDateTime NullableTime, originalFileName string, ownerId string, stackId NullableString, thumbhash NullableString, type_ AssetTypeEnum, visibility AssetVisibility, width NullableInt64, ) *SyncAssetV1`
 
 NewSyncAssetV1 instantiates a new SyncAssetV1 object
 This constructor will assign default values to properties that have it defined,
@@ -216,20 +216,20 @@ SetFileModifiedAt sets FileModifiedAt field to given value.
 UnsetFileModifiedAt ensures that no value is present for FileModifiedAt, not even an explicit nil
 ### GetHeight
 
-`func (o *SyncAssetV1) GetHeight() int32`
+`func (o *SyncAssetV1) GetHeight() int64`
 
 GetHeight returns the Height field if non-nil, zero value otherwise.
 
 ### GetHeightOk
 
-`func (o *SyncAssetV1) GetHeightOk() (*int32, bool)`
+`func (o *SyncAssetV1) GetHeightOk() (*int64, bool)`
 
 GetHeightOk returns a tuple with the Height field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetHeight
 
-`func (o *SyncAssetV1) SetHeight(v int32)`
+`func (o *SyncAssetV1) SetHeight(v int64)`
 
 SetHeight sets Height field to given value.
 
@@ -536,20 +536,20 @@ SetVisibility sets Visibility field to given value.
 
 ### GetWidth
 
-`func (o *SyncAssetV1) GetWidth() int32`
+`func (o *SyncAssetV1) GetWidth() int64`
 
 GetWidth returns the Width field if non-nil, zero value otherwise.
 
 ### GetWidthOk
 
-`func (o *SyncAssetV1) GetWidthOk() (*int32, bool)`
+`func (o *SyncAssetV1) GetWidthOk() (*int64, bool)`
 
 GetWidthOk returns a tuple with the Width field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetWidth
 
-`func (o *SyncAssetV1) SetWidth(v int32)`
+`func (o *SyncAssetV1) SetWidth(v int64)`
 
 SetWidth sets Width field to given value.
 

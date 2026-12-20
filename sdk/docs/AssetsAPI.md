@@ -11,18 +11,22 @@ Method | HTTP request | Description
 [**DeleteBulkAssetMetadata**](AssetsAPI.md#DeleteBulkAssetMetadata) | **Delete** /assets/metadata | Delete asset metadata
 [**DownloadAsset**](AssetsAPI.md#DownloadAsset) | **Get** /assets/{id}/original | Download original asset
 [**EditAsset**](AssetsAPI.md#EditAsset) | **Put** /assets/{id}/edits | Apply edits to an existing asset
+[**EndSession**](AssetsAPI.md#EndSession) | **Delete** /assets/{id}/video/stream/{sessionId} | End HLS streaming session
 [**GetAssetEdits**](AssetsAPI.md#GetAssetEdits) | **Get** /assets/{id}/edits | Retrieve edits for an existing asset
 [**GetAssetInfo**](AssetsAPI.md#GetAssetInfo) | **Get** /assets/{id} | Retrieve an asset
 [**GetAssetMetadata**](AssetsAPI.md#GetAssetMetadata) | **Get** /assets/{id}/metadata | Get asset metadata
 [**GetAssetMetadataByKey**](AssetsAPI.md#GetAssetMetadataByKey) | **Get** /assets/{id}/metadata/{key} | Retrieve asset metadata by key
 [**GetAssetOcr**](AssetsAPI.md#GetAssetOcr) | **Get** /assets/{id}/ocr | Retrieve asset OCR data
 [**GetAssetStatistics**](AssetsAPI.md#GetAssetStatistics) | **Get** /assets/statistics | Get asset statistics
+[**GetMainPlaylist**](AssetsAPI.md#GetMainPlaylist) | **Get** /assets/{id}/video/stream/main.m3u8 | Get HLS main playlist
+[**GetMediaPlaylist**](AssetsAPI.md#GetMediaPlaylist) | **Get** /assets/{id}/video/stream/{sessionId}/{variantIndex}/playlist.m3u8 | Get HLS media playlist
+[**GetSegment**](AssetsAPI.md#GetSegment) | **Get** /assets/{id}/video/stream/{sessionId}/{variantIndex}/{filename} | Get HLS segment or init file
 [**PlayAssetVideo**](AssetsAPI.md#PlayAssetVideo) | **Get** /assets/{id}/video/playback | Play asset video
 [**RemoveAssetEdits**](AssetsAPI.md#RemoveAssetEdits) | **Delete** /assets/{id}/edits | Remove edits from an existing asset
 [**RunAssetJobs**](AssetsAPI.md#RunAssetJobs) | **Post** /assets/jobs | Run an asset job
-[**UpdateAsset**](AssetsAPI.md#UpdateAsset) | **Put** /assets/{id} | Update an asset
+[**UpdateAsset**](AssetsAPI.md#UpdateAsset) | **Patch** /assets/{id} | Update an asset
 [**UpdateAssetMetadata**](AssetsAPI.md#UpdateAssetMetadata) | **Put** /assets/{id}/metadata | Update asset metadata
-[**UpdateAssets**](AssetsAPI.md#UpdateAssets) | **Put** /assets | Update assets
+[**UpdateAssets**](AssetsAPI.md#UpdateAssets) | **Patch** /assets | Update assets
 [**UpdateBulkAssetMetadata**](AssetsAPI.md#UpdateBulkAssetMetadata) | **Put** /assets/metadata | Upsert asset metadata
 [**UploadAsset**](AssetsAPI.md#UploadAsset) | **Post** /assets | Upload asset
 [**ViewAsset**](AssetsAPI.md#ViewAsset) | **Get** /assets/{id}/thumbnail | View asset thumbnail
@@ -380,7 +384,7 @@ import (
 
 func main() {
 	id := "38400000-8cf0-11bd-b23e-10b96e4ef00d" // string | 
-	edited := true // bool | Return edited asset if available (optional) (default to false)
+	edited := true // bool | Return edited asset if available (optional)
 	key := "key_example" // string |  (optional)
 	slug := "slug_example" // string |  (optional)
 
@@ -412,7 +416,7 @@ Other parameters are passed through a pointer to a apiDownloadAssetRequest struc
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
- **edited** | **bool** | Return edited asset if available | [default to false]
+ **edited** | **bool** | Return edited asset if available | 
  **key** | **string** |  | 
  **slug** | **string** |  | 
 
@@ -456,7 +460,7 @@ import (
 
 func main() {
 	id := "38400000-8cf0-11bd-b23e-10b96e4ef00d" // string | 
-	assetEditsCreateDto := *openapiclient.NewAssetEditsCreateDto([]openapiclient.AssetEditActionItemDto{*openapiclient.NewAssetEditActionItemDto(openapiclient.AssetEditAction("crop"), *openapiclient.NewAssetEditActionItemDtoParameters(int32(123), int32(123), int32(123), int32(123), float32(123), openapiclient.MirrorAxis("horizontal")))}) // AssetEditsCreateDto | 
+	assetEditsCreateDto := *openapiclient.NewAssetEditsCreateDto([]openapiclient.AssetEditActionItemDto{*openapiclient.NewAssetEditActionItemDto(openapiclient.AssetEditAction("crop"), *openapiclient.NewAssetEditActionItemDtoParameters(int64(123), int64(123), int64(123), int64(123), int32(123), openapiclient.MirrorAxis("horizontal")))}) // AssetEditsCreateDto | 
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
@@ -500,6 +504,81 @@ Name | Type | Description  | Notes
 
 - **Content-Type**: application/json
 - **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to Model list]](../README.md#documentation-for-models)
+[[Back to README]](../README.md)
+
+
+## EndSession
+
+> EndSession(ctx, id, sessionId).Key(key).Slug(slug).Execute()
+
+End HLS streaming session
+
+
+
+### Example
+
+```go
+package main
+
+import (
+	"context"
+	"fmt"
+	"os"
+	openapiclient "harrisonhjones.com/immich-go-sdk/sdk"
+)
+
+func main() {
+	id := "38400000-8cf0-11bd-b23e-10b96e4ef00d" // string | 
+	sessionId := "38400000-8cf0-11bd-b23e-10b96e4ef00d" // string | 
+	key := "key_example" // string |  (optional)
+	slug := "slug_example" // string |  (optional)
+
+	configuration := openapiclient.NewConfiguration()
+	apiClient := openapiclient.NewAPIClient(configuration)
+	r, err := apiClient.AssetsAPI.EndSession(context.Background(), id, sessionId).Key(key).Slug(slug).Execute()
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "Error when calling `AssetsAPI.EndSession``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+	}
+}
+```
+
+### Path Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+**ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
+**id** | **string** |  | 
+**sessionId** | **string** |  | 
+
+### Other Parameters
+
+Other parameters are passed through a pointer to a apiEndSessionRequest struct via the builder pattern
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+
+
+ **key** | **string** |  | 
+ **slug** | **string** |  | 
+
+### Return type
+
+ (empty response body)
+
+### Authorization
+
+[cookie](../README.md#cookie), [api_key](../README.md#api_key), [bearer](../README.md#bearer)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: Not defined
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
 [[Back to Model list]](../README.md#documentation-for-models)
@@ -933,6 +1012,247 @@ Name | Type | Description  | Notes
 [[Back to README]](../README.md)
 
 
+## GetMainPlaylist
+
+> string GetMainPlaylist(ctx, id).Key(key).Slug(slug).Execute()
+
+Get HLS main playlist
+
+
+
+### Example
+
+```go
+package main
+
+import (
+	"context"
+	"fmt"
+	"os"
+	openapiclient "harrisonhjones.com/immich-go-sdk/sdk"
+)
+
+func main() {
+	id := "38400000-8cf0-11bd-b23e-10b96e4ef00d" // string | 
+	key := "key_example" // string |  (optional)
+	slug := "slug_example" // string |  (optional)
+
+	configuration := openapiclient.NewConfiguration()
+	apiClient := openapiclient.NewAPIClient(configuration)
+	resp, r, err := apiClient.AssetsAPI.GetMainPlaylist(context.Background(), id).Key(key).Slug(slug).Execute()
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "Error when calling `AssetsAPI.GetMainPlaylist``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+	}
+	// response from `GetMainPlaylist`: string
+	fmt.Fprintf(os.Stdout, "Response from `AssetsAPI.GetMainPlaylist`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+**ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
+**id** | **string** |  | 
+
+### Other Parameters
+
+Other parameters are passed through a pointer to a apiGetMainPlaylistRequest struct via the builder pattern
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+
+ **key** | **string** |  | 
+ **slug** | **string** |  | 
+
+### Return type
+
+**string**
+
+### Authorization
+
+[cookie](../README.md#cookie), [api_key](../README.md#api_key), [bearer](../README.md#bearer)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/vnd.apple.mpegurl
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to Model list]](../README.md#documentation-for-models)
+[[Back to README]](../README.md)
+
+
+## GetMediaPlaylist
+
+> string GetMediaPlaylist(ctx, id, sessionId, variantIndex).Key(key).Slug(slug).XImmichHlsPos(xImmichHlsPos).Execute()
+
+Get HLS media playlist
+
+
+
+### Example
+
+```go
+package main
+
+import (
+	"context"
+	"fmt"
+	"os"
+	openapiclient "harrisonhjones.com/immich-go-sdk/sdk"
+)
+
+func main() {
+	id := "38400000-8cf0-11bd-b23e-10b96e4ef00d" // string | 
+	sessionId := "38400000-8cf0-11bd-b23e-10b96e4ef00d" // string | 
+	variantIndex := int64(789) // int64 | 
+	key := "key_example" // string |  (optional)
+	slug := "slug_example" // string |  (optional)
+	xImmichHlsPos := float32(8.14) // float32 |  (optional)
+
+	configuration := openapiclient.NewConfiguration()
+	apiClient := openapiclient.NewAPIClient(configuration)
+	resp, r, err := apiClient.AssetsAPI.GetMediaPlaylist(context.Background(), id, sessionId, variantIndex).Key(key).Slug(slug).XImmichHlsPos(xImmichHlsPos).Execute()
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "Error when calling `AssetsAPI.GetMediaPlaylist``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+	}
+	// response from `GetMediaPlaylist`: string
+	fmt.Fprintf(os.Stdout, "Response from `AssetsAPI.GetMediaPlaylist`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+**ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
+**id** | **string** |  | 
+**sessionId** | **string** |  | 
+**variantIndex** | **int64** |  | 
+
+### Other Parameters
+
+Other parameters are passed through a pointer to a apiGetMediaPlaylistRequest struct via the builder pattern
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+
+
+
+ **key** | **string** |  | 
+ **slug** | **string** |  | 
+ **xImmichHlsPos** | **float32** |  | 
+
+### Return type
+
+**string**
+
+### Authorization
+
+[cookie](../README.md#cookie), [api_key](../README.md#api_key), [bearer](../README.md#bearer)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/vnd.apple.mpegurl
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to Model list]](../README.md#documentation-for-models)
+[[Back to README]](../README.md)
+
+
+## GetSegment
+
+> *os.File GetSegment(ctx, filename, id, sessionId, variantIndex).Key(key).Slug(slug).XImmichHlsMsn(xImmichHlsMsn).Execute()
+
+Get HLS segment or init file
+
+
+
+### Example
+
+```go
+package main
+
+import (
+	"context"
+	"fmt"
+	"os"
+	openapiclient "harrisonhjones.com/immich-go-sdk/sdk"
+)
+
+func main() {
+	filename := "filename_example" // string | 
+	id := "38400000-8cf0-11bd-b23e-10b96e4ef00d" // string | 
+	sessionId := "38400000-8cf0-11bd-b23e-10b96e4ef00d" // string | 
+	variantIndex := int64(789) // int64 | 
+	key := "key_example" // string |  (optional)
+	slug := "slug_example" // string |  (optional)
+	xImmichHlsMsn := int64(789) // int64 |  (optional)
+
+	configuration := openapiclient.NewConfiguration()
+	apiClient := openapiclient.NewAPIClient(configuration)
+	resp, r, err := apiClient.AssetsAPI.GetSegment(context.Background(), filename, id, sessionId, variantIndex).Key(key).Slug(slug).XImmichHlsMsn(xImmichHlsMsn).Execute()
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "Error when calling `AssetsAPI.GetSegment``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+	}
+	// response from `GetSegment`: *os.File
+	fmt.Fprintf(os.Stdout, "Response from `AssetsAPI.GetSegment`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+**ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
+**filename** | **string** |  | 
+**id** | **string** |  | 
+**sessionId** | **string** |  | 
+**variantIndex** | **int64** |  | 
+
+### Other Parameters
+
+Other parameters are passed through a pointer to a apiGetSegmentRequest struct via the builder pattern
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+
+
+
+
+ **key** | **string** |  | 
+ **slug** | **string** |  | 
+ **xImmichHlsMsn** | **int64** |  | 
+
+### Return type
+
+[***os.File**](*os.File.md)
+
+### Authorization
+
+[cookie](../README.md#cookie), [api_key](../README.md#api_key), [bearer](../README.md#bearer)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/octet-stream
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to Model list]](../README.md#documentation-for-models)
+[[Back to README]](../README.md)
+
+
 ## PlayAssetVideo
 
 > *os.File PlayAssetVideo(ctx, id).Key(key).Slug(slug).Execute()
@@ -1233,7 +1553,7 @@ import (
 
 func main() {
 	id := "38400000-8cf0-11bd-b23e-10b96e4ef00d" // string | 
-	assetMetadataUpsertDto := *openapiclient.NewAssetMetadataUpsertDto([]openapiclient.AssetMetadataUpsertItemDto{*openapiclient.NewAssetMetadataUpsertItemDto("Key_example", map[string]interface{}{"key": interface{}(123)})}) // AssetMetadataUpsertDto | 
+	assetMetadataUpsertDto := *openapiclient.NewAssetMetadataUpsertDto([]openapiclient.AssetMetadataUpsertItemDto{*openapiclient.NewAssetMetadataUpsertItemDto("Key_example", map[string]*interface{}{"key": interface{}(123)})}) // AssetMetadataUpsertDto | 
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
@@ -1368,7 +1688,7 @@ import (
 )
 
 func main() {
-	assetMetadataBulkUpsertDto := *openapiclient.NewAssetMetadataBulkUpsertDto([]openapiclient.AssetMetadataBulkUpsertItemDto{*openapiclient.NewAssetMetadataBulkUpsertItemDto("AssetId_example", "Key_example", map[string]interface{}{"key": interface{}(123)})}) // AssetMetadataBulkUpsertDto | 
+	assetMetadataBulkUpsertDto := *openapiclient.NewAssetMetadataBulkUpsertDto([]openapiclient.AssetMetadataBulkUpsertItemDto{*openapiclient.NewAssetMetadataBulkUpsertItemDto("AssetId_example", "Key_example", map[string]*interface{}{"key": interface{}(123)})}) // AssetMetadataBulkUpsertDto | 
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
@@ -1441,11 +1761,11 @@ func main() {
 	key := "key_example" // string |  (optional)
 	slug := "slug_example" // string |  (optional)
 	xImmichChecksum := "xImmichChecksum_example" // string | sha1 checksum that can be used for duplicate detection before the file is uploaded (optional)
-	duration := int32(56) // int32 | Duration in milliseconds (for videos) (optional)
+	duration := int64(789) // int64 | Duration in milliseconds (for videos) (optional)
 	filename := "filename_example" // string | Filename (optional)
 	isFavorite := true // bool | Mark as favorite (optional)
 	livePhotoVideoId := "38400000-8cf0-11bd-b23e-10b96e4ef00d" // string | Live photo video ID (optional)
-	metadata := []openapiclient.AssetMetadataUpsertItemDto{*openapiclient.NewAssetMetadataUpsertItemDto("Key_example", map[string]interface{}{"key": interface{}(123)})} // []AssetMetadataUpsertItemDto | Asset metadata items (optional)
+	metadata := []openapiclient.AssetMetadataUpsertItemDto{*openapiclient.NewAssetMetadataUpsertItemDto("Key_example", map[string]*interface{}{"key": interface{}(123)})} // []AssetMetadataUpsertItemDto | Asset metadata items (optional)
 	sidecarData := os.NewFile(1234, "some_file") // *os.File | Sidecar file data (optional)
 	visibility := openapiclient.AssetVisibility("archive") // AssetVisibility |  (optional)
 
@@ -1478,7 +1798,7 @@ Name | Type | Description  | Notes
  **key** | **string** |  | 
  **slug** | **string** |  | 
  **xImmichChecksum** | **string** | sha1 checksum that can be used for duplicate detection before the file is uploaded | 
- **duration** | **int32** | Duration in milliseconds (for videos) | 
+ **duration** | **int64** | Duration in milliseconds (for videos) | 
  **filename** | **string** | Filename | 
  **isFavorite** | **bool** | Mark as favorite | 
  **livePhotoVideoId** | **string** | Live photo video ID | 
@@ -1526,9 +1846,9 @@ import (
 
 func main() {
 	id := "38400000-8cf0-11bd-b23e-10b96e4ef00d" // string | 
-	edited := true // bool | Return edited asset if available (optional) (default to false)
+	edited := true // bool | Return edited asset if available (optional)
 	key := "key_example" // string |  (optional)
-	size := openapiclient.AssetMediaSize("original") // AssetMediaSize |  (optional)
+	size := openapiclient.AssetMediaSize("fullsize") // AssetMediaSize |  (optional)
 	slug := "slug_example" // string |  (optional)
 
 	configuration := openapiclient.NewConfiguration()
@@ -1559,7 +1879,7 @@ Other parameters are passed through a pointer to a apiViewAssetRequest struct vi
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
- **edited** | **bool** | Return edited asset if available | [default to false]
+ **edited** | **bool** | Return edited asset if available | 
  **key** | **string** |  | 
  **size** | [**AssetMediaSize**](AssetMediaSize.md) |  | 
  **slug** | **string** |  | 

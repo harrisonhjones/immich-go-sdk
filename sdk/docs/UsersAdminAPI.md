@@ -7,13 +7,14 @@ Method | HTTP request | Description
 [**CreateUserAdmin**](UsersAdminAPI.md#CreateUserAdmin) | **Post** /admin/users | Create a user
 [**DeleteUserAdmin**](UsersAdminAPI.md#DeleteUserAdmin) | **Delete** /admin/users/{id} | Delete a user
 [**GetUserAdmin**](UsersAdminAPI.md#GetUserAdmin) | **Get** /admin/users/{id} | Retrieve a user
+[**GetUserCalendarHeatmapAdmin**](UsersAdminAPI.md#GetUserCalendarHeatmapAdmin) | **Get** /admin/users/{id}/calendar-heatmap | Retrieve calendar heatmap activity
 [**GetUserPreferencesAdmin**](UsersAdminAPI.md#GetUserPreferencesAdmin) | **Get** /admin/users/{id}/preferences | Retrieve user preferences
 [**GetUserSessionsAdmin**](UsersAdminAPI.md#GetUserSessionsAdmin) | **Get** /admin/users/{id}/sessions | Retrieve user sessions
 [**GetUserStatisticsAdmin**](UsersAdminAPI.md#GetUserStatisticsAdmin) | **Get** /admin/users/{id}/statistics | Retrieve user statistics
 [**RestoreUserAdmin**](UsersAdminAPI.md#RestoreUserAdmin) | **Post** /admin/users/{id}/restore | Restore a deleted user
 [**SearchUsersAdmin**](UsersAdminAPI.md#SearchUsersAdmin) | **Get** /admin/users | Search users
-[**UpdateUserAdmin**](UsersAdminAPI.md#UpdateUserAdmin) | **Put** /admin/users/{id} | Update a user
-[**UpdateUserPreferencesAdmin**](UsersAdminAPI.md#UpdateUserPreferencesAdmin) | **Put** /admin/users/{id}/preferences | Update user preferences
+[**UpdateUserAdmin**](UsersAdminAPI.md#UpdateUserAdmin) | **Patch** /admin/users/{id} | Update a user
+[**UpdateUserPreferencesAdmin**](UsersAdminAPI.md#UpdateUserPreferencesAdmin) | **Patch** /admin/users/{id}/preferences | Update user preferences
 
 
 
@@ -38,7 +39,7 @@ import (
 )
 
 func main() {
-	userAdminCreateDto := *openapiclient.NewUserAdminCreateDto("Email_example", "Name_example", "Password_example") // UserAdminCreateDto | 
+	userAdminCreateDto := *openapiclient.NewUserAdminCreateDto("Email_example", "Name_example") // UserAdminCreateDto | 
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
@@ -210,6 +211,83 @@ Name | Type | Description  | Notes
 ### Return type
 
 [**UserAdminResponseDto**](UserAdminResponseDto.md)
+
+### Authorization
+
+[cookie](../README.md#cookie), [api_key](../README.md#api_key), [bearer](../README.md#bearer)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to Model list]](../README.md#documentation-for-models)
+[[Back to README]](../README.md)
+
+
+## GetUserCalendarHeatmapAdmin
+
+> CalendarHeatmapResponseDto GetUserCalendarHeatmapAdmin(ctx, id).From(from).To(to).Type_(type_).Execute()
+
+Retrieve calendar heatmap activity
+
+
+
+### Example
+
+```go
+package main
+
+import (
+	"context"
+	"fmt"
+	"os"
+    "time"
+	openapiclient "harrisonhjones.com/immich-go-sdk/sdk"
+)
+
+func main() {
+	id := "38400000-8cf0-11bd-b23e-10b96e4ef00d" // string | 
+	from := time.Now() // string | Start date in UTC (optional)
+	to := time.Now() // string | End date in UTC (optional)
+	type_ := openapiclient.CalendarHeatmapType("Upload") // CalendarHeatmapType |  (optional) (default to "Upload")
+
+	configuration := openapiclient.NewConfiguration()
+	apiClient := openapiclient.NewAPIClient(configuration)
+	resp, r, err := apiClient.UsersAdminAPI.GetUserCalendarHeatmapAdmin(context.Background(), id).From(from).To(to).Type_(type_).Execute()
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "Error when calling `UsersAdminAPI.GetUserCalendarHeatmapAdmin``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+	}
+	// response from `GetUserCalendarHeatmapAdmin`: CalendarHeatmapResponseDto
+	fmt.Fprintf(os.Stdout, "Response from `UsersAdminAPI.GetUserCalendarHeatmapAdmin`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+**ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
+**id** | **string** |  | 
+
+### Other Parameters
+
+Other parameters are passed through a pointer to a apiGetUserCalendarHeatmapAdminRequest struct via the builder pattern
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+
+ **from** | **string** | Start date in UTC | 
+ **to** | **string** | End date in UTC | 
+ **type_** | [**CalendarHeatmapType**](CalendarHeatmapType.md) |  | [default to &quot;Upload&quot;]
+
+### Return type
+
+[**CalendarHeatmapResponseDto**](CalendarHeatmapResponseDto.md)
 
 ### Authorization
 

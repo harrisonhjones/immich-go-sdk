@@ -12,7 +12,7 @@ Name | Type | Description | Notes
 
 ### NewPluginTemplateStepResponseDto
 
-`func NewPluginTemplateStepResponseDto(config map[string]interface{}, method string, ) *PluginTemplateStepResponseDto`
+`func NewPluginTemplateStepResponseDto(config map[string]*interface{}, method string, ) *PluginTemplateStepResponseDto`
 
 NewPluginTemplateStepResponseDto instantiates a new PluginTemplateStepResponseDto object
 This constructor will assign default values to properties that have it defined,
@@ -29,20 +29,20 @@ but it doesn't guarantee that properties required by API are set
 
 ### GetConfig
 
-`func (o *PluginTemplateStepResponseDto) GetConfig() map[string]interface{}`
+`func (o *PluginTemplateStepResponseDto) GetConfig() map[string]*interface{}`
 
 GetConfig returns the Config field if non-nil, zero value otherwise.
 
 ### GetConfigOk
 
-`func (o *PluginTemplateStepResponseDto) GetConfigOk() (*map[string]interface{}, bool)`
+`func (o *PluginTemplateStepResponseDto) GetConfigOk() (*map[string]*interface{}, bool)`
 
 GetConfigOk returns a tuple with the Config field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetConfig
 
-`func (o *PluginTemplateStepResponseDto) SetConfig(v map[string]interface{})`
+`func (o *PluginTemplateStepResponseDto) SetConfig(v map[string]*interface{})`
 
 SetConfig sets Config field to given value.
 

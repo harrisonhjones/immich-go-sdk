@@ -7,8 +7,8 @@ Name | Type | Description | Notes
 **AccessToken** | **string** | Access token | 
 **IsAdmin** | **bool** | Is admin user | 
 **IsOnboarded** | **bool** | Is onboarded | 
-**Name** | **string** | User name | 
-**ProfileImagePath** | **string** | Profile image path | 
+**Name** | **NullableString** | User name | 
+**ProfileImagePath** | **NullableString** | Profile image path | 
 **ShouldChangePassword** | **bool** | Should change password | 
 **UserEmail** | **string** | User email | 
 **UserId** | **string** | User ID | 
@@ -17,7 +17,7 @@ Name | Type | Description | Notes
 
 ### NewLoginResponseDto
 
-`func NewLoginResponseDto(accessToken string, isAdmin bool, isOnboarded bool, name string, profileImagePath string, shouldChangePassword bool, userEmail string, userId string, ) *LoginResponseDto`
+`func NewLoginResponseDto(accessToken string, isAdmin bool, isOnboarded bool, name NullableString, profileImagePath NullableString, shouldChangePassword bool, userEmail string, userId string, ) *LoginResponseDto`
 
 NewLoginResponseDto instantiates a new LoginResponseDto object
 This constructor will assign default values to properties that have it defined,
@@ -112,6 +112,16 @@ and a boolean to check if the value has been set.
 SetName sets Name field to given value.
 
 
+### SetNameNil
+
+`func (o *LoginResponseDto) SetNameNil(b bool)`
+
+ SetNameNil sets the value for Name to be an explicit nil
+
+### UnsetName
+`func (o *LoginResponseDto) UnsetName()`
+
+UnsetName ensures that no value is present for Name, not even an explicit nil
 ### GetProfileImagePath
 
 `func (o *LoginResponseDto) GetProfileImagePath() string`
@@ -132,6 +142,16 @@ and a boolean to check if the value has been set.
 SetProfileImagePath sets ProfileImagePath field to given value.
 
 
+### SetProfileImagePathNil
+
+`func (o *LoginResponseDto) SetProfileImagePathNil(b bool)`
+
+ SetProfileImagePathNil sets the value for ProfileImagePath to be an explicit nil
+
+### UnsetProfileImagePath
+`func (o *LoginResponseDto) UnsetProfileImagePath()`
+
+UnsetProfileImagePath ensures that no value is present for ProfileImagePath, not even an explicit nil
 ### GetShouldChangePassword
 
 `func (o *LoginResponseDto) GetShouldChangePassword() bool`

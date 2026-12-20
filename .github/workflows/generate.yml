@@ -4,6 +4,11 @@ on:
   schedule:
     - cron: "0 6 * * *" # daily at 06:00 UTC
   workflow_dispatch: # allow manual runs
+    inputs:
+      force:
+        description: "Regenerate even if the Immich tag and spec hash are unchanged"
+        type: boolean
+        default: false
 
 permissions:
   contents: write
@@ -44,12 +49,31 @@ jobs:
       - name: Check for changes
         id: changed
         run: |
-          if [ "${{ steps.immich.outputs.tag }}" != "${{ steps.stored.outputs.tag }}" ] || \
+          if [ "${{ inputs.force }}" = "true" ] || \
+             [ "${{ steps.immich.outputs.tag }}" != "${{ steps.stored.outputs.tag }}" ] || \
              [ "${{ steps.spec.outputs.hash }}" != "${{ steps.stored.outputs.hash }}" ]; then
             echo "changed=true" >> "$GITHUB_OUTPUT"
           else
             echo "changed=false" >> "$GITHUB_OUTPUT"
           fi
+
+      - name: Widen oversized integers to int64
+        if: steps.changed.outputs.changed == 'true'
+        run: |
+          # Immich bounds many integers with JavaScript's Number.MAX_SAFE_INTEGER
+          # (9007199254740991) but gives no format, so the generator types them
+          # as int32. That breaks the build (range checks such as
+          # `variantIndex > 9007199254740991` overflow int32) and breaks
+          # unmarshaling of real values over 2 GiB (file sizes, disk and quota
+          # usage). Mark every such integer as int64 before generating. This runs
+          # after the hash step, so change detection still uses the original spec.
+          jq 'walk(if type == "object"
+                     and (.type == "integer" or (.type | type == "array" and index("integer")))
+                     and (.maximum // 0) > 2147483647
+                     and (has("format") | not)
+                   then .format = "int64" else . end)' \
+            /tmp/immich-openapi-specs.json > /tmp/immich-openapi-specs.patched.json
+          mv /tmp/immich-openapi-specs.patched.json /tmp/immich-openapi-specs.json
 
       - name: Generate SDK
         if: steps.changed.outputs.changed == 'true'
@@ -57,10 +81,12 @@ jobs:
           # Remove previously generated SDK code (keep repo scaffolding)
           rm -rf sdk/
 
+          # Pinned: :latest is a nightly SNAPSHOT build, which changes output
+          # (and can break the build) without any change in the Immich spec.
           docker run --rm \
             -v /tmp/immich-openapi-specs.json:/spec.json:ro \
             -v "${{ github.workspace }}/sdk":/out \
-            openapitools/openapi-generator-cli:latest generate \
+            openapitools/openapi-generator-cli:v7.28.0 generate \
               -i /spec.json \
               -g go \
               -o /out \
@@ -88,6 +114,7 @@ jobs:
           # primary API services (PartnersAPIService, JobsAPIService, etc.).
 
           rm -f sdk/api_deprecated.go
+          rm -f sdk/test/api_deprecated_test.go # references the removed DeprecatedAPI service
 
           # go.mod and go.sum are defined at the root of the project instead
           rm -f sdk/go.mod
@@ -119,6 +146,14 @@ jobs:
         if: steps.changed.outputs.changed == 'true'
         run: go build ./...
 
+      - name: go vet
+        if: steps.changed.outputs.changed == 'true'
+        run: go vet ./...
+
+      - name: go test
+        if: steps.changed.outputs.changed == 'true'
+        run: go test ./...
+
       - name: Update version and hash files
         if: steps.changed.outputs.changed == 'true'
         run: |
@@ -131,6 +166,16 @@ jobs:
           git config user.name  "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
           git add -A
+          if git diff --cached --quiet; then
+            echo "Generated SDK is unchanged; nothing to commit."
+            exit 0
+          fi
           git commit -m "chore: regenerate SDK for Immich ${{ steps.immich.outputs.tag }}-${{ steps.spec.outputs.hash }}"
-          git tag "${{ steps.immich.outputs.tag }}-${{ steps.spec.outputs.hash }}" || true  # skip if tag already exists
-          git push origin HEAD --tags
+          # Only release (tag) from main; manual runs on other branches just
+          # push the regenerated code to that branch for review.
+          if [ "${{ github.ref }}" = "refs/heads/main" ]; then
+            git tag "${{ steps.immich.outputs.tag }}-${{ steps.spec.outputs.hash }}" || true  # skip if tag already exists
+            git push origin HEAD --tags
+          else
+            git push origin HEAD
+          fi

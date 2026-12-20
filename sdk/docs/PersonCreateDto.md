@@ -8,7 +8,7 @@ Name | Type | Description | Notes
 **Color** | Pointer to **NullableString** | Person color (hex) | [optional] 
 **IsFavorite** | Pointer to **bool** | Mark as favorite | [optional] 
 **IsHidden** | Pointer to **bool** | Person visibility (hidden) | [optional] 
-**Name** | Pointer to **string** | Person name | [optional] 
+**Name** | Pointer to **NullableString** | Person name | [optional] 
 
 ## Methods
 
@@ -174,6 +174,16 @@ SetName sets Name field to given value.
 
 HasName returns a boolean if a field has been set.
 
+### SetNameNil
+
+`func (o *PersonCreateDto) SetNameNil(b bool)`
+
+ SetNameNil sets the value for Name to be an explicit nil
+
+### UnsetName
+`func (o *PersonCreateDto) UnsetName()`
+
+UnsetName ensures that no value is present for Name, not even an explicit nil
 
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 

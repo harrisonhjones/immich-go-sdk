@@ -5,6 +5,8 @@
 
 * `AUTH_USER_V1` (value: `"AuthUserV1"`)
 
+* `AUTH_USER_V2` (value: `"AuthUserV2"`)
+
 * `USER_V1` (value: `"UserV1"`)
 
 * `USER_DELETE_V1` (value: `"UserDeleteV1"`)
@@ -24,6 +26,10 @@
 * `ASSET_METADATA_V1` (value: `"AssetMetadataV1"`)
 
 * `ASSET_METADATA_DELETE_V1` (value: `"AssetMetadataDeleteV1"`)
+
+* `ASSET_OCR_V1` (value: `"AssetOcrV1"`)
+
+* `ASSET_OCR_DELETE_V1` (value: `"AssetOcrDeleteV1"`)
 
 * `PARTNER_V1` (value: `"PartnerV1"`)
 
@@ -52,6 +58,8 @@
 * `ALBUM_V1` (value: `"AlbumV1"`)
 
 * `ALBUM_V2` (value: `"AlbumV2"`)
+
+* `ALBUM_V3` (value: `"AlbumV3"`)
 
 * `ALBUM_DELETE_V1` (value: `"AlbumDeleteV1"`)
 
@@ -87,9 +95,13 @@
 
 * `MEMORY_V1` (value: `"MemoryV1"`)
 
+* `MEMORY_V2` (value: `"MemoryV2"`)
+
 * `MEMORY_DELETE_V1` (value: `"MemoryDeleteV1"`)
 
 * `MEMORY_TO_ASSET_V1` (value: `"MemoryToAssetV1"`)
+
+* `MEMORY_TO_ASSET_V2` (value: `"MemoryToAssetV2"`)
 
 * `MEMORY_TO_ASSET_DELETE_V1` (value: `"MemoryToAssetDeleteV1"`)
 
@@ -105,6 +117,8 @@
 
 * `ASSET_FACE_V2` (value: `"AssetFaceV2"`)
 
+* `ASSET_FACE_V3` (value: `"AssetFaceV3"`)
+
 * `ASSET_FACE_DELETE_V1` (value: `"AssetFaceDeleteV1"`)
 
 * `USER_METADATA_V1` (value: `"UserMetadataV1"`)
@@ -116,6 +130,8 @@
 * `SYNC_RESET_V1` (value: `"SyncResetV1"`)
 
 * `SYNC_COMPLETE_V1` (value: `"SyncCompleteV1"`)
+
+* `SYNC_PENDING_RESET_V1` (value: `"SyncPendingResetV1"`)
 
 
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)

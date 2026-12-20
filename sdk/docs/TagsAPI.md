@@ -5,13 +5,15 @@ All URIs are relative to */api*
 Method | HTTP request | Description
 ------------- | ------------- | -------------
 [**BulkTagAssets**](TagsAPI.md#BulkTagAssets) | **Put** /tags/assets | Tag assets
+[**BulkUntagAssets**](TagsAPI.md#BulkUntagAssets) | **Delete** /tags/assets | Untag assets
 [**CreateTag**](TagsAPI.md#CreateTag) | **Post** /tags | Create a tag
 [**DeleteTag**](TagsAPI.md#DeleteTag) | **Delete** /tags/{id} | Delete a tag
 [**GetAllTags**](TagsAPI.md#GetAllTags) | **Get** /tags | Retrieve tags
 [**GetTagById**](TagsAPI.md#GetTagById) | **Get** /tags/{id} | Retrieve a tag
+[**QueryTagsForAssets**](TagsAPI.md#QueryTagsForAssets) | **Post** /tags/assets/search | Retrieve tags for assets
 [**TagAssets**](TagsAPI.md#TagAssets) | **Put** /tags/{id}/assets | Tag assets
 [**UntagAssets**](TagsAPI.md#UntagAssets) | **Delete** /tags/{id}/assets | Untag assets
-[**UpdateTag**](TagsAPI.md#UpdateTag) | **Put** /tags/{id} | Update a tag
+[**UpdateTag**](TagsAPI.md#UpdateTag) | **Patch** /tags/{id} | Update a tag
 [**UpsertTags**](TagsAPI.md#UpsertTags) | **Put** /tags | Upsert tags
 
 
@@ -58,6 +60,72 @@ func main() {
 ### Other Parameters
 
 Other parameters are passed through a pointer to a apiBulkTagAssetsRequest struct via the builder pattern
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **tagBulkAssetsDto** | [**TagBulkAssetsDto**](TagBulkAssetsDto.md) |  | 
+
+### Return type
+
+[**TagBulkAssetsResponseDto**](TagBulkAssetsResponseDto.md)
+
+### Authorization
+
+[cookie](../README.md#cookie), [api_key](../README.md#api_key), [bearer](../README.md#bearer)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to Model list]](../README.md#documentation-for-models)
+[[Back to README]](../README.md)
+
+
+## BulkUntagAssets
+
+> TagBulkAssetsResponseDto BulkUntagAssets(ctx).TagBulkAssetsDto(tagBulkAssetsDto).Execute()
+
+Untag assets
+
+
+
+### Example
+
+```go
+package main
+
+import (
+	"context"
+	"fmt"
+	"os"
+	openapiclient "harrisonhjones.com/immich-go-sdk/sdk"
+)
+
+func main() {
+	tagBulkAssetsDto := *openapiclient.NewTagBulkAssetsDto([]string{"AssetIds_example"}, []string{"TagIds_example"}) // TagBulkAssetsDto | 
+
+	configuration := openapiclient.NewConfiguration()
+	apiClient := openapiclient.NewAPIClient(configuration)
+	resp, r, err := apiClient.TagsAPI.BulkUntagAssets(context.Background()).TagBulkAssetsDto(tagBulkAssetsDto).Execute()
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "Error when calling `TagsAPI.BulkUntagAssets``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+	}
+	// response from `BulkUntagAssets`: TagBulkAssetsResponseDto
+	fmt.Fprintf(os.Stdout, "Response from `TagsAPI.BulkUntagAssets`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+
+
+### Other Parameters
+
+Other parameters are passed through a pointer to a apiBulkUntagAssetsRequest struct via the builder pattern
 
 
 Name | Type | Description  | Notes
@@ -340,6 +408,72 @@ Name | Type | Description  | Notes
 ### HTTP request headers
 
 - **Content-Type**: Not defined
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to Model list]](../README.md#documentation-for-models)
+[[Back to README]](../README.md)
+
+
+## QueryTagsForAssets
+
+> []TagsForAssetsResponseDto QueryTagsForAssets(ctx).TagsForAssetsDto(tagsForAssetsDto).Execute()
+
+Retrieve tags for assets
+
+
+
+### Example
+
+```go
+package main
+
+import (
+	"context"
+	"fmt"
+	"os"
+	openapiclient "harrisonhjones.com/immich-go-sdk/sdk"
+)
+
+func main() {
+	tagsForAssetsDto := *openapiclient.NewTagsForAssetsDto([]string{"AssetIds_example"}) // TagsForAssetsDto | 
+
+	configuration := openapiclient.NewConfiguration()
+	apiClient := openapiclient.NewAPIClient(configuration)
+	resp, r, err := apiClient.TagsAPI.QueryTagsForAssets(context.Background()).TagsForAssetsDto(tagsForAssetsDto).Execute()
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "Error when calling `TagsAPI.QueryTagsForAssets``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+	}
+	// response from `QueryTagsForAssets`: []TagsForAssetsResponseDto
+	fmt.Fprintf(os.Stdout, "Response from `TagsAPI.QueryTagsForAssets`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+
+
+### Other Parameters
+
+Other parameters are passed through a pointer to a apiQueryTagsForAssetsRequest struct via the builder pattern
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **tagsForAssetsDto** | [**TagsForAssetsDto**](TagsForAssetsDto.md) |  | 
+
+### Return type
+
+[**[]TagsForAssetsResponseDto**](TagsForAssetsResponseDto.md)
+
+### Authorization
+
+[cookie](../README.md#cookie), [api_key](../README.md#api_key), [bearer](../README.md#bearer)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)

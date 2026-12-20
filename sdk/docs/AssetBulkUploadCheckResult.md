@@ -6,7 +6,7 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **Action** | [**AssetUploadAction**](AssetUploadAction.md) |  | 
 **AssetId** | Pointer to **string** | Existing asset ID if duplicate | [optional] 
-**Id** | **string** | Asset ID | 
+**Id** | **string** | Client-side identifier echoed from the request to match results to inputs | 
 **IsTrashed** | Pointer to **bool** | Whether existing asset is trashed | [optional] 
 **Reason** | Pointer to [**AssetRejectReason**](AssetRejectReason.md) |  | [optional] 
 

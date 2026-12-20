@@ -14,6 +14,7 @@ Name | Type | Description | Notes
 **OauthAutoLaunch** | **bool** | Whether OAuth auto-launch is enabled | 
 **Ocr** | **bool** | Whether OCR is enabled | 
 **PasswordLogin** | **bool** | Whether password login is enabled | 
+**RealtimeTranscoding** | **bool** | Whether real-time transcoding is enabled | 
 **ReverseGeocoding** | **bool** | Whether reverse geocoding is enabled | 
 **Search** | **bool** | Whether search is enabled | 
 **Sidecar** | **bool** | Whether sidecar files are supported | 
@@ -24,7 +25,7 @@ Name | Type | Description | Notes
 
 ### NewServerFeaturesDto
 
-`func NewServerFeaturesDto(configFile bool, duplicateDetection bool, email bool, facialRecognition bool, importFaces bool, map_ bool, oauth bool, oauthAutoLaunch bool, ocr bool, passwordLogin bool, reverseGeocoding bool, search bool, sidecar bool, smartSearch bool, trash bool, ) *ServerFeaturesDto`
+`func NewServerFeaturesDto(configFile bool, duplicateDetection bool, email bool, facialRecognition bool, importFaces bool, map_ bool, oauth bool, oauthAutoLaunch bool, ocr bool, passwordLogin bool, realtimeTranscoding bool, reverseGeocoding bool, search bool, sidecar bool, smartSearch bool, trash bool, ) *ServerFeaturesDto`
 
 NewServerFeaturesDto instantiates a new ServerFeaturesDto object
 This constructor will assign default values to properties that have it defined,
@@ -237,6 +238,26 @@ and a boolean to check if the value has been set.
 `func (o *ServerFeaturesDto) SetPasswordLogin(v bool)`
 
 SetPasswordLogin sets PasswordLogin field to given value.
+
+
+### GetRealtimeTranscoding
+
+`func (o *ServerFeaturesDto) GetRealtimeTranscoding() bool`
+
+GetRealtimeTranscoding returns the RealtimeTranscoding field if non-nil, zero value otherwise.
+
+### GetRealtimeTranscodingOk
+
+`func (o *ServerFeaturesDto) GetRealtimeTranscodingOk() (*bool, bool)`
+
+GetRealtimeTranscodingOk returns a tuple with the RealtimeTranscoding field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetRealtimeTranscoding
+
+`func (o *ServerFeaturesDto) SetRealtimeTranscoding(v bool)`
+
+SetRealtimeTranscoding sets RealtimeTranscoding field to given value.
 
 
 ### GetReverseGeocoding

@@ -7,8 +7,8 @@ Name | Type | Description | Notes
 **AppVersion** | **NullableString** | App version | 
 **CreatedAt** | **string** | Creation date | 
 **Current** | **bool** | Is current session | 
-**DeviceOS** | **string** | Device OS | 
-**DeviceType** | **string** | Device type | 
+**DeviceOS** | **NullableString** | Device OS | 
+**DeviceType** | **NullableString** | Device type | 
 **ExpiresAt** | Pointer to **string** | Expiration date | [optional] 
 **Id** | **string** | Session ID | 
 **IsPendingSyncReset** | **bool** | Is pending sync reset | 
@@ -19,7 +19,7 @@ Name | Type | Description | Notes
 
 ### NewSessionCreateResponseDto
 
-`func NewSessionCreateResponseDto(appVersion NullableString, createdAt string, current bool, deviceOS string, deviceType string, id string, isPendingSyncReset bool, token string, updatedAt string, ) *SessionCreateResponseDto`
+`func NewSessionCreateResponseDto(appVersion NullableString, createdAt string, current bool, deviceOS NullableString, deviceType NullableString, id string, isPendingSyncReset bool, token string, updatedAt string, ) *SessionCreateResponseDto`
 
 NewSessionCreateResponseDto instantiates a new SessionCreateResponseDto object
 This constructor will assign default values to properties that have it defined,
@@ -124,6 +124,16 @@ and a boolean to check if the value has been set.
 SetDeviceOS sets DeviceOS field to given value.
 
 
+### SetDeviceOSNil
+
+`func (o *SessionCreateResponseDto) SetDeviceOSNil(b bool)`
+
+ SetDeviceOSNil sets the value for DeviceOS to be an explicit nil
+
+### UnsetDeviceOS
+`func (o *SessionCreateResponseDto) UnsetDeviceOS()`
+
+UnsetDeviceOS ensures that no value is present for DeviceOS, not even an explicit nil
 ### GetDeviceType
 
 `func (o *SessionCreateResponseDto) GetDeviceType() string`
@@ -144,6 +154,16 @@ and a boolean to check if the value has been set.
 SetDeviceType sets DeviceType field to given value.
 
 
+### SetDeviceTypeNil
+
+`func (o *SessionCreateResponseDto) SetDeviceTypeNil(b bool)`
+
+ SetDeviceTypeNil sets the value for DeviceType to be an explicit nil
+
+### UnsetDeviceType
+`func (o *SessionCreateResponseDto) UnsetDeviceType()`
+
+UnsetDeviceType ensures that no value is present for DeviceType, not even an explicit nil
 ### GetExpiresAt
 
 `func (o *SessionCreateResponseDto) GetExpiresAt() string`

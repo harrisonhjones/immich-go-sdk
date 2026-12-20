@@ -6,6 +6,8 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **Action** | [**MaintenanceAction**](MaintenanceAction.md) |  | 
 **RestoreBackupFilename** | Pointer to **string** | Restore backup filename | [optional] 
+**RollbackRepositoryId** | Pointer to **string** | Rollback repository ID | [optional] 
+**RollbackSnapshotId** | Pointer to **string** | Rollback snapshot ID | [optional] 
 
 ## Methods
 
@@ -70,6 +72,56 @@ SetRestoreBackupFilename sets RestoreBackupFilename field to given value.
 `func (o *SetMaintenanceModeDto) HasRestoreBackupFilename() bool`
 
 HasRestoreBackupFilename returns a boolean if a field has been set.
+
+### GetRollbackRepositoryId
+
+`func (o *SetMaintenanceModeDto) GetRollbackRepositoryId() string`
+
+GetRollbackRepositoryId returns the RollbackRepositoryId field if non-nil, zero value otherwise.
+
+### GetRollbackRepositoryIdOk
+
+`func (o *SetMaintenanceModeDto) GetRollbackRepositoryIdOk() (*string, bool)`
+
+GetRollbackRepositoryIdOk returns a tuple with the RollbackRepositoryId field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetRollbackRepositoryId
+
+`func (o *SetMaintenanceModeDto) SetRollbackRepositoryId(v string)`
+
+SetRollbackRepositoryId sets RollbackRepositoryId field to given value.
+
+### HasRollbackRepositoryId
+
+`func (o *SetMaintenanceModeDto) HasRollbackRepositoryId() bool`
+
+HasRollbackRepositoryId returns a boolean if a field has been set.
+
+### GetRollbackSnapshotId
+
+`func (o *SetMaintenanceModeDto) GetRollbackSnapshotId() string`
+
+GetRollbackSnapshotId returns the RollbackSnapshotId field if non-nil, zero value otherwise.
+
+### GetRollbackSnapshotIdOk
+
+`func (o *SetMaintenanceModeDto) GetRollbackSnapshotIdOk() (*string, bool)`
+
+GetRollbackSnapshotIdOk returns a tuple with the RollbackSnapshotId field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetRollbackSnapshotId
+
+`func (o *SetMaintenanceModeDto) SetRollbackSnapshotId(v string)`
+
+SetRollbackSnapshotId sets RollbackSnapshotId field to given value.
+
+### HasRollbackSnapshotId
+
+`func (o *SetMaintenanceModeDto) HasRollbackSnapshotId() bool`
+
+HasRollbackSnapshotId returns a boolean if a field has been set.
 
 
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)

@@ -9,7 +9,7 @@ Method | HTTP request | Description
 [**DeleteSession**](SessionsAPI.md#DeleteSession) | **Delete** /sessions/{id} | Delete a session
 [**GetSessions**](SessionsAPI.md#GetSessions) | **Get** /sessions | Retrieve sessions
 [**LockSession**](SessionsAPI.md#LockSession) | **Post** /sessions/{id}/lock | Lock a session
-[**UpdateSession**](SessionsAPI.md#UpdateSession) | **Put** /sessions/{id} | Update a session
+[**UpdateSession**](SessionsAPI.md#UpdateSession) | **Patch** /sessions/{id} | Update a session
 
 
 

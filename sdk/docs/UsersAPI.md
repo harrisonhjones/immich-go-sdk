@@ -8,6 +8,7 @@ Method | HTTP request | Description
 [**DeleteProfileImage**](UsersAPI.md#DeleteProfileImage) | **Delete** /users/profile-image | Delete user profile image
 [**DeleteUserLicense**](UsersAPI.md#DeleteUserLicense) | **Delete** /users/me/license | Delete user product key
 [**DeleteUserOnboarding**](UsersAPI.md#DeleteUserOnboarding) | **Delete** /users/me/onboarding | Delete user onboarding
+[**GetMyCalendarHeatmap**](UsersAPI.md#GetMyCalendarHeatmap) | **Get** /users/me/calendar-heatmap | Retrieve calendar heatmap activity
 [**GetMyPreferences**](UsersAPI.md#GetMyPreferences) | **Get** /users/me/preferences | Get my preferences
 [**GetMyUser**](UsersAPI.md#GetMyUser) | **Get** /users/me | Get current user
 [**GetProfileImage**](UsersAPI.md#GetProfileImage) | **Get** /users/{id}/profile-image | Retrieve user profile image
@@ -17,8 +18,8 @@ Method | HTTP request | Description
 [**SearchUsers**](UsersAPI.md#SearchUsers) | **Get** /users | Get all users
 [**SetUserLicense**](UsersAPI.md#SetUserLicense) | **Put** /users/me/license | Set user product key
 [**SetUserOnboarding**](UsersAPI.md#SetUserOnboarding) | **Put** /users/me/onboarding | Update user onboarding
-[**UpdateMyPreferences**](UsersAPI.md#UpdateMyPreferences) | **Put** /users/me/preferences | Update my preferences
-[**UpdateMyUser**](UsersAPI.md#UpdateMyUser) | **Put** /users/me | Update current user
+[**UpdateMyPreferences**](UsersAPI.md#UpdateMyPreferences) | **Patch** /users/me/preferences | Update my preferences
+[**UpdateMyUser**](UsersAPI.md#UpdateMyUser) | **Patch** /users/me | Update current user
 
 
 
@@ -259,6 +260,77 @@ Other parameters are passed through a pointer to a apiDeleteUserOnboardingReques
 
 - **Content-Type**: Not defined
 - **Accept**: Not defined
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to Model list]](../README.md#documentation-for-models)
+[[Back to README]](../README.md)
+
+
+## GetMyCalendarHeatmap
+
+> CalendarHeatmapResponseDto GetMyCalendarHeatmap(ctx).From(from).To(to).Type_(type_).Execute()
+
+Retrieve calendar heatmap activity
+
+
+
+### Example
+
+```go
+package main
+
+import (
+	"context"
+	"fmt"
+	"os"
+    "time"
+	openapiclient "harrisonhjones.com/immich-go-sdk/sdk"
+)
+
+func main() {
+	from := time.Now() // string | Start date in UTC (optional)
+	to := time.Now() // string | End date in UTC (optional)
+	type_ := openapiclient.CalendarHeatmapType("Upload") // CalendarHeatmapType |  (optional) (default to "Upload")
+
+	configuration := openapiclient.NewConfiguration()
+	apiClient := openapiclient.NewAPIClient(configuration)
+	resp, r, err := apiClient.UsersAPI.GetMyCalendarHeatmap(context.Background()).From(from).To(to).Type_(type_).Execute()
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "Error when calling `UsersAPI.GetMyCalendarHeatmap``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+	}
+	// response from `GetMyCalendarHeatmap`: CalendarHeatmapResponseDto
+	fmt.Fprintf(os.Stdout, "Response from `UsersAPI.GetMyCalendarHeatmap`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+
+
+### Other Parameters
+
+Other parameters are passed through a pointer to a apiGetMyCalendarHeatmapRequest struct via the builder pattern
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **from** | **string** | Start date in UTC | 
+ **to** | **string** | End date in UTC | 
+ **type_** | [**CalendarHeatmapType**](CalendarHeatmapType.md) |  | [default to &quot;Upload&quot;]
+
+### Return type
+
+[**CalendarHeatmapResponseDto**](CalendarHeatmapResponseDto.md)
+
+### Authorization
+
+[cookie](../README.md#cookie), [api_key](../README.md#api_key), [bearer](../README.md#bearer)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
 [[Back to Model list]](../README.md#documentation-for-models)

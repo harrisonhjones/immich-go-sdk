@@ -4,13 +4,13 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**Angle** | **float32** | Rotation angle in degrees | 
+**Angle** | **int32** | Rotation angle in degrees | 
 
 ## Methods
 
 ### NewRotateParameters
 
-`func NewRotateParameters(angle float32, ) *RotateParameters`
+`func NewRotateParameters(angle int32, ) *RotateParameters`
 
 NewRotateParameters instantiates a new RotateParameters object
 This constructor will assign default values to properties that have it defined,
@@ -27,20 +27,20 @@ but it doesn't guarantee that properties required by API are set
 
 ### GetAngle
 
-`func (o *RotateParameters) GetAngle() float32`
+`func (o *RotateParameters) GetAngle() int32`
 
 GetAngle returns the Angle field if non-nil, zero value otherwise.
 
 ### GetAngleOk
 
-`func (o *RotateParameters) GetAngleOk() (*float32, bool)`
+`func (o *RotateParameters) GetAngleOk() (*int32, bool)`
 
 GetAngleOk returns a tuple with the Angle field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetAngle
 
-`func (o *RotateParameters) SetAngle(v float32)`
+`func (o *RotateParameters) SetAngle(v int32)`
 
 SetAngle sets Angle field to given value.
 

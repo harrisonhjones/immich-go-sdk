@@ -10,7 +10,7 @@ Method | HTTP request | Description
 [**GetStack**](StacksAPI.md#GetStack) | **Get** /stacks/{id} | Retrieve a stack
 [**RemoveAssetFromStack**](StacksAPI.md#RemoveAssetFromStack) | **Delete** /stacks/{id}/assets/{assetId} | Remove an asset from a stack
 [**SearchStacks**](StacksAPI.md#SearchStacks) | **Get** /stacks | Retrieve stacks
-[**UpdateStack**](StacksAPI.md#UpdateStack) | **Put** /stacks/{id} | Update a stack
+[**UpdateStack**](StacksAPI.md#UpdateStack) | **Patch** /stacks/{id} | Update a stack
 
 
 

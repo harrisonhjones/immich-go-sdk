@@ -85,6 +85,20 @@ func Test_immich_APIKeysAPIService(t *testing.T) {
 
 	})
 
+	t.Run("Test APIKeysAPIService RotateApiKey", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		var id string
+
+		resp, httpRes, err := apiClient.APIKeysAPI.RotateApiKey(context.Background(), id).Execute()
+
+		require.Nil(t, err)
+		require.NotNil(t, resp)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
 	t.Run("Test APIKeysAPIService UpdateApiKey", func(t *testing.T) {
 
 		t.Skip("skip test")  // remove to run test

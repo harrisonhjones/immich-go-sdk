@@ -13,6 +13,8 @@
 
 * `ALBUM_UPDATE` (value: `"AlbumUpdate"`)
 
+* `CLUSTER_GROUP_REQUEST` (value: `"ClusterGroupRequest"`)
+
 * `CUSTOM` (value: `"Custom"`)
 
 

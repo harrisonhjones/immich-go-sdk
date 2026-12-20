@@ -6,6 +6,8 @@ Method | HTTP request | Description
 ------------- | ------------- | -------------
 [**ChangePassword**](AuthenticationAPI.md#ChangePassword) | **Post** /auth/change-password | Change password
 [**ChangePinCode**](AuthenticationAPI.md#ChangePinCode) | **Put** /auth/pin-code | Change pin code
+[**CreateAuthCode**](AuthenticationAPI.md#CreateAuthCode) | **Post** /auth/code | Create app login code
+[**ExchangeAuthCode**](AuthenticationAPI.md#ExchangeAuthCode) | **Post** /auth/exchange | Exchange app login code
 [**FinishOAuth**](AuthenticationAPI.md#FinishOAuth) | **Post** /oauth/callback | Finish OAuth
 [**GetAuthStatus**](AuthenticationAPI.md#GetAuthStatus) | **Get** /auth/status | Retrieve auth status
 [**LinkOAuthAccount**](AuthenticationAPI.md#LinkOAuthAccount) | **Post** /oauth/link | Link OAuth account
@@ -111,7 +113,7 @@ import (
 )
 
 func main() {
-	pinCodeChangeDto := *openapiclient.NewPinCodeChangeDto("NewPinCode_example") // PinCodeChangeDto | 
+	pinCodeChangeDto := *openapiclient.NewPinCodeChangeDto("123456") // PinCodeChangeDto | 
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
@@ -148,6 +150,138 @@ Name | Type | Description  | Notes
 
 - **Content-Type**: application/json
 - **Accept**: Not defined
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to Model list]](../README.md#documentation-for-models)
+[[Back to README]](../README.md)
+
+
+## CreateAuthCode
+
+> AuthCodeResponseDto CreateAuthCode(ctx).AuthCodeCreateDto(authCodeCreateDto).Execute()
+
+Create app login code
+
+
+
+### Example
+
+```go
+package main
+
+import (
+	"context"
+	"fmt"
+	"os"
+	openapiclient "harrisonhjones.com/immich-go-sdk/sdk"
+)
+
+func main() {
+	authCodeCreateDto := *openapiclient.NewAuthCodeCreateDto("CodeChallenge_example") // AuthCodeCreateDto | 
+
+	configuration := openapiclient.NewConfiguration()
+	apiClient := openapiclient.NewAPIClient(configuration)
+	resp, r, err := apiClient.AuthenticationAPI.CreateAuthCode(context.Background()).AuthCodeCreateDto(authCodeCreateDto).Execute()
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "Error when calling `AuthenticationAPI.CreateAuthCode``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+	}
+	// response from `CreateAuthCode`: AuthCodeResponseDto
+	fmt.Fprintf(os.Stdout, "Response from `AuthenticationAPI.CreateAuthCode`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+
+
+### Other Parameters
+
+Other parameters are passed through a pointer to a apiCreateAuthCodeRequest struct via the builder pattern
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **authCodeCreateDto** | [**AuthCodeCreateDto**](AuthCodeCreateDto.md) |  | 
+
+### Return type
+
+[**AuthCodeResponseDto**](AuthCodeResponseDto.md)
+
+### Authorization
+
+[cookie](../README.md#cookie), [api_key](../README.md#api_key), [bearer](../README.md#bearer)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to Model list]](../README.md#documentation-for-models)
+[[Back to README]](../README.md)
+
+
+## ExchangeAuthCode
+
+> LoginResponseDto ExchangeAuthCode(ctx).AuthCodeExchangeDto(authCodeExchangeDto).Execute()
+
+Exchange app login code
+
+
+
+### Example
+
+```go
+package main
+
+import (
+	"context"
+	"fmt"
+	"os"
+	openapiclient "harrisonhjones.com/immich-go-sdk/sdk"
+)
+
+func main() {
+	authCodeExchangeDto := *openapiclient.NewAuthCodeExchangeDto("Code_example", "CodeVerifier_example") // AuthCodeExchangeDto | 
+
+	configuration := openapiclient.NewConfiguration()
+	apiClient := openapiclient.NewAPIClient(configuration)
+	resp, r, err := apiClient.AuthenticationAPI.ExchangeAuthCode(context.Background()).AuthCodeExchangeDto(authCodeExchangeDto).Execute()
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "Error when calling `AuthenticationAPI.ExchangeAuthCode``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+	}
+	// response from `ExchangeAuthCode`: LoginResponseDto
+	fmt.Fprintf(os.Stdout, "Response from `AuthenticationAPI.ExchangeAuthCode`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+
+
+### Other Parameters
+
+Other parameters are passed through a pointer to a apiExchangeAuthCodeRequest struct via the builder pattern
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **authCodeExchangeDto** | [**AuthCodeExchangeDto**](AuthCodeExchangeDto.md) |  | 
+
+### Return type
+
+[**LoginResponseDto**](LoginResponseDto.md)
+
+### Authorization
+
+No authorization required
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
 [[Back to Model list]](../README.md#documentation-for-models)

@@ -5,18 +5,19 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **AvatarColor** | [**UserAvatarColor**](UserAvatarColor.md) |  | 
+**ClusterGroupId** | **string** | Cluster group the user is a member of | 
 **CreatedAt** | **time.Time** | Creation date | 
 **DeletedAt** | **NullableTime** | Deletion date | 
 **Email** | **string** | User email | 
 **Id** | **string** | User ID | 
 **IsAdmin** | **bool** | Is admin user | 
 **License** | [**NullableUserLicense**](UserLicense.md) |  | 
-**Name** | **string** | User name | 
-**OauthId** | **string** | OAuth ID | 
+**Name** | **NullableString** | User name | 
+**OauthId** | **NullableString** | OAuth ID | 
 **ProfileChangedAt** | **time.Time** | Profile change date | 
-**ProfileImagePath** | **string** | Profile image path | 
-**QuotaSizeInBytes** | **NullableInt32** | Storage quota in bytes | 
-**QuotaUsageInBytes** | **NullableInt32** | Storage usage in bytes | 
+**ProfileImagePath** | **NullableString** | Profile image path | 
+**QuotaSizeInBytes** | **NullableInt64** | Storage quota in bytes | 
+**QuotaUsageInBytes** | **NullableInt64** | Storage usage in bytes | 
 **ShouldChangePassword** | **bool** | Require password change on next login | 
 **Status** | [**UserStatus**](UserStatus.md) |  | 
 **StorageLabel** | **NullableString** | Storage label | 
@@ -26,7 +27,7 @@ Name | Type | Description | Notes
 
 ### NewUserAdminResponseDto
 
-`func NewUserAdminResponseDto(avatarColor UserAvatarColor, createdAt time.Time, deletedAt NullableTime, email string, id string, isAdmin bool, license NullableUserLicense, name string, oauthId string, profileChangedAt time.Time, profileImagePath string, quotaSizeInBytes NullableInt32, quotaUsageInBytes NullableInt32, shouldChangePassword bool, status UserStatus, storageLabel NullableString, updatedAt time.Time, ) *UserAdminResponseDto`
+`func NewUserAdminResponseDto(avatarColor UserAvatarColor, clusterGroupId string, createdAt time.Time, deletedAt NullableTime, email string, id string, isAdmin bool, license NullableUserLicense, name NullableString, oauthId NullableString, profileChangedAt time.Time, profileImagePath NullableString, quotaSizeInBytes NullableInt64, quotaUsageInBytes NullableInt64, shouldChangePassword bool, status UserStatus, storageLabel NullableString, updatedAt time.Time, ) *UserAdminResponseDto`
 
 NewUserAdminResponseDto instantiates a new UserAdminResponseDto object
 This constructor will assign default values to properties that have it defined,
@@ -59,6 +60,26 @@ and a boolean to check if the value has been set.
 `func (o *UserAdminResponseDto) SetAvatarColor(v UserAvatarColor)`
 
 SetAvatarColor sets AvatarColor field to given value.
+
+
+### GetClusterGroupId
+
+`func (o *UserAdminResponseDto) GetClusterGroupId() string`
+
+GetClusterGroupId returns the ClusterGroupId field if non-nil, zero value otherwise.
+
+### GetClusterGroupIdOk
+
+`func (o *UserAdminResponseDto) GetClusterGroupIdOk() (*string, bool)`
+
+GetClusterGroupIdOk returns a tuple with the ClusterGroupId field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetClusterGroupId
+
+`func (o *UserAdminResponseDto) SetClusterGroupId(v string)`
+
+SetClusterGroupId sets ClusterGroupId field to given value.
 
 
 ### GetCreatedAt
@@ -221,6 +242,16 @@ and a boolean to check if the value has been set.
 SetName sets Name field to given value.
 
 
+### SetNameNil
+
+`func (o *UserAdminResponseDto) SetNameNil(b bool)`
+
+ SetNameNil sets the value for Name to be an explicit nil
+
+### UnsetName
+`func (o *UserAdminResponseDto) UnsetName()`
+
+UnsetName ensures that no value is present for Name, not even an explicit nil
 ### GetOauthId
 
 `func (o *UserAdminResponseDto) GetOauthId() string`
@@ -241,6 +272,16 @@ and a boolean to check if the value has been set.
 SetOauthId sets OauthId field to given value.
 
 
+### SetOauthIdNil
+
+`func (o *UserAdminResponseDto) SetOauthIdNil(b bool)`
+
+ SetOauthIdNil sets the value for OauthId to be an explicit nil
+
+### UnsetOauthId
+`func (o *UserAdminResponseDto) UnsetOauthId()`
+
+UnsetOauthId ensures that no value is present for OauthId, not even an explicit nil
 ### GetProfileChangedAt
 
 `func (o *UserAdminResponseDto) GetProfileChangedAt() time.Time`
@@ -281,22 +322,32 @@ and a boolean to check if the value has been set.
 SetProfileImagePath sets ProfileImagePath field to given value.
 
 
+### SetProfileImagePathNil
+
+`func (o *UserAdminResponseDto) SetProfileImagePathNil(b bool)`
+
+ SetProfileImagePathNil sets the value for ProfileImagePath to be an explicit nil
+
+### UnsetProfileImagePath
+`func (o *UserAdminResponseDto) UnsetProfileImagePath()`
+
+UnsetProfileImagePath ensures that no value is present for ProfileImagePath, not even an explicit nil
 ### GetQuotaSizeInBytes
 
-`func (o *UserAdminResponseDto) GetQuotaSizeInBytes() int32`
+`func (o *UserAdminResponseDto) GetQuotaSizeInBytes() int64`
 
 GetQuotaSizeInBytes returns the QuotaSizeInBytes field if non-nil, zero value otherwise.
 
 ### GetQuotaSizeInBytesOk
 
-`func (o *UserAdminResponseDto) GetQuotaSizeInBytesOk() (*int32, bool)`
+`func (o *UserAdminResponseDto) GetQuotaSizeInBytesOk() (*int64, bool)`
 
 GetQuotaSizeInBytesOk returns a tuple with the QuotaSizeInBytes field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetQuotaSizeInBytes
 
-`func (o *UserAdminResponseDto) SetQuotaSizeInBytes(v int32)`
+`func (o *UserAdminResponseDto) SetQuotaSizeInBytes(v int64)`
 
 SetQuotaSizeInBytes sets QuotaSizeInBytes field to given value.
 
@@ -313,20 +364,20 @@ SetQuotaSizeInBytes sets QuotaSizeInBytes field to given value.
 UnsetQuotaSizeInBytes ensures that no value is present for QuotaSizeInBytes, not even an explicit nil
 ### GetQuotaUsageInBytes
 
-`func (o *UserAdminResponseDto) GetQuotaUsageInBytes() int32`
+`func (o *UserAdminResponseDto) GetQuotaUsageInBytes() int64`
 
 GetQuotaUsageInBytes returns the QuotaUsageInBytes field if non-nil, zero value otherwise.
 
 ### GetQuotaUsageInBytesOk
 
-`func (o *UserAdminResponseDto) GetQuotaUsageInBytesOk() (*int32, bool)`
+`func (o *UserAdminResponseDto) GetQuotaUsageInBytesOk() (*int64, bool)`
 
 GetQuotaUsageInBytesOk returns a tuple with the QuotaUsageInBytes field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetQuotaUsageInBytes
 
-`func (o *UserAdminResponseDto) SetQuotaUsageInBytes(v int32)`
+`func (o *UserAdminResponseDto) SetQuotaUsageInBytes(v int64)`
 
 SetQuotaUsageInBytes sets QuotaUsageInBytes field to given value.
 

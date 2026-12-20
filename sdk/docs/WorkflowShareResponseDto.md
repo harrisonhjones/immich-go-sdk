@@ -7,7 +7,7 @@ Name | Type | Description | Notes
 **Description** | **NullableString** | Workflow description | 
 **Name** | **NullableString** | Workflow name | 
 **Steps** | [**[]WorkflowShareStepDto**](WorkflowShareStepDto.md) | Workflow steps | 
-**Trigger** | [**WorkflowTrigger**](WorkflowTrigger.md) |  | 
+**Trigger** | [**WorkflowTrigger**](WorkflowTrigger.md) | Workflow trigger type | 
 
 ## Methods
 

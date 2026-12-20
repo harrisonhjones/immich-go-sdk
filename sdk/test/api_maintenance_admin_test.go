@@ -22,11 +22,76 @@ func Test_immich_MaintenanceAdminAPIService(t *testing.T) {
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
 
+	t.Run("Test MaintenanceAdminAPIService DeleteIntegrityReport", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		var id string
+
+		httpRes, err := apiClient.MaintenanceAdminAPI.DeleteIntegrityReport(context.Background(), id).Execute()
+
+		require.Nil(t, err)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
 	t.Run("Test MaintenanceAdminAPIService DetectPriorInstall", func(t *testing.T) {
 
 		t.Skip("skip test")  // remove to run test
 
 		resp, httpRes, err := apiClient.MaintenanceAdminAPI.DetectPriorInstall(context.Background()).Execute()
+
+		require.Nil(t, err)
+		require.NotNil(t, resp)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
+	t.Run("Test MaintenanceAdminAPIService GetIntegrityReport", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		resp, httpRes, err := apiClient.MaintenanceAdminAPI.GetIntegrityReport(context.Background()).Execute()
+
+		require.Nil(t, err)
+		require.NotNil(t, resp)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
+	t.Run("Test MaintenanceAdminAPIService GetIntegrityReportCsv", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		var type_ openapiclient.IntegrityReport
+
+		resp, httpRes, err := apiClient.MaintenanceAdminAPI.GetIntegrityReportCsv(context.Background(), type_).Execute()
+
+		require.Nil(t, err)
+		require.NotNil(t, resp)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
+	t.Run("Test MaintenanceAdminAPIService GetIntegrityReportFile", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		var id string
+
+		resp, httpRes, err := apiClient.MaintenanceAdminAPI.GetIntegrityReportFile(context.Background(), id).Execute()
+
+		require.Nil(t, err)
+		require.NotNil(t, resp)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
+	t.Run("Test MaintenanceAdminAPIService GetIntegrityReportSummary", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		resp, httpRes, err := apiClient.MaintenanceAdminAPI.GetIntegrityReportSummary(context.Background()).Execute()
 
 		require.Nil(t, err)
 		require.NotNil(t, resp)

@@ -12,7 +12,7 @@ Name | Type | Description | Notes
 
 ### NewSyncAssetMetadataV1
 
-`func NewSyncAssetMetadataV1(assetId string, key string, value map[string]interface{}, ) *SyncAssetMetadataV1`
+`func NewSyncAssetMetadataV1(assetId string, key string, value map[string]*interface{}, ) *SyncAssetMetadataV1`
 
 NewSyncAssetMetadataV1 instantiates a new SyncAssetMetadataV1 object
 This constructor will assign default values to properties that have it defined,
@@ -69,20 +69,20 @@ SetKey sets Key field to given value.
 
 ### GetValue
 
-`func (o *SyncAssetMetadataV1) GetValue() map[string]interface{}`
+`func (o *SyncAssetMetadataV1) GetValue() map[string]*interface{}`
 
 GetValue returns the Value field if non-nil, zero value otherwise.
 
 ### GetValueOk
 
-`func (o *SyncAssetMetadataV1) GetValueOk() (*map[string]interface{}, bool)`
+`func (o *SyncAssetMetadataV1) GetValueOk() (*map[string]*interface{}, bool)`
 
 GetValueOk returns a tuple with the Value field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetValue
 
-`func (o *SyncAssetMetadataV1) SetValue(v map[string]interface{})`
+`func (o *SyncAssetMetadataV1) SetValue(v map[string]*interface{})`
 
 SetValue sets Value field to given value.
 

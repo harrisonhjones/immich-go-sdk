@@ -5,7 +5,7 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **Checksum** | **string** | Base64 or hex encoded SHA1 hash | 
-**Id** | **string** | Asset ID | 
+**Id** | **string** | Client-side identifier echoed in the response to match results to inputs (e.g. filename) | 
 
 ## Methods
 

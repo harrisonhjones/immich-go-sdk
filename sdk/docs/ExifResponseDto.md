@@ -8,16 +8,16 @@ Name | Type | Description | Notes
 **Country** | Pointer to **NullableString** | Country name | [optional] 
 **DateTimeOriginal** | Pointer to **NullableTime** | Original date/time | [optional] 
 **Description** | Pointer to **NullableString** | Image description | [optional] 
-**ExifImageHeight** | Pointer to **NullableInt32** | Image height in pixels | [optional] 
-**ExifImageWidth** | Pointer to **NullableInt32** | Image width in pixels | [optional] 
+**ExifImageHeight** | Pointer to **NullableInt64** | Image height in pixels | [optional] 
+**ExifImageWidth** | Pointer to **NullableInt64** | Image width in pixels | [optional] 
 **ExposureTime** | Pointer to **NullableString** | Exposure time | [optional] 
-**FNumber** | Pointer to **NullableFloat32** | F-number (aperture) | [optional] 
-**FileSizeInByte** | Pointer to **NullableInt32** | File size in bytes | [optional] 
-**FocalLength** | Pointer to **NullableFloat32** | Focal length in mm | [optional] 
-**Iso** | Pointer to **NullableInt32** | ISO sensitivity | [optional] 
-**Latitude** | Pointer to **NullableFloat32** | GPS latitude | [optional] 
+**FNumber** | Pointer to **NullableFloat64** | F-number (aperture) | [optional] 
+**FileSizeInByte** | Pointer to **NullableInt64** | File size in bytes | [optional] 
+**FocalLength** | Pointer to **NullableFloat64** | Focal length in mm | [optional] 
+**Iso** | Pointer to **NullableInt64** | ISO sensitivity | [optional] 
+**Latitude** | Pointer to **NullableFloat64** | GPS latitude | [optional] 
 **LensModel** | Pointer to **NullableString** | Lens model | [optional] 
-**Longitude** | Pointer to **NullableFloat32** | GPS longitude | [optional] 
+**Longitude** | Pointer to **NullableFloat64** | GPS longitude | [optional] 
 **Make** | Pointer to **NullableString** | Camera make | [optional] 
 **Model** | Pointer to **NullableString** | Camera model | [optional] 
 **ModifyDate** | Pointer to **NullableTime** | Modification date/time | [optional] 
@@ -188,20 +188,20 @@ HasDescription returns a boolean if a field has been set.
 UnsetDescription ensures that no value is present for Description, not even an explicit nil
 ### GetExifImageHeight
 
-`func (o *ExifResponseDto) GetExifImageHeight() int32`
+`func (o *ExifResponseDto) GetExifImageHeight() int64`
 
 GetExifImageHeight returns the ExifImageHeight field if non-nil, zero value otherwise.
 
 ### GetExifImageHeightOk
 
-`func (o *ExifResponseDto) GetExifImageHeightOk() (*int32, bool)`
+`func (o *ExifResponseDto) GetExifImageHeightOk() (*int64, bool)`
 
 GetExifImageHeightOk returns a tuple with the ExifImageHeight field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetExifImageHeight
 
-`func (o *ExifResponseDto) SetExifImageHeight(v int32)`
+`func (o *ExifResponseDto) SetExifImageHeight(v int64)`
 
 SetExifImageHeight sets ExifImageHeight field to given value.
 
@@ -223,20 +223,20 @@ HasExifImageHeight returns a boolean if a field has been set.
 UnsetExifImageHeight ensures that no value is present for ExifImageHeight, not even an explicit nil
 ### GetExifImageWidth
 
-`func (o *ExifResponseDto) GetExifImageWidth() int32`
+`func (o *ExifResponseDto) GetExifImageWidth() int64`
 
 GetExifImageWidth returns the ExifImageWidth field if non-nil, zero value otherwise.
 
 ### GetExifImageWidthOk
 
-`func (o *ExifResponseDto) GetExifImageWidthOk() (*int32, bool)`
+`func (o *ExifResponseDto) GetExifImageWidthOk() (*int64, bool)`
 
 GetExifImageWidthOk returns a tuple with the ExifImageWidth field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetExifImageWidth
 
-`func (o *ExifResponseDto) SetExifImageWidth(v int32)`
+`func (o *ExifResponseDto) SetExifImageWidth(v int64)`
 
 SetExifImageWidth sets ExifImageWidth field to given value.
 
@@ -293,20 +293,20 @@ HasExposureTime returns a boolean if a field has been set.
 UnsetExposureTime ensures that no value is present for ExposureTime, not even an explicit nil
 ### GetFNumber
 
-`func (o *ExifResponseDto) GetFNumber() float32`
+`func (o *ExifResponseDto) GetFNumber() float64`
 
 GetFNumber returns the FNumber field if non-nil, zero value otherwise.
 
 ### GetFNumberOk
 
-`func (o *ExifResponseDto) GetFNumberOk() (*float32, bool)`
+`func (o *ExifResponseDto) GetFNumberOk() (*float64, bool)`
 
 GetFNumberOk returns a tuple with the FNumber field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetFNumber
 
-`func (o *ExifResponseDto) SetFNumber(v float32)`
+`func (o *ExifResponseDto) SetFNumber(v float64)`
 
 SetFNumber sets FNumber field to given value.
 
@@ -328,20 +328,20 @@ HasFNumber returns a boolean if a field has been set.
 UnsetFNumber ensures that no value is present for FNumber, not even an explicit nil
 ### GetFileSizeInByte
 
-`func (o *ExifResponseDto) GetFileSizeInByte() int32`
+`func (o *ExifResponseDto) GetFileSizeInByte() int64`
 
 GetFileSizeInByte returns the FileSizeInByte field if non-nil, zero value otherwise.
 
 ### GetFileSizeInByteOk
 
-`func (o *ExifResponseDto) GetFileSizeInByteOk() (*int32, bool)`
+`func (o *ExifResponseDto) GetFileSizeInByteOk() (*int64, bool)`
 
 GetFileSizeInByteOk returns a tuple with the FileSizeInByte field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetFileSizeInByte
 
-`func (o *ExifResponseDto) SetFileSizeInByte(v int32)`
+`func (o *ExifResponseDto) SetFileSizeInByte(v int64)`
 
 SetFileSizeInByte sets FileSizeInByte field to given value.
 
@@ -363,20 +363,20 @@ HasFileSizeInByte returns a boolean if a field has been set.
 UnsetFileSizeInByte ensures that no value is present for FileSizeInByte, not even an explicit nil
 ### GetFocalLength
 
-`func (o *ExifResponseDto) GetFocalLength() float32`
+`func (o *ExifResponseDto) GetFocalLength() float64`
 
 GetFocalLength returns the FocalLength field if non-nil, zero value otherwise.
 
 ### GetFocalLengthOk
 
-`func (o *ExifResponseDto) GetFocalLengthOk() (*float32, bool)`
+`func (o *ExifResponseDto) GetFocalLengthOk() (*float64, bool)`
 
 GetFocalLengthOk returns a tuple with the FocalLength field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetFocalLength
 
-`func (o *ExifResponseDto) SetFocalLength(v float32)`
+`func (o *ExifResponseDto) SetFocalLength(v float64)`
 
 SetFocalLength sets FocalLength field to given value.
 
@@ -398,20 +398,20 @@ HasFocalLength returns a boolean if a field has been set.
 UnsetFocalLength ensures that no value is present for FocalLength, not even an explicit nil
 ### GetIso
 
-`func (o *ExifResponseDto) GetIso() int32`
+`func (o *ExifResponseDto) GetIso() int64`
 
 GetIso returns the Iso field if non-nil, zero value otherwise.
 
 ### GetIsoOk
 
-`func (o *ExifResponseDto) GetIsoOk() (*int32, bool)`
+`func (o *ExifResponseDto) GetIsoOk() (*int64, bool)`
 
 GetIsoOk returns a tuple with the Iso field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetIso
 
-`func (o *ExifResponseDto) SetIso(v int32)`
+`func (o *ExifResponseDto) SetIso(v int64)`
 
 SetIso sets Iso field to given value.
 
@@ -433,20 +433,20 @@ HasIso returns a boolean if a field has been set.
 UnsetIso ensures that no value is present for Iso, not even an explicit nil
 ### GetLatitude
 
-`func (o *ExifResponseDto) GetLatitude() float32`
+`func (o *ExifResponseDto) GetLatitude() float64`
 
 GetLatitude returns the Latitude field if non-nil, zero value otherwise.
 
 ### GetLatitudeOk
 
-`func (o *ExifResponseDto) GetLatitudeOk() (*float32, bool)`
+`func (o *ExifResponseDto) GetLatitudeOk() (*float64, bool)`
 
 GetLatitudeOk returns a tuple with the Latitude field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetLatitude
 
-`func (o *ExifResponseDto) SetLatitude(v float32)`
+`func (o *ExifResponseDto) SetLatitude(v float64)`
 
 SetLatitude sets Latitude field to given value.
 
@@ -503,20 +503,20 @@ HasLensModel returns a boolean if a field has been set.
 UnsetLensModel ensures that no value is present for LensModel, not even an explicit nil
 ### GetLongitude
 
-`func (o *ExifResponseDto) GetLongitude() float32`
+`func (o *ExifResponseDto) GetLongitude() float64`
 
 GetLongitude returns the Longitude field if non-nil, zero value otherwise.
 
 ### GetLongitudeOk
 
-`func (o *ExifResponseDto) GetLongitudeOk() (*float32, bool)`
+`func (o *ExifResponseDto) GetLongitudeOk() (*float64, bool)`
 
 GetLongitudeOk returns a tuple with the Longitude field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetLongitude
 
-`func (o *ExifResponseDto) SetLongitude(v float32)`
+`func (o *ExifResponseDto) SetLongitude(v float64)`
 
 SetLongitude sets Longitude field to given value.
 

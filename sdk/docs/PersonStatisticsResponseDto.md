@@ -4,13 +4,13 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**Assets** | **int32** | Number of assets | 
+**Assets** | **int64** | Number of assets | 
 
 ## Methods
 
 ### NewPersonStatisticsResponseDto
 
-`func NewPersonStatisticsResponseDto(assets int32, ) *PersonStatisticsResponseDto`
+`func NewPersonStatisticsResponseDto(assets int64, ) *PersonStatisticsResponseDto`
 
 NewPersonStatisticsResponseDto instantiates a new PersonStatisticsResponseDto object
 This constructor will assign default values to properties that have it defined,
@@ -27,20 +27,20 @@ but it doesn't guarantee that properties required by API are set
 
 ### GetAssets
 
-`func (o *PersonStatisticsResponseDto) GetAssets() int32`
+`func (o *PersonStatisticsResponseDto) GetAssets() int64`
 
 GetAssets returns the Assets field if non-nil, zero value otherwise.
 
 ### GetAssetsOk
 
-`func (o *PersonStatisticsResponseDto) GetAssetsOk() (*int32, bool)`
+`func (o *PersonStatisticsResponseDto) GetAssetsOk() (*int64, bool)`
 
 GetAssetsOk returns a tuple with the Assets field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetAssets
 
-`func (o *PersonStatisticsResponseDto) SetAssets(v int32)`
+`func (o *PersonStatisticsResponseDto) SetAssets(v int64)`
 
 SetAssets sets Assets field to given value.
 

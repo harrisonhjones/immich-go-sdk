@@ -12,7 +12,7 @@ Name | Type | Description | Notes
 
 ### NewWorkflowStepDto
 
-`func NewWorkflowStepDto(config map[string]interface{}, method string, ) *WorkflowStepDto`
+`func NewWorkflowStepDto(config map[string]*interface{}, method string, ) *WorkflowStepDto`
 
 NewWorkflowStepDto instantiates a new WorkflowStepDto object
 This constructor will assign default values to properties that have it defined,
@@ -29,20 +29,20 @@ but it doesn't guarantee that properties required by API are set
 
 ### GetConfig
 
-`func (o *WorkflowStepDto) GetConfig() map[string]interface{}`
+`func (o *WorkflowStepDto) GetConfig() map[string]*interface{}`
 
 GetConfig returns the Config field if non-nil, zero value otherwise.
 
 ### GetConfigOk
 
-`func (o *WorkflowStepDto) GetConfigOk() (*map[string]interface{}, bool)`
+`func (o *WorkflowStepDto) GetConfigOk() (*map[string]*interface{}, bool)`
 
 GetConfigOk returns a tuple with the Config field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetConfig
 
-`func (o *WorkflowStepDto) SetConfig(v map[string]interface{})`
+`func (o *WorkflowStepDto) SetConfig(v map[string]*interface{})`
 
 SetConfig sets Config field to given value.
 

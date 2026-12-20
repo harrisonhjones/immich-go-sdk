@@ -6,7 +6,7 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **AlbumId** | Pointer to **string** | Album ID (for album sharing) | [optional] 
 **AllowDownload** | Pointer to **bool** | Allow downloads | [optional] [default to true]
-**AllowUpload** | Pointer to **bool** | Allow uploads | [optional] 
+**AllowUpload** | Pointer to **bool** | Allow uploads | [optional] [default to false]
 **AssetIds** | Pointer to **[]string** | Asset IDs (for individual assets) | [optional] 
 **Description** | Pointer to **NullableString** | Link description | [optional] 
 **ExpiresAt** | Pointer to **NullableTime** | Expiration date | [optional] 

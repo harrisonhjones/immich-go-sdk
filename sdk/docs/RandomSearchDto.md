@@ -9,6 +9,7 @@ Name | Type | Description | Notes
 **Country** | Pointer to **NullableString** | Filter by country name | [optional] 
 **CreatedAfter** | Pointer to **time.Time** | Filter by creation date (after) | [optional] 
 **CreatedBefore** | Pointer to **time.Time** | Filter by creation date (before) | [optional] 
+**Filter** | Pointer to [**SearchFilter**](SearchFilter.md) |  | [optional] 
 **IsEncoded** | Pointer to **bool** | Filter by encoded status | [optional] 
 **IsFavorite** | Pointer to **bool** | Filter by favorite status | [optional] 
 **IsMotion** | Pointer to **bool** | Filter by motion photo status | [optional] 
@@ -21,7 +22,7 @@ Name | Type | Description | Notes
 **Ocr** | Pointer to **string** | Filter by OCR text content | [optional] 
 **PersonIds** | Pointer to **[]string** | Filter by person IDs | [optional] 
 **Rating** | Pointer to **NullableInt32** | Filter by rating [1-5], or null for unrated | [optional] 
-**Size** | Pointer to **int32** | Number of results to return | [optional] 
+**Size** | Pointer to **int32** | Number of results to return | [optional] [default to 250]
 **State** | Pointer to **NullableString** | Filter by state/province name | [optional] 
 **TagIds** | Pointer to **[]string** | Filter by tag IDs | [optional] 
 **TakenAfter** | Pointer to **time.Time** | Filter by taken date (after) | [optional] 
@@ -200,6 +201,31 @@ SetCreatedBefore sets CreatedBefore field to given value.
 `func (o *RandomSearchDto) HasCreatedBefore() bool`
 
 HasCreatedBefore returns a boolean if a field has been set.
+
+### GetFilter
+
+`func (o *RandomSearchDto) GetFilter() SearchFilter`
+
+GetFilter returns the Filter field if non-nil, zero value otherwise.
+
+### GetFilterOk
+
+`func (o *RandomSearchDto) GetFilterOk() (*SearchFilter, bool)`
+
+GetFilterOk returns a tuple with the Filter field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetFilter
+
+`func (o *RandomSearchDto) SetFilter(v SearchFilter)`
+
+SetFilter sets Filter field to given value.
+
+### HasFilter
+
+`func (o *RandomSearchDto) HasFilter() bool`
+
+HasFilter returns a boolean if a field has been set.
 
 ### GetIsEncoded
 

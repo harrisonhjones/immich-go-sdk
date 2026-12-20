@@ -37,6 +37,8 @@
 
 * `WORKFLOW` (value: `"workflow"`)
 
+* `INTEGRITY_CHECK` (value: `"integrityCheck"`)
+
 * `EDITOR` (value: `"editor"`)
 
 

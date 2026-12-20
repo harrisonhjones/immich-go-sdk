@@ -5,7 +5,6 @@ All URIs are relative to */api*
 Method | HTTP request | Description
 ------------- | ------------- | -------------
 [**CreatePartner**](PartnersAPI.md#CreatePartner) | **Post** /partners | Create a partner
-[**CreatePartnerDeprecated**](PartnersAPI.md#CreatePartnerDeprecated) | **Post** /partners/{id} | Create a partner
 [**GetPartners**](PartnersAPI.md#GetPartners) | **Get** /partners | Retrieve partners
 [**RemovePartner**](PartnersAPI.md#RemovePartner) | **Delete** /partners/{id} | Remove a partner
 [**UpdatePartner**](PartnersAPI.md#UpdatePartner) | **Put** /partners/{id} | Update a partner
@@ -71,76 +70,6 @@ Name | Type | Description  | Notes
 ### HTTP request headers
 
 - **Content-Type**: application/json
-- **Accept**: application/json
-
-[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
-[[Back to Model list]](../README.md#documentation-for-models)
-[[Back to README]](../README.md)
-
-
-## CreatePartnerDeprecated
-
-> PartnerResponseDto CreatePartnerDeprecated(ctx, id).Execute()
-
-Create a partner
-
-
-
-### Example
-
-```go
-package main
-
-import (
-	"context"
-	"fmt"
-	"os"
-	openapiclient "harrisonhjones.com/immich-go-sdk/sdk"
-)
-
-func main() {
-	id := "38400000-8cf0-11bd-b23e-10b96e4ef00d" // string | 
-
-	configuration := openapiclient.NewConfiguration()
-	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.PartnersAPI.CreatePartnerDeprecated(context.Background(), id).Execute()
-	if err != nil {
-		fmt.Fprintf(os.Stderr, "Error when calling `PartnersAPI.CreatePartnerDeprecated``: %v\n", err)
-		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
-	}
-	// response from `CreatePartnerDeprecated`: PartnerResponseDto
-	fmt.Fprintf(os.Stdout, "Response from `PartnersAPI.CreatePartnerDeprecated`: %v\n", resp)
-}
-```
-
-### Path Parameters
-
-
-Name | Type | Description  | Notes
-------------- | ------------- | ------------- | -------------
-**ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
-**id** | **string** |  | 
-
-### Other Parameters
-
-Other parameters are passed through a pointer to a apiCreatePartnerDeprecatedRequest struct via the builder pattern
-
-
-Name | Type | Description  | Notes
-------------- | ------------- | ------------- | -------------
-
-
-### Return type
-
-[**PartnerResponseDto**](PartnerResponseDto.md)
-
-### Authorization
-
-[cookie](../README.md#cookie), [api_key](../README.md#api_key), [bearer](../README.md#bearer)
-
-### HTTP request headers
-
-- **Content-Type**: Not defined
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)

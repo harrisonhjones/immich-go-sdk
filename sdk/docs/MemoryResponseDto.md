@@ -6,7 +6,7 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **Assets** | [**[]AssetResponseDto**](AssetResponseDto.md) |  | 
 **CreatedAt** | **time.Time** | Creation date | 
-**Data** | [**OnThisDayDto**](OnThisDayDto.md) |  | 
+**Data** | [**MemoryDataDto**](MemoryDataDto.md) |  | 
 **DeletedAt** | Pointer to **time.Time** | Deletion date | [optional] 
 **HideAt** | Pointer to **time.Time** | Date when memory should be hidden | [optional] 
 **Id** | **string** | Memory ID | 
@@ -22,7 +22,7 @@ Name | Type | Description | Notes
 
 ### NewMemoryResponseDto
 
-`func NewMemoryResponseDto(assets []AssetResponseDto, createdAt time.Time, data OnThisDayDto, id string, isSaved bool, memoryAt time.Time, ownerId string, type_ MemoryType, updatedAt time.Time, ) *MemoryResponseDto`
+`func NewMemoryResponseDto(assets []AssetResponseDto, createdAt time.Time, data MemoryDataDto, id string, isSaved bool, memoryAt time.Time, ownerId string, type_ MemoryType, updatedAt time.Time, ) *MemoryResponseDto`
 
 NewMemoryResponseDto instantiates a new MemoryResponseDto object
 This constructor will assign default values to properties that have it defined,
@@ -79,20 +79,20 @@ SetCreatedAt sets CreatedAt field to given value.
 
 ### GetData
 
-`func (o *MemoryResponseDto) GetData() OnThisDayDto`
+`func (o *MemoryResponseDto) GetData() MemoryDataDto`
 
 GetData returns the Data field if non-nil, zero value otherwise.
 
 ### GetDataOk
 
-`func (o *MemoryResponseDto) GetDataOk() (*OnThisDayDto, bool)`
+`func (o *MemoryResponseDto) GetDataOk() (*MemoryDataDto, bool)`
 
 GetDataOk returns a tuple with the Data field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetData
 
-`func (o *MemoryResponseDto) SetData(v OnThisDayDto)`
+`func (o *MemoryResponseDto) SetData(v MemoryDataDto)`
 
 SetData sets Data field to given value.
 

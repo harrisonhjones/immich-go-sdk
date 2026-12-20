@@ -10,8 +10,10 @@ Name | Type | Description | Notes
 **Country** | Pointer to **NullableString** | Filter by country name | [optional] 
 **CreatedAfter** | Pointer to **time.Time** | Filter by creation date (after) | [optional] 
 **CreatedBefore** | Pointer to **time.Time** | Filter by creation date (before) | [optional] 
+**Cursor** | Pointer to **string** | Cursor for the next page of results | [optional] 
 **Description** | Pointer to **string** | Filter by description text | [optional] 
 **EncodedVideoPath** | Pointer to **string** | Filter by encoded video file path | [optional] 
+**Filter** | Pointer to [**SearchFilter**](SearchFilter.md) |  | [optional] 
 **Id** | Pointer to **string** | Filter by asset ID | [optional] 
 **IsEncoded** | Pointer to **bool** | Filter by encoded status | [optional] 
 **IsFavorite** | Pointer to **bool** | Filter by favorite status | [optional] 
@@ -23,14 +25,15 @@ Name | Type | Description | Notes
 **Make** | Pointer to **NullableString** | Filter by camera make | [optional] 
 **Model** | Pointer to **NullableString** | Filter by camera model | [optional] 
 **Ocr** | Pointer to **string** | Filter by OCR text content | [optional] 
-**Order** | Pointer to [**AssetOrder**](AssetOrder.md) |  | [optional] 
+**Order** | Pointer to [**AssetOrder**](AssetOrder.md) | Sort order | [optional] 
+**OrderBy** | Pointer to [**SearchOrder**](SearchOrder.md) |  | [optional] 
 **OriginalFileName** | Pointer to **string** | Filter by original file name | [optional] 
 **OriginalPath** | Pointer to **string** | Filter by original file path | [optional] 
-**Page** | Pointer to **int32** | Page number | [optional] 
+**Page** | Pointer to **int64** | Page number | [optional] 
 **PersonIds** | Pointer to **[]string** | Filter by person IDs | [optional] 
 **PreviewPath** | Pointer to **string** | Filter by preview file path | [optional] 
 **Rating** | Pointer to **NullableInt32** | Filter by rating [1-5], or null for unrated | [optional] 
-**Size** | Pointer to **int32** | Number of results to return | [optional] 
+**Size** | Pointer to **int32** | Number of results to return | [optional] [default to 250]
 **State** | Pointer to **NullableString** | Filter by state/province name | [optional] 
 **TagIds** | Pointer to **[]string** | Filter by tag IDs | [optional] 
 **TakenAfter** | Pointer to **time.Time** | Filter by taken date (after) | [optional] 
@@ -236,6 +239,31 @@ SetCreatedBefore sets CreatedBefore field to given value.
 
 HasCreatedBefore returns a boolean if a field has been set.
 
+### GetCursor
+
+`func (o *MetadataSearchDto) GetCursor() string`
+
+GetCursor returns the Cursor field if non-nil, zero value otherwise.
+
+### GetCursorOk
+
+`func (o *MetadataSearchDto) GetCursorOk() (*string, bool)`
+
+GetCursorOk returns a tuple with the Cursor field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetCursor
+
+`func (o *MetadataSearchDto) SetCursor(v string)`
+
+SetCursor sets Cursor field to given value.
+
+### HasCursor
+
+`func (o *MetadataSearchDto) HasCursor() bool`
+
+HasCursor returns a boolean if a field has been set.
+
 ### GetDescription
 
 `func (o *MetadataSearchDto) GetDescription() string`
@@ -285,6 +313,31 @@ SetEncodedVideoPath sets EncodedVideoPath field to given value.
 `func (o *MetadataSearchDto) HasEncodedVideoPath() bool`
 
 HasEncodedVideoPath returns a boolean if a field has been set.
+
+### GetFilter
+
+`func (o *MetadataSearchDto) GetFilter() SearchFilter`
+
+GetFilter returns the Filter field if non-nil, zero value otherwise.
+
+### GetFilterOk
+
+`func (o *MetadataSearchDto) GetFilterOk() (*SearchFilter, bool)`
+
+GetFilterOk returns a tuple with the Filter field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetFilter
+
+`func (o *MetadataSearchDto) SetFilter(v SearchFilter)`
+
+SetFilter sets Filter field to given value.
+
+### HasFilter
+
+`func (o *MetadataSearchDto) HasFilter() bool`
+
+HasFilter returns a boolean if a field has been set.
 
 ### GetId
 
@@ -626,6 +679,31 @@ SetOrder sets Order field to given value.
 
 HasOrder returns a boolean if a field has been set.
 
+### GetOrderBy
+
+`func (o *MetadataSearchDto) GetOrderBy() SearchOrder`
+
+GetOrderBy returns the OrderBy field if non-nil, zero value otherwise.
+
+### GetOrderByOk
+
+`func (o *MetadataSearchDto) GetOrderByOk() (*SearchOrder, bool)`
+
+GetOrderByOk returns a tuple with the OrderBy field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetOrderBy
+
+`func (o *MetadataSearchDto) SetOrderBy(v SearchOrder)`
+
+SetOrderBy sets OrderBy field to given value.
+
+### HasOrderBy
+
+`func (o *MetadataSearchDto) HasOrderBy() bool`
+
+HasOrderBy returns a boolean if a field has been set.
+
 ### GetOriginalFileName
 
 `func (o *MetadataSearchDto) GetOriginalFileName() string`
@@ -678,20 +756,20 @@ HasOriginalPath returns a boolean if a field has been set.
 
 ### GetPage
 
-`func (o *MetadataSearchDto) GetPage() int32`
+`func (o *MetadataSearchDto) GetPage() int64`
 
 GetPage returns the Page field if non-nil, zero value otherwise.
 
 ### GetPageOk
 
-`func (o *MetadataSearchDto) GetPageOk() (*int32, bool)`
+`func (o *MetadataSearchDto) GetPageOk() (*int64, bool)`
 
 GetPageOk returns a tuple with the Page field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetPage
 
-`func (o *MetadataSearchDto) SetPage(v int32)`
+`func (o *MetadataSearchDto) SetPage(v int64)`
 
 SetPage sets Page field to given value.
 

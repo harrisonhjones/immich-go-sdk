@@ -4,7 +4,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**PinCode** | **string** | PIN code (4-6 digits) | 
+**PinCode** | **string** | PIN code (6 digits) | 
 
 ## Methods
 

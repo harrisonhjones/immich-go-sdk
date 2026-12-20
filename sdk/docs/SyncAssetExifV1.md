@@ -9,14 +9,14 @@ Name | Type | Description | Notes
 **Country** | **NullableString** | Country | 
 **DateTimeOriginal** | **NullableTime** | Date time original | 
 **Description** | **NullableString** | Description | 
-**ExifImageHeight** | **NullableInt32** | Exif image height | 
-**ExifImageWidth** | **NullableInt32** | Exif image width | 
+**ExifImageHeight** | **NullableInt64** | Exif image height | 
+**ExifImageWidth** | **NullableInt64** | Exif image width | 
 **ExposureTime** | **NullableString** | Exposure time | 
 **FNumber** | **NullableFloat64** | F number | 
-**FileSizeInByte** | **NullableInt32** | File size in byte | 
+**FileSizeInByte** | **NullableInt64** | File size in byte | 
 **FocalLength** | **NullableFloat64** | Focal length | 
 **Fps** | **NullableFloat64** | FPS | 
-**Iso** | **NullableInt32** | ISO | 
+**Iso** | **NullableInt64** | ISO | 
 **Latitude** | **NullableFloat64** | Latitude | 
 **LensModel** | **NullableString** | Lens model | 
 **Longitude** | **NullableFloat64** | Longitude | 
@@ -26,7 +26,7 @@ Name | Type | Description | Notes
 **Orientation** | **NullableString** | Orientation | 
 **ProfileDescription** | **NullableString** | Profile description | 
 **ProjectionType** | **NullableString** | Projection type | 
-**Rating** | **NullableInt32** | Rating | 
+**Rating** | **NullableInt64** | Rating | 
 **State** | **NullableString** | State | 
 **TimeZone** | **NullableString** | Time zone | 
 
@@ -34,7 +34,7 @@ Name | Type | Description | Notes
 
 ### NewSyncAssetExifV1
 
-`func NewSyncAssetExifV1(assetId string, city NullableString, country NullableString, dateTimeOriginal NullableTime, description NullableString, exifImageHeight NullableInt32, exifImageWidth NullableInt32, exposureTime NullableString, fNumber NullableFloat64, fileSizeInByte NullableInt32, focalLength NullableFloat64, fps NullableFloat64, iso NullableInt32, latitude NullableFloat64, lensModel NullableString, longitude NullableFloat64, make NullableString, model NullableString, modifyDate NullableTime, orientation NullableString, profileDescription NullableString, projectionType NullableString, rating NullableInt32, state NullableString, timeZone NullableString, ) *SyncAssetExifV1`
+`func NewSyncAssetExifV1(assetId string, city NullableString, country NullableString, dateTimeOriginal NullableTime, description NullableString, exifImageHeight NullableInt64, exifImageWidth NullableInt64, exposureTime NullableString, fNumber NullableFloat64, fileSizeInByte NullableInt64, focalLength NullableFloat64, fps NullableFloat64, iso NullableInt64, latitude NullableFloat64, lensModel NullableString, longitude NullableFloat64, make NullableString, model NullableString, modifyDate NullableTime, orientation NullableString, profileDescription NullableString, projectionType NullableString, rating NullableInt64, state NullableString, timeZone NullableString, ) *SyncAssetExifV1`
 
 NewSyncAssetExifV1 instantiates a new SyncAssetExifV1 object
 This constructor will assign default values to properties that have it defined,
@@ -191,20 +191,20 @@ SetDescription sets Description field to given value.
 UnsetDescription ensures that no value is present for Description, not even an explicit nil
 ### GetExifImageHeight
 
-`func (o *SyncAssetExifV1) GetExifImageHeight() int32`
+`func (o *SyncAssetExifV1) GetExifImageHeight() int64`
 
 GetExifImageHeight returns the ExifImageHeight field if non-nil, zero value otherwise.
 
 ### GetExifImageHeightOk
 
-`func (o *SyncAssetExifV1) GetExifImageHeightOk() (*int32, bool)`
+`func (o *SyncAssetExifV1) GetExifImageHeightOk() (*int64, bool)`
 
 GetExifImageHeightOk returns a tuple with the ExifImageHeight field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetExifImageHeight
 
-`func (o *SyncAssetExifV1) SetExifImageHeight(v int32)`
+`func (o *SyncAssetExifV1) SetExifImageHeight(v int64)`
 
 SetExifImageHeight sets ExifImageHeight field to given value.
 
@@ -221,20 +221,20 @@ SetExifImageHeight sets ExifImageHeight field to given value.
 UnsetExifImageHeight ensures that no value is present for ExifImageHeight, not even an explicit nil
 ### GetExifImageWidth
 
-`func (o *SyncAssetExifV1) GetExifImageWidth() int32`
+`func (o *SyncAssetExifV1) GetExifImageWidth() int64`
 
 GetExifImageWidth returns the ExifImageWidth field if non-nil, zero value otherwise.
 
 ### GetExifImageWidthOk
 
-`func (o *SyncAssetExifV1) GetExifImageWidthOk() (*int32, bool)`
+`func (o *SyncAssetExifV1) GetExifImageWidthOk() (*int64, bool)`
 
 GetExifImageWidthOk returns a tuple with the ExifImageWidth field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetExifImageWidth
 
-`func (o *SyncAssetExifV1) SetExifImageWidth(v int32)`
+`func (o *SyncAssetExifV1) SetExifImageWidth(v int64)`
 
 SetExifImageWidth sets ExifImageWidth field to given value.
 
@@ -311,20 +311,20 @@ SetFNumber sets FNumber field to given value.
 UnsetFNumber ensures that no value is present for FNumber, not even an explicit nil
 ### GetFileSizeInByte
 
-`func (o *SyncAssetExifV1) GetFileSizeInByte() int32`
+`func (o *SyncAssetExifV1) GetFileSizeInByte() int64`
 
 GetFileSizeInByte returns the FileSizeInByte field if non-nil, zero value otherwise.
 
 ### GetFileSizeInByteOk
 
-`func (o *SyncAssetExifV1) GetFileSizeInByteOk() (*int32, bool)`
+`func (o *SyncAssetExifV1) GetFileSizeInByteOk() (*int64, bool)`
 
 GetFileSizeInByteOk returns a tuple with the FileSizeInByte field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetFileSizeInByte
 
-`func (o *SyncAssetExifV1) SetFileSizeInByte(v int32)`
+`func (o *SyncAssetExifV1) SetFileSizeInByte(v int64)`
 
 SetFileSizeInByte sets FileSizeInByte field to given value.
 
@@ -401,20 +401,20 @@ SetFps sets Fps field to given value.
 UnsetFps ensures that no value is present for Fps, not even an explicit nil
 ### GetIso
 
-`func (o *SyncAssetExifV1) GetIso() int32`
+`func (o *SyncAssetExifV1) GetIso() int64`
 
 GetIso returns the Iso field if non-nil, zero value otherwise.
 
 ### GetIsoOk
 
-`func (o *SyncAssetExifV1) GetIsoOk() (*int32, bool)`
+`func (o *SyncAssetExifV1) GetIsoOk() (*int64, bool)`
 
 GetIsoOk returns a tuple with the Iso field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetIso
 
-`func (o *SyncAssetExifV1) SetIso(v int32)`
+`func (o *SyncAssetExifV1) SetIso(v int64)`
 
 SetIso sets Iso field to given value.
 
@@ -701,20 +701,20 @@ SetProjectionType sets ProjectionType field to given value.
 UnsetProjectionType ensures that no value is present for ProjectionType, not even an explicit nil
 ### GetRating
 
-`func (o *SyncAssetExifV1) GetRating() int32`
+`func (o *SyncAssetExifV1) GetRating() int64`
 
 GetRating returns the Rating field if non-nil, zero value otherwise.
 
 ### GetRatingOk
 
-`func (o *SyncAssetExifV1) GetRatingOk() (*int32, bool)`
+`func (o *SyncAssetExifV1) GetRatingOk() (*int64, bool)`
 
 GetRatingOk returns a tuple with the Rating field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetRating
 
-`func (o *SyncAssetExifV1) SetRating(v int32)`
+`func (o *SyncAssetExifV1) SetRating(v int64)`
 
 SetRating sets Rating field to given value.
 

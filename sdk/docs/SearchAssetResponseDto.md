@@ -4,17 +4,16 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**Count** | **int32** | Number of assets in this page | 
-**Facets** | [**[]SearchFacetResponseDto**](SearchFacetResponseDto.md) |  | 
+**Count** | **int64** | Number of assets in this page | 
 **Items** | [**[]AssetResponseDto**](AssetResponseDto.md) |  | 
+**NextCursor** | **NullableString** | Cursor for the next page of results | 
 **NextPage** | **NullableString** | Next page token | 
-**Total** | **int32** | Total number of matching assets | 
 
 ## Methods
 
 ### NewSearchAssetResponseDto
 
-`func NewSearchAssetResponseDto(count int32, facets []SearchFacetResponseDto, items []AssetResponseDto, nextPage NullableString, total int32, ) *SearchAssetResponseDto`
+`func NewSearchAssetResponseDto(count int64, items []AssetResponseDto, nextCursor NullableString, nextPage NullableString, ) *SearchAssetResponseDto`
 
 NewSearchAssetResponseDto instantiates a new SearchAssetResponseDto object
 This constructor will assign default values to properties that have it defined,
@@ -31,42 +30,22 @@ but it doesn't guarantee that properties required by API are set
 
 ### GetCount
 
-`func (o *SearchAssetResponseDto) GetCount() int32`
+`func (o *SearchAssetResponseDto) GetCount() int64`
 
 GetCount returns the Count field if non-nil, zero value otherwise.
 
 ### GetCountOk
 
-`func (o *SearchAssetResponseDto) GetCountOk() (*int32, bool)`
+`func (o *SearchAssetResponseDto) GetCountOk() (*int64, bool)`
 
 GetCountOk returns a tuple with the Count field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetCount
 
-`func (o *SearchAssetResponseDto) SetCount(v int32)`
+`func (o *SearchAssetResponseDto) SetCount(v int64)`
 
 SetCount sets Count field to given value.
-
-
-### GetFacets
-
-`func (o *SearchAssetResponseDto) GetFacets() []SearchFacetResponseDto`
-
-GetFacets returns the Facets field if non-nil, zero value otherwise.
-
-### GetFacetsOk
-
-`func (o *SearchAssetResponseDto) GetFacetsOk() (*[]SearchFacetResponseDto, bool)`
-
-GetFacetsOk returns a tuple with the Facets field if it's non-nil, zero value otherwise
-and a boolean to check if the value has been set.
-
-### SetFacets
-
-`func (o *SearchAssetResponseDto) SetFacets(v []SearchFacetResponseDto)`
-
-SetFacets sets Facets field to given value.
 
 
 ### GetItems
@@ -89,6 +68,36 @@ and a boolean to check if the value has been set.
 SetItems sets Items field to given value.
 
 
+### GetNextCursor
+
+`func (o *SearchAssetResponseDto) GetNextCursor() string`
+
+GetNextCursor returns the NextCursor field if non-nil, zero value otherwise.
+
+### GetNextCursorOk
+
+`func (o *SearchAssetResponseDto) GetNextCursorOk() (*string, bool)`
+
+GetNextCursorOk returns a tuple with the NextCursor field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetNextCursor
+
+`func (o *SearchAssetResponseDto) SetNextCursor(v string)`
+
+SetNextCursor sets NextCursor field to given value.
+
+
+### SetNextCursorNil
+
+`func (o *SearchAssetResponseDto) SetNextCursorNil(b bool)`
+
+ SetNextCursorNil sets the value for NextCursor to be an explicit nil
+
+### UnsetNextCursor
+`func (o *SearchAssetResponseDto) UnsetNextCursor()`
+
+UnsetNextCursor ensures that no value is present for NextCursor, not even an explicit nil
 ### GetNextPage
 
 `func (o *SearchAssetResponseDto) GetNextPage() string`
@@ -119,26 +128,6 @@ SetNextPage sets NextPage field to given value.
 `func (o *SearchAssetResponseDto) UnsetNextPage()`
 
 UnsetNextPage ensures that no value is present for NextPage, not even an explicit nil
-### GetTotal
-
-`func (o *SearchAssetResponseDto) GetTotal() int32`
-
-GetTotal returns the Total field if non-nil, zero value otherwise.
-
-### GetTotalOk
-
-`func (o *SearchAssetResponseDto) GetTotalOk() (*int32, bool)`
-
-GetTotalOk returns a tuple with the Total field if it's non-nil, zero value otherwise
-and a boolean to check if the value has been set.
-
-### SetTotal
-
-`func (o *SearchAssetResponseDto) SetTotal(v int32)`
-
-SetTotal sets Total field to given value.
-
-
 
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 

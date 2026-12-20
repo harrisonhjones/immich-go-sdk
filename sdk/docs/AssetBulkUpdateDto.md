@@ -5,14 +5,14 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **DateTimeOriginal** | Pointer to **string** | Original date and time | [optional] 
-**DateTimeRelative** | Pointer to **int32** | Relative time offset in seconds | [optional] 
-**Description** | Pointer to **string** | Asset description | [optional] 
+**DateTimeRelative** | Pointer to **int64** | Relative time offset in minutes | [optional] 
+**Description** | Pointer to **NullableString** | Asset description | [optional] 
 **DuplicateId** | Pointer to **NullableString** | Duplicate ID | [optional] 
 **Ids** | **[]string** | Asset IDs to update | 
 **IsFavorite** | Pointer to **bool** | Mark as favorite | [optional] 
-**Latitude** | Pointer to **float32** | Latitude coordinate | [optional] 
-**Longitude** | Pointer to **float32** | Longitude coordinate | [optional] 
-**Rating** | Pointer to **NullableInt32** | Rating in range [1-5], or null for unrated | [optional] 
+**Latitude** | Pointer to **float64** | Latitude coordinate | [optional] 
+**Longitude** | Pointer to **float64** | Longitude coordinate | [optional] 
+**Rating** | Pointer to **NullableInt32** | Rating in range [1-5] (starred), -1 (rejected), or null (unrated) | [optional] 
 **TimeZone** | Pointer to **string** | Time zone (IANA timezone) | [optional] 
 **Visibility** | Pointer to [**AssetVisibility**](AssetVisibility.md) |  | [optional] 
 
@@ -62,20 +62,20 @@ HasDateTimeOriginal returns a boolean if a field has been set.
 
 ### GetDateTimeRelative
 
-`func (o *AssetBulkUpdateDto) GetDateTimeRelative() int32`
+`func (o *AssetBulkUpdateDto) GetDateTimeRelative() int64`
 
 GetDateTimeRelative returns the DateTimeRelative field if non-nil, zero value otherwise.
 
 ### GetDateTimeRelativeOk
 
-`func (o *AssetBulkUpdateDto) GetDateTimeRelativeOk() (*int32, bool)`
+`func (o *AssetBulkUpdateDto) GetDateTimeRelativeOk() (*int64, bool)`
 
 GetDateTimeRelativeOk returns a tuple with the DateTimeRelative field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetDateTimeRelative
 
-`func (o *AssetBulkUpdateDto) SetDateTimeRelative(v int32)`
+`func (o *AssetBulkUpdateDto) SetDateTimeRelative(v int64)`
 
 SetDateTimeRelative sets DateTimeRelative field to given value.
 
@@ -110,6 +110,16 @@ SetDescription sets Description field to given value.
 
 HasDescription returns a boolean if a field has been set.
 
+### SetDescriptionNil
+
+`func (o *AssetBulkUpdateDto) SetDescriptionNil(b bool)`
+
+ SetDescriptionNil sets the value for Description to be an explicit nil
+
+### UnsetDescription
+`func (o *AssetBulkUpdateDto) UnsetDescription()`
+
+UnsetDescription ensures that no value is present for Description, not even an explicit nil
 ### GetDuplicateId
 
 `func (o *AssetBulkUpdateDto) GetDuplicateId() string`
@@ -192,20 +202,20 @@ HasIsFavorite returns a boolean if a field has been set.
 
 ### GetLatitude
 
-`func (o *AssetBulkUpdateDto) GetLatitude() float32`
+`func (o *AssetBulkUpdateDto) GetLatitude() float64`
 
 GetLatitude returns the Latitude field if non-nil, zero value otherwise.
 
 ### GetLatitudeOk
 
-`func (o *AssetBulkUpdateDto) GetLatitudeOk() (*float32, bool)`
+`func (o *AssetBulkUpdateDto) GetLatitudeOk() (*float64, bool)`
 
 GetLatitudeOk returns a tuple with the Latitude field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetLatitude
 
-`func (o *AssetBulkUpdateDto) SetLatitude(v float32)`
+`func (o *AssetBulkUpdateDto) SetLatitude(v float64)`
 
 SetLatitude sets Latitude field to given value.
 
@@ -217,20 +227,20 @@ HasLatitude returns a boolean if a field has been set.
 
 ### GetLongitude
 
-`func (o *AssetBulkUpdateDto) GetLongitude() float32`
+`func (o *AssetBulkUpdateDto) GetLongitude() float64`
 
 GetLongitude returns the Longitude field if non-nil, zero value otherwise.
 
 ### GetLongitudeOk
 
-`func (o *AssetBulkUpdateDto) GetLongitudeOk() (*float32, bool)`
+`func (o *AssetBulkUpdateDto) GetLongitudeOk() (*float64, bool)`
 
 GetLongitudeOk returns a tuple with the Longitude field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetLongitude
 
-`func (o *AssetBulkUpdateDto) SetLongitude(v float32)`
+`func (o *AssetBulkUpdateDto) SetLongitude(v float64)`
 
 SetLongitude sets Longitude field to given value.
 

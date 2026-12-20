@@ -4,14 +4,13 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**Albums** | [**SearchAlbumResponseDto**](SearchAlbumResponseDto.md) |  | 
 **Assets** | [**SearchAssetResponseDto**](SearchAssetResponseDto.md) |  | 
 
 ## Methods
 
 ### NewSearchResponseDto
 
-`func NewSearchResponseDto(albums SearchAlbumResponseDto, assets SearchAssetResponseDto, ) *SearchResponseDto`
+`func NewSearchResponseDto(assets SearchAssetResponseDto, ) *SearchResponseDto`
 
 NewSearchResponseDto instantiates a new SearchResponseDto object
 This constructor will assign default values to properties that have it defined,
@@ -25,26 +24,6 @@ will change when the set of required properties is changed
 NewSearchResponseDtoWithDefaults instantiates a new SearchResponseDto object
 This constructor will only assign default values to properties that have it defined,
 but it doesn't guarantee that properties required by API are set
-
-### GetAlbums
-
-`func (o *SearchResponseDto) GetAlbums() SearchAlbumResponseDto`
-
-GetAlbums returns the Albums field if non-nil, zero value otherwise.
-
-### GetAlbumsOk
-
-`func (o *SearchResponseDto) GetAlbumsOk() (*SearchAlbumResponseDto, bool)`
-
-GetAlbumsOk returns a tuple with the Albums field if it's non-nil, zero value otherwise
-and a boolean to check if the value has been set.
-
-### SetAlbums
-
-`func (o *SearchResponseDto) SetAlbums(v SearchAlbumResponseDto)`
-
-SetAlbums sets Albums field to given value.
-
 
 ### GetAssets
 

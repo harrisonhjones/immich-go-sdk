@@ -54,20 +54,20 @@ SetCreatedAt sets CreatedAt field to given value.
 
 ### GetData
 
-`func (o *NotificationDto) GetData() map[string]interface{}`
+`func (o *NotificationDto) GetData() map[string]*interface{}`
 
 GetData returns the Data field if non-nil, zero value otherwise.
 
 ### GetDataOk
 
-`func (o *NotificationDto) GetDataOk() (*map[string]interface{}, bool)`
+`func (o *NotificationDto) GetDataOk() (*map[string]*interface{}, bool)`
 
 GetDataOk returns a tuple with the Data field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetData
 
-`func (o *NotificationDto) SetData(v map[string]interface{})`
+`func (o *NotificationDto) SetData(v map[string]*interface{})`
 
 SetData sets Data field to given value.
 

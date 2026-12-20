@@ -48,6 +48,31 @@ func Test_immich_NotificationsAdminAPIService(t *testing.T) {
 
 	})
 
+	t.Run("Test NotificationsAdminAPIService PreviewNotificationTemplateAdmin", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		var name openapiclient.EmailTemplate
+
+		resp, httpRes, err := apiClient.NotificationsAdminAPI.PreviewNotificationTemplateAdmin(context.Background(), name).Execute()
+
+		require.Nil(t, err)
+		require.NotNil(t, resp)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
+	t.Run("Test NotificationsAdminAPIService SendTestAppriseAdmin", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		httpRes, err := apiClient.NotificationsAdminAPI.SendTestAppriseAdmin(context.Background()).Execute()
+
+		require.Nil(t, err)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
 	t.Run("Test NotificationsAdminAPIService SendTestEmailAdmin", func(t *testing.T) {
 
 		t.Skip("skip test")  // remove to run test

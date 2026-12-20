@@ -4,7 +4,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**AssetCount** | **int32** | Number of assets | 
+**AssetCount** | **int64** | Number of assets | 
 **CreatedAt** | **time.Time** | Creation date | 
 **ExclusionPatterns** | **[]string** | Exclusion patterns | 
 **Id** | **string** | Library ID | 
@@ -18,7 +18,7 @@ Name | Type | Description | Notes
 
 ### NewLibraryResponseDto
 
-`func NewLibraryResponseDto(assetCount int32, createdAt time.Time, exclusionPatterns []string, id string, importPaths []string, name string, ownerId string, refreshedAt NullableTime, updatedAt time.Time, ) *LibraryResponseDto`
+`func NewLibraryResponseDto(assetCount int64, createdAt time.Time, exclusionPatterns []string, id string, importPaths []string, name string, ownerId string, refreshedAt NullableTime, updatedAt time.Time, ) *LibraryResponseDto`
 
 NewLibraryResponseDto instantiates a new LibraryResponseDto object
 This constructor will assign default values to properties that have it defined,
@@ -35,20 +35,20 @@ but it doesn't guarantee that properties required by API are set
 
 ### GetAssetCount
 
-`func (o *LibraryResponseDto) GetAssetCount() int32`
+`func (o *LibraryResponseDto) GetAssetCount() int64`
 
 GetAssetCount returns the AssetCount field if non-nil, zero value otherwise.
 
 ### GetAssetCountOk
 
-`func (o *LibraryResponseDto) GetAssetCountOk() (*int32, bool)`
+`func (o *LibraryResponseDto) GetAssetCountOk() (*int64, bool)`
 
 GetAssetCountOk returns a tuple with the AssetCount field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetAssetCount
 
-`func (o *LibraryResponseDto) SetAssetCount(v int32)`
+`func (o *LibraryResponseDto) SetAssetCount(v int64)`
 
 SetAssetCount sets AssetCount field to given value.
 

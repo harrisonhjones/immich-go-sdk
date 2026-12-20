@@ -5,13 +5,13 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **AssetId** | **string** | Asset ID | 
-**BoundingBoxX1** | **int32** | Bounding box X1 | 
-**BoundingBoxX2** | **int32** | Bounding box X2 | 
-**BoundingBoxY1** | **int32** | Bounding box Y1 | 
-**BoundingBoxY2** | **int32** | Bounding box Y2 | 
+**BoundingBoxX1** | **int64** | Bounding box X1 | 
+**BoundingBoxX2** | **int64** | Bounding box X2 | 
+**BoundingBoxY1** | **int64** | Bounding box Y1 | 
+**BoundingBoxY2** | **int64** | Bounding box Y2 | 
 **Id** | **string** | Asset face ID | 
-**ImageHeight** | **int32** | Image height | 
-**ImageWidth** | **int32** | Image width | 
+**ImageHeight** | **int64** | Image height | 
+**ImageWidth** | **int64** | Image width | 
 **PersonId** | **NullableString** | Person ID | 
 **SourceType** | **string** | Source type | 
 
@@ -19,7 +19,7 @@ Name | Type | Description | Notes
 
 ### NewSyncAssetFaceV1
 
-`func NewSyncAssetFaceV1(assetId string, boundingBoxX1 int32, boundingBoxX2 int32, boundingBoxY1 int32, boundingBoxY2 int32, id string, imageHeight int32, imageWidth int32, personId NullableString, sourceType string, ) *SyncAssetFaceV1`
+`func NewSyncAssetFaceV1(assetId string, boundingBoxX1 int64, boundingBoxX2 int64, boundingBoxY1 int64, boundingBoxY2 int64, id string, imageHeight int64, imageWidth int64, personId NullableString, sourceType string, ) *SyncAssetFaceV1`
 
 NewSyncAssetFaceV1 instantiates a new SyncAssetFaceV1 object
 This constructor will assign default values to properties that have it defined,
@@ -56,80 +56,80 @@ SetAssetId sets AssetId field to given value.
 
 ### GetBoundingBoxX1
 
-`func (o *SyncAssetFaceV1) GetBoundingBoxX1() int32`
+`func (o *SyncAssetFaceV1) GetBoundingBoxX1() int64`
 
 GetBoundingBoxX1 returns the BoundingBoxX1 field if non-nil, zero value otherwise.
 
 ### GetBoundingBoxX1Ok
 
-`func (o *SyncAssetFaceV1) GetBoundingBoxX1Ok() (*int32, bool)`
+`func (o *SyncAssetFaceV1) GetBoundingBoxX1Ok() (*int64, bool)`
 
 GetBoundingBoxX1Ok returns a tuple with the BoundingBoxX1 field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetBoundingBoxX1
 
-`func (o *SyncAssetFaceV1) SetBoundingBoxX1(v int32)`
+`func (o *SyncAssetFaceV1) SetBoundingBoxX1(v int64)`
 
 SetBoundingBoxX1 sets BoundingBoxX1 field to given value.
 
 
 ### GetBoundingBoxX2
 
-`func (o *SyncAssetFaceV1) GetBoundingBoxX2() int32`
+`func (o *SyncAssetFaceV1) GetBoundingBoxX2() int64`
 
 GetBoundingBoxX2 returns the BoundingBoxX2 field if non-nil, zero value otherwise.
 
 ### GetBoundingBoxX2Ok
 
-`func (o *SyncAssetFaceV1) GetBoundingBoxX2Ok() (*int32, bool)`
+`func (o *SyncAssetFaceV1) GetBoundingBoxX2Ok() (*int64, bool)`
 
 GetBoundingBoxX2Ok returns a tuple with the BoundingBoxX2 field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetBoundingBoxX2
 
-`func (o *SyncAssetFaceV1) SetBoundingBoxX2(v int32)`
+`func (o *SyncAssetFaceV1) SetBoundingBoxX2(v int64)`
 
 SetBoundingBoxX2 sets BoundingBoxX2 field to given value.
 
 
 ### GetBoundingBoxY1
 
-`func (o *SyncAssetFaceV1) GetBoundingBoxY1() int32`
+`func (o *SyncAssetFaceV1) GetBoundingBoxY1() int64`
 
 GetBoundingBoxY1 returns the BoundingBoxY1 field if non-nil, zero value otherwise.
 
 ### GetBoundingBoxY1Ok
 
-`func (o *SyncAssetFaceV1) GetBoundingBoxY1Ok() (*int32, bool)`
+`func (o *SyncAssetFaceV1) GetBoundingBoxY1Ok() (*int64, bool)`
 
 GetBoundingBoxY1Ok returns a tuple with the BoundingBoxY1 field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetBoundingBoxY1
 
-`func (o *SyncAssetFaceV1) SetBoundingBoxY1(v int32)`
+`func (o *SyncAssetFaceV1) SetBoundingBoxY1(v int64)`
 
 SetBoundingBoxY1 sets BoundingBoxY1 field to given value.
 
 
 ### GetBoundingBoxY2
 
-`func (o *SyncAssetFaceV1) GetBoundingBoxY2() int32`
+`func (o *SyncAssetFaceV1) GetBoundingBoxY2() int64`
 
 GetBoundingBoxY2 returns the BoundingBoxY2 field if non-nil, zero value otherwise.
 
 ### GetBoundingBoxY2Ok
 
-`func (o *SyncAssetFaceV1) GetBoundingBoxY2Ok() (*int32, bool)`
+`func (o *SyncAssetFaceV1) GetBoundingBoxY2Ok() (*int64, bool)`
 
 GetBoundingBoxY2Ok returns a tuple with the BoundingBoxY2 field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetBoundingBoxY2
 
-`func (o *SyncAssetFaceV1) SetBoundingBoxY2(v int32)`
+`func (o *SyncAssetFaceV1) SetBoundingBoxY2(v int64)`
 
 SetBoundingBoxY2 sets BoundingBoxY2 field to given value.
 
@@ -156,40 +156,40 @@ SetId sets Id field to given value.
 
 ### GetImageHeight
 
-`func (o *SyncAssetFaceV1) GetImageHeight() int32`
+`func (o *SyncAssetFaceV1) GetImageHeight() int64`
 
 GetImageHeight returns the ImageHeight field if non-nil, zero value otherwise.
 
 ### GetImageHeightOk
 
-`func (o *SyncAssetFaceV1) GetImageHeightOk() (*int32, bool)`
+`func (o *SyncAssetFaceV1) GetImageHeightOk() (*int64, bool)`
 
 GetImageHeightOk returns a tuple with the ImageHeight field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetImageHeight
 
-`func (o *SyncAssetFaceV1) SetImageHeight(v int32)`
+`func (o *SyncAssetFaceV1) SetImageHeight(v int64)`
 
 SetImageHeight sets ImageHeight field to given value.
 
 
 ### GetImageWidth
 
-`func (o *SyncAssetFaceV1) GetImageWidth() int32`
+`func (o *SyncAssetFaceV1) GetImageWidth() int64`
 
 GetImageWidth returns the ImageWidth field if non-nil, zero value otherwise.
 
 ### GetImageWidthOk
 
-`func (o *SyncAssetFaceV1) GetImageWidthOk() (*int32, bool)`
+`func (o *SyncAssetFaceV1) GetImageWidthOk() (*int64, bool)`
 
 GetImageWidthOk returns a tuple with the ImageWidth field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetImageWidth
 
-`func (o *SyncAssetFaceV1) SetImageWidth(v int32)`
+`func (o *SyncAssetFaceV1) SetImageWidth(v int64)`
 
 SetImageWidth sets ImageWidth field to given value.
 

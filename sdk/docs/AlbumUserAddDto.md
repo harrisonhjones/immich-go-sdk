@@ -4,7 +4,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**Role** | Pointer to [**AlbumUserRole**](AlbumUserRole.md) |  | [optional] 
+**Role** | Pointer to [**AlbumUserRole**](AlbumUserRole.md) | Album user role | [optional] [default to ALBUMUSERROLE_EDITOR]
 **UserId** | **string** | User ID | 
 
 ## Methods

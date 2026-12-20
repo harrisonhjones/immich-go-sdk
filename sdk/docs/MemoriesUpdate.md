@@ -4,8 +4,9 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**Duration** | Pointer to **int32** | Memory duration in seconds | [optional] 
+**Duration** | Pointer to **int64** | Memory duration in seconds | [optional] 
 **Enabled** | Pointer to **bool** | Whether memories are enabled | [optional] 
+**SidebarWeb** | Pointer to **bool** | Whether memories appear in web sidebar | [optional] 
 
 ## Methods
 
@@ -28,20 +29,20 @@ but it doesn't guarantee that properties required by API are set
 
 ### GetDuration
 
-`func (o *MemoriesUpdate) GetDuration() int32`
+`func (o *MemoriesUpdate) GetDuration() int64`
 
 GetDuration returns the Duration field if non-nil, zero value otherwise.
 
 ### GetDurationOk
 
-`func (o *MemoriesUpdate) GetDurationOk() (*int32, bool)`
+`func (o *MemoriesUpdate) GetDurationOk() (*int64, bool)`
 
 GetDurationOk returns a tuple with the Duration field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetDuration
 
-`func (o *MemoriesUpdate) SetDuration(v int32)`
+`func (o *MemoriesUpdate) SetDuration(v int64)`
 
 SetDuration sets Duration field to given value.
 
@@ -75,6 +76,31 @@ SetEnabled sets Enabled field to given value.
 `func (o *MemoriesUpdate) HasEnabled() bool`
 
 HasEnabled returns a boolean if a field has been set.
+
+### GetSidebarWeb
+
+`func (o *MemoriesUpdate) GetSidebarWeb() bool`
+
+GetSidebarWeb returns the SidebarWeb field if non-nil, zero value otherwise.
+
+### GetSidebarWebOk
+
+`func (o *MemoriesUpdate) GetSidebarWebOk() (*bool, bool)`
+
+GetSidebarWebOk returns a tuple with the SidebarWeb field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetSidebarWeb
+
+`func (o *MemoriesUpdate) SetSidebarWeb(v bool)`
+
+SetSidebarWeb sets SidebarWeb field to given value.
+
+### HasSidebarWeb
+
+`func (o *MemoriesUpdate) HasSidebarWeb() bool`
+
+HasSidebarWeb returns a boolean if a field has been set.
 
 
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)

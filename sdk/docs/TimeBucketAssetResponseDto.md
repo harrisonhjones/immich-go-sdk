@@ -13,13 +13,13 @@ Name | Type | Description | Notes
 **IsFavorite** | **[]bool** | Array indicating whether each asset is favorited | 
 **IsImage** | **[]bool** | Array indicating whether each asset is an image (false for videos) | 
 **IsTrashed** | **[]bool** | Array indicating whether each asset is in the trash | 
-**Latitude** | Pointer to **[]float32** | Array of latitude coordinates extracted from EXIF GPS data | [optional] 
+**Latitude** | Pointer to **[]float64** | Array of latitude coordinates extracted from EXIF GPS data | [optional] 
 **LivePhotoVideoId** | **[]string** | Array of live photo video asset IDs (null for non-live photos) | 
-**LocalOffsetHours** | **[]float32** | Array of UTC offset hours at the time each photo was taken. Positive values are east of UTC, negative values are west of UTC. Values may be fractional (e.g., 5.5 for +05:30, -9.75 for -09:45). Applying this offset to &#39;fileCreatedAt&#39; will give you the time the photo was taken from the photographer&#39;s perspective. | 
-**Longitude** | Pointer to **[]float32** | Array of longitude coordinates extracted from EXIF GPS data | [optional] 
+**LocalOffsetHours** | **[]float64** | Array of UTC offset hours at the time each photo was taken. Positive values are east of UTC, negative values are west of UTC. Values may be fractional (e.g., 5.5 for +05:30, -9.75 for -09:45). Applying this offset to &#39;fileCreatedAt&#39; will give you the time the photo was taken from the photographer&#39;s perspective. | 
+**Longitude** | Pointer to **[]float64** | Array of longitude coordinates extracted from EXIF GPS data | [optional] 
 **OwnerId** | **[]string** | Array of owner IDs for each asset | 
 **ProjectionType** | **[]string** | Array of projection types for 360° content (e.g., \&quot;EQUIRECTANGULAR\&quot;, \&quot;CUBEFACE\&quot;, \&quot;CYLINDRICAL\&quot;) | 
-**Ratio** | **[]float32** | Array of aspect ratios (width/height) for each asset | 
+**Ratio** | **[]float64** | Array of aspect ratios (width/height) for each asset | 
 **Stack** | Pointer to **[][]string** | Array of stack information as [stackId, assetCount] tuples (null for non-stacked assets) | [optional] 
 **Thumbhash** | **[]string** | Array of BlurHash strings for generating asset previews (base64 encoded) | 
 **Visibility** | [**[]AssetVisibility**](AssetVisibility.md) | Array of visibility statuses for each asset (e.g., ARCHIVE, TIMELINE, HIDDEN, LOCKED) | 
@@ -28,7 +28,7 @@ Name | Type | Description | Notes
 
 ### NewTimeBucketAssetResponseDto
 
-`func NewTimeBucketAssetResponseDto(createdAt []string, duration []*int32, fileCreatedAt []string, id []string, isFavorite []bool, isImage []bool, isTrashed []bool, livePhotoVideoId []*string, localOffsetHours []float32, ownerId []string, projectionType []*string, ratio []float32, thumbhash []*string, visibility []AssetVisibility, ) *TimeBucketAssetResponseDto`
+`func NewTimeBucketAssetResponseDto(createdAt []string, duration []*int32, fileCreatedAt []string, id []string, isFavorite []bool, isImage []bool, isTrashed []bool, livePhotoVideoId []*string, localOffsetHours []float64, ownerId []string, projectionType []*string, ratio []float64, thumbhash []*string, visibility []AssetVisibility, ) *TimeBucketAssetResponseDto`
 
 NewTimeBucketAssetResponseDto instantiates a new TimeBucketAssetResponseDto object
 This constructor will assign default values to properties that have it defined,
@@ -235,20 +235,20 @@ SetIsTrashed sets IsTrashed field to given value.
 
 ### GetLatitude
 
-`func (o *TimeBucketAssetResponseDto) GetLatitude() []*float32`
+`func (o *TimeBucketAssetResponseDto) GetLatitude() []*float64`
 
 GetLatitude returns the Latitude field if non-nil, zero value otherwise.
 
 ### GetLatitudeOk
 
-`func (o *TimeBucketAssetResponseDto) GetLatitudeOk() (*[]*float32, bool)`
+`func (o *TimeBucketAssetResponseDto) GetLatitudeOk() (*[]*float64, bool)`
 
 GetLatitudeOk returns a tuple with the Latitude field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetLatitude
 
-`func (o *TimeBucketAssetResponseDto) SetLatitude(v []*float32)`
+`func (o *TimeBucketAssetResponseDto) SetLatitude(v []*float64)`
 
 SetLatitude sets Latitude field to given value.
 
@@ -280,40 +280,40 @@ SetLivePhotoVideoId sets LivePhotoVideoId field to given value.
 
 ### GetLocalOffsetHours
 
-`func (o *TimeBucketAssetResponseDto) GetLocalOffsetHours() []float32`
+`func (o *TimeBucketAssetResponseDto) GetLocalOffsetHours() []float64`
 
 GetLocalOffsetHours returns the LocalOffsetHours field if non-nil, zero value otherwise.
 
 ### GetLocalOffsetHoursOk
 
-`func (o *TimeBucketAssetResponseDto) GetLocalOffsetHoursOk() (*[]float32, bool)`
+`func (o *TimeBucketAssetResponseDto) GetLocalOffsetHoursOk() (*[]float64, bool)`
 
 GetLocalOffsetHoursOk returns a tuple with the LocalOffsetHours field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetLocalOffsetHours
 
-`func (o *TimeBucketAssetResponseDto) SetLocalOffsetHours(v []float32)`
+`func (o *TimeBucketAssetResponseDto) SetLocalOffsetHours(v []float64)`
 
 SetLocalOffsetHours sets LocalOffsetHours field to given value.
 
 
 ### GetLongitude
 
-`func (o *TimeBucketAssetResponseDto) GetLongitude() []*float32`
+`func (o *TimeBucketAssetResponseDto) GetLongitude() []*float64`
 
 GetLongitude returns the Longitude field if non-nil, zero value otherwise.
 
 ### GetLongitudeOk
 
-`func (o *TimeBucketAssetResponseDto) GetLongitudeOk() (*[]*float32, bool)`
+`func (o *TimeBucketAssetResponseDto) GetLongitudeOk() (*[]*float64, bool)`
 
 GetLongitudeOk returns a tuple with the Longitude field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetLongitude
 
-`func (o *TimeBucketAssetResponseDto) SetLongitude(v []*float32)`
+`func (o *TimeBucketAssetResponseDto) SetLongitude(v []*float64)`
 
 SetLongitude sets Longitude field to given value.
 
@@ -365,20 +365,20 @@ SetProjectionType sets ProjectionType field to given value.
 
 ### GetRatio
 
-`func (o *TimeBucketAssetResponseDto) GetRatio() []float32`
+`func (o *TimeBucketAssetResponseDto) GetRatio() []float64`
 
 GetRatio returns the Ratio field if non-nil, zero value otherwise.
 
 ### GetRatioOk
 
-`func (o *TimeBucketAssetResponseDto) GetRatioOk() (*[]float32, bool)`
+`func (o *TimeBucketAssetResponseDto) GetRatioOk() (*[]float64, bool)`
 
 GetRatioOk returns a tuple with the Ratio field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetRatio
 
-`func (o *TimeBucketAssetResponseDto) SetRatio(v []float32)`
+`func (o *TimeBucketAssetResponseDto) SetRatio(v []float64)`
 
 SetRatio sets Ratio field to given value.
 

@@ -5,12 +5,12 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **DateTimeOriginal** | Pointer to **string** | Original date and time | [optional] 
-**Description** | Pointer to **string** | Asset description | [optional] 
+**Description** | Pointer to **NullableString** | Asset description | [optional] 
 **IsFavorite** | Pointer to **bool** | Mark as favorite | [optional] 
-**Latitude** | Pointer to **float32** | Latitude coordinate | [optional] 
+**Latitude** | Pointer to **float64** | Latitude coordinate | [optional] 
 **LivePhotoVideoId** | Pointer to **NullableString** | Live photo video ID | [optional] 
-**Longitude** | Pointer to **float32** | Longitude coordinate | [optional] 
-**Rating** | Pointer to **NullableInt32** | Rating in range [1-5], or null for unrated | [optional] 
+**Longitude** | Pointer to **float64** | Longitude coordinate | [optional] 
+**Rating** | Pointer to **NullableInt32** | Rating in range [1-5] (starred), -1 (rejected), or null (unrated) | [optional] 
 **Visibility** | Pointer to [**AssetVisibility**](AssetVisibility.md) |  | [optional] 
 
 ## Methods
@@ -82,6 +82,16 @@ SetDescription sets Description field to given value.
 
 HasDescription returns a boolean if a field has been set.
 
+### SetDescriptionNil
+
+`func (o *UpdateAssetDto) SetDescriptionNil(b bool)`
+
+ SetDescriptionNil sets the value for Description to be an explicit nil
+
+### UnsetDescription
+`func (o *UpdateAssetDto) UnsetDescription()`
+
+UnsetDescription ensures that no value is present for Description, not even an explicit nil
 ### GetIsFavorite
 
 `func (o *UpdateAssetDto) GetIsFavorite() bool`
@@ -109,20 +119,20 @@ HasIsFavorite returns a boolean if a field has been set.
 
 ### GetLatitude
 
-`func (o *UpdateAssetDto) GetLatitude() float32`
+`func (o *UpdateAssetDto) GetLatitude() float64`
 
 GetLatitude returns the Latitude field if non-nil, zero value otherwise.
 
 ### GetLatitudeOk
 
-`func (o *UpdateAssetDto) GetLatitudeOk() (*float32, bool)`
+`func (o *UpdateAssetDto) GetLatitudeOk() (*float64, bool)`
 
 GetLatitudeOk returns a tuple with the Latitude field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetLatitude
 
-`func (o *UpdateAssetDto) SetLatitude(v float32)`
+`func (o *UpdateAssetDto) SetLatitude(v float64)`
 
 SetLatitude sets Latitude field to given value.
 
@@ -169,20 +179,20 @@ HasLivePhotoVideoId returns a boolean if a field has been set.
 UnsetLivePhotoVideoId ensures that no value is present for LivePhotoVideoId, not even an explicit nil
 ### GetLongitude
 
-`func (o *UpdateAssetDto) GetLongitude() float32`
+`func (o *UpdateAssetDto) GetLongitude() float64`
 
 GetLongitude returns the Longitude field if non-nil, zero value otherwise.
 
 ### GetLongitudeOk
 
-`func (o *UpdateAssetDto) GetLongitudeOk() (*float32, bool)`
+`func (o *UpdateAssetDto) GetLongitudeOk() (*float64, bool)`
 
 GetLongitudeOk returns a tuple with the Longitude field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetLongitude
 
-`func (o *UpdateAssetDto) SetLongitude(v float32)`
+`func (o *UpdateAssetDto) SetLongitude(v float64)`
 
 SetLongitude sets Longitude field to given value.
 

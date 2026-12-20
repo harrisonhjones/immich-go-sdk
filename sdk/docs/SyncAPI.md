@@ -157,7 +157,7 @@ import (
 )
 
 func main() {
-	syncStreamDto := *openapiclient.NewSyncStreamDto([]openapiclient.SyncRequestType{openapiclient.SyncRequestType("AlbumsV1")}) // SyncStreamDto | 
+	syncStreamDto := *openapiclient.NewSyncStreamDto([]openapiclient.SyncRequestType{openapiclient.SyncRequestType("AlbumsV2")}) // SyncStreamDto | 
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)

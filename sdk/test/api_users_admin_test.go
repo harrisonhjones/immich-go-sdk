@@ -62,6 +62,20 @@ func Test_immich_UsersAdminAPIService(t *testing.T) {
 
 	})
 
+	t.Run("Test UsersAdminAPIService GetUserCalendarHeatmapAdmin", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		var id string
+
+		resp, httpRes, err := apiClient.UsersAdminAPI.GetUserCalendarHeatmapAdmin(context.Background(), id).Execute()
+
+		require.Nil(t, err)
+		require.NotNil(t, resp)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
 	t.Run("Test UsersAdminAPIService GetUserPreferencesAdmin", func(t *testing.T) {
 
 		t.Skip("skip test")  // remove to run test

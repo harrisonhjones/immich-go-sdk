@@ -11,7 +11,7 @@ Method | HTTP request | Description
 
 ## GetTimeBucket
 
-> TimeBucketAssetResponseDto GetTimeBucket(ctx).TimeBucket(timeBucket).AlbumId(albumId).Bbox(bbox).IsFavorite(isFavorite).IsTrashed(isTrashed).Key(key).Order(order).OrderBy(orderBy).PersonId(personId).Slug(slug).TagId(tagId).UserId(userId).Visibility(visibility).WithCoordinates(withCoordinates).WithPartners(withPartners).WithStacked(withStacked).Execute()
+> TimeBucketAssetResponseDto GetTimeBucket(ctx).TimeBucket(timeBucket).AlbumId(albumId).Bbox(bbox).HasCoordinates(hasCoordinates).IsFavorite(isFavorite).IsTrashed(isTrashed).Key(key).Order(order).OrderBy(orderBy).PersonId(personId).Slug(slug).TagId(tagId).UserId(userId).Visibility(visibility).WithCoordinates(withCoordinates).WithPartners(withPartners).WithStacked(withStacked).Execute()
 
 Get time bucket
 
@@ -30,9 +30,10 @@ import (
 )
 
 func main() {
-	timeBucket := "2024-01-01" // string | Time bucket identifier in YYYY-MM-DD format
+	timeBucket := "2024-01-01T00:00:00.000Z" // string | Time bucket identifier in YYYY-MM-DDT00:00:00.000Z format
 	albumId := "38400000-8cf0-11bd-b23e-10b96e4ef00d" // string | Filter assets belonging to a specific album (optional)
 	bbox := "11.075683,49.416711,11.117589,49.454875" // string | Bounding box coordinates as west,south,east,north (WGS84) (optional)
+	hasCoordinates := true // bool | Filter by GPS coordinates (true for assets with coordinates only, false for assets without) (optional)
 	isFavorite := true // bool | Filter by favorite status (true for favorites only, false for non-favorites only) (optional)
 	isTrashed := true // bool | Filter by trash status (true for trashed assets only, false for non-trashed only) (optional)
 	key := "key_example" // string |  (optional)
@@ -49,7 +50,7 @@ func main() {
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.TimelineAPI.GetTimeBucket(context.Background()).TimeBucket(timeBucket).AlbumId(albumId).Bbox(bbox).IsFavorite(isFavorite).IsTrashed(isTrashed).Key(key).Order(order).OrderBy(orderBy).PersonId(personId).Slug(slug).TagId(tagId).UserId(userId).Visibility(visibility).WithCoordinates(withCoordinates).WithPartners(withPartners).WithStacked(withStacked).Execute()
+	resp, r, err := apiClient.TimelineAPI.GetTimeBucket(context.Background()).TimeBucket(timeBucket).AlbumId(albumId).Bbox(bbox).HasCoordinates(hasCoordinates).IsFavorite(isFavorite).IsTrashed(isTrashed).Key(key).Order(order).OrderBy(orderBy).PersonId(personId).Slug(slug).TagId(tagId).UserId(userId).Visibility(visibility).WithCoordinates(withCoordinates).WithPartners(withPartners).WithStacked(withStacked).Execute()
 	if err != nil {
 		fmt.Fprintf(os.Stderr, "Error when calling `TimelineAPI.GetTimeBucket``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -70,9 +71,10 @@ Other parameters are passed through a pointer to a apiGetTimeBucketRequest struc
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **timeBucket** | **string** | Time bucket identifier in YYYY-MM-DD format | 
+ **timeBucket** | **string** | Time bucket identifier in YYYY-MM-DDT00:00:00.000Z format | 
  **albumId** | **string** | Filter assets belonging to a specific album | 
  **bbox** | **string** | Bounding box coordinates as west,south,east,north (WGS84) | 
+ **hasCoordinates** | **bool** | Filter by GPS coordinates (true for assets with coordinates only, false for assets without) | 
  **isFavorite** | **bool** | Filter by favorite status (true for favorites only, false for non-favorites only) | 
  **isTrashed** | **bool** | Filter by trash status (true for trashed assets only, false for non-trashed only) | 
  **key** | **string** |  | 
@@ -107,7 +109,7 @@ Name | Type | Description  | Notes
 
 ## GetTimeBuckets
 
-> []TimeBucketsResponseDto GetTimeBuckets(ctx).AlbumId(albumId).Bbox(bbox).IsFavorite(isFavorite).IsTrashed(isTrashed).Key(key).Order(order).OrderBy(orderBy).PersonId(personId).Slug(slug).TagId(tagId).UserId(userId).Visibility(visibility).WithCoordinates(withCoordinates).WithPartners(withPartners).WithStacked(withStacked).Execute()
+> []TimeBucketsResponseDto GetTimeBuckets(ctx).AlbumId(albumId).Bbox(bbox).HasCoordinates(hasCoordinates).IsFavorite(isFavorite).IsTrashed(isTrashed).Key(key).Order(order).OrderBy(orderBy).PersonId(personId).Slug(slug).TagId(tagId).UserId(userId).Visibility(visibility).WithCoordinates(withCoordinates).WithPartners(withPartners).WithStacked(withStacked).Execute()
 
 Get time buckets
 
@@ -128,6 +130,7 @@ import (
 func main() {
 	albumId := "38400000-8cf0-11bd-b23e-10b96e4ef00d" // string | Filter assets belonging to a specific album (optional)
 	bbox := "11.075683,49.416711,11.117589,49.454875" // string | Bounding box coordinates as west,south,east,north (WGS84) (optional)
+	hasCoordinates := true // bool | Filter by GPS coordinates (true for assets with coordinates only, false for assets without) (optional)
 	isFavorite := true // bool | Filter by favorite status (true for favorites only, false for non-favorites only) (optional)
 	isTrashed := true // bool | Filter by trash status (true for trashed assets only, false for non-trashed only) (optional)
 	key := "key_example" // string |  (optional)
@@ -144,7 +147,7 @@ func main() {
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.TimelineAPI.GetTimeBuckets(context.Background()).AlbumId(albumId).Bbox(bbox).IsFavorite(isFavorite).IsTrashed(isTrashed).Key(key).Order(order).OrderBy(orderBy).PersonId(personId).Slug(slug).TagId(tagId).UserId(userId).Visibility(visibility).WithCoordinates(withCoordinates).WithPartners(withPartners).WithStacked(withStacked).Execute()
+	resp, r, err := apiClient.TimelineAPI.GetTimeBuckets(context.Background()).AlbumId(albumId).Bbox(bbox).HasCoordinates(hasCoordinates).IsFavorite(isFavorite).IsTrashed(isTrashed).Key(key).Order(order).OrderBy(orderBy).PersonId(personId).Slug(slug).TagId(tagId).UserId(userId).Visibility(visibility).WithCoordinates(withCoordinates).WithPartners(withPartners).WithStacked(withStacked).Execute()
 	if err != nil {
 		fmt.Fprintf(os.Stderr, "Error when calling `TimelineAPI.GetTimeBuckets``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -167,6 +170,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **albumId** | **string** | Filter assets belonging to a specific album | 
  **bbox** | **string** | Bounding box coordinates as west,south,east,north (WGS84) | 
+ **hasCoordinates** | **bool** | Filter by GPS coordinates (true for assets with coordinates only, false for assets without) | 
  **isFavorite** | **bool** | Filter by favorite status (true for favorites only, false for non-favorites only) | 
  **isTrashed** | **bool** | Filter by trash status (true for trashed assets only, false for non-trashed only) | 
  **key** | **string** |  | 

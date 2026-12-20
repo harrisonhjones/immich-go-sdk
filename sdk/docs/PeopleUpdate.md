@@ -5,7 +5,9 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **Enabled** | Pointer to **bool** | Whether people are enabled | [optional] 
+**MinimumFaces** | Pointer to **int64** | People face threshold | [optional] 
 **SidebarWeb** | Pointer to **bool** | Whether people appear in web sidebar | [optional] 
+**UpdateStrategy** | Pointer to [**PersonUpdateStrategy**](PersonUpdateStrategy.md) |  | [optional] 
 
 ## Methods
 
@@ -51,6 +53,31 @@ SetEnabled sets Enabled field to given value.
 
 HasEnabled returns a boolean if a field has been set.
 
+### GetMinimumFaces
+
+`func (o *PeopleUpdate) GetMinimumFaces() int64`
+
+GetMinimumFaces returns the MinimumFaces field if non-nil, zero value otherwise.
+
+### GetMinimumFacesOk
+
+`func (o *PeopleUpdate) GetMinimumFacesOk() (*int64, bool)`
+
+GetMinimumFacesOk returns a tuple with the MinimumFaces field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetMinimumFaces
+
+`func (o *PeopleUpdate) SetMinimumFaces(v int64)`
+
+SetMinimumFaces sets MinimumFaces field to given value.
+
+### HasMinimumFaces
+
+`func (o *PeopleUpdate) HasMinimumFaces() bool`
+
+HasMinimumFaces returns a boolean if a field has been set.
+
 ### GetSidebarWeb
 
 `func (o *PeopleUpdate) GetSidebarWeb() bool`
@@ -75,6 +102,31 @@ SetSidebarWeb sets SidebarWeb field to given value.
 `func (o *PeopleUpdate) HasSidebarWeb() bool`
 
 HasSidebarWeb returns a boolean if a field has been set.
+
+### GetUpdateStrategy
+
+`func (o *PeopleUpdate) GetUpdateStrategy() PersonUpdateStrategy`
+
+GetUpdateStrategy returns the UpdateStrategy field if non-nil, zero value otherwise.
+
+### GetUpdateStrategyOk
+
+`func (o *PeopleUpdate) GetUpdateStrategyOk() (*PersonUpdateStrategy, bool)`
+
+GetUpdateStrategyOk returns a tuple with the UpdateStrategy field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetUpdateStrategy
+
+`func (o *PeopleUpdate) SetUpdateStrategy(v PersonUpdateStrategy)`
+
+SetUpdateStrategy sets UpdateStrategy field to given value.
+
+### HasUpdateStrategy
+
+`func (o *PeopleUpdate) HasUpdateStrategy() bool`
+
+HasUpdateStrategy returns a boolean if a field has been set.
 
 
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)

@@ -12,7 +12,7 @@ Name | Type | Description | Notes
 
 ### NewWorkflowShareStepDto
 
-`func NewWorkflowShareStepDto(config map[string]interface{}, method string, ) *WorkflowShareStepDto`
+`func NewWorkflowShareStepDto(config map[string]*interface{}, method string, ) *WorkflowShareStepDto`
 
 NewWorkflowShareStepDto instantiates a new WorkflowShareStepDto object
 This constructor will assign default values to properties that have it defined,
@@ -29,20 +29,20 @@ but it doesn't guarantee that properties required by API are set
 
 ### GetConfig
 
-`func (o *WorkflowShareStepDto) GetConfig() map[string]interface{}`
+`func (o *WorkflowShareStepDto) GetConfig() map[string]*interface{}`
 
 GetConfig returns the Config field if non-nil, zero value otherwise.
 
 ### GetConfigOk
 
-`func (o *WorkflowShareStepDto) GetConfigOk() (*map[string]interface{}, bool)`
+`func (o *WorkflowShareStepDto) GetConfigOk() (*map[string]*interface{}, bool)`
 
 GetConfigOk returns a tuple with the Config field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetConfig
 
-`func (o *WorkflowShareStepDto) SetConfig(v map[string]interface{})`
+`func (o *WorkflowShareStepDto) SetConfig(v map[string]*interface{})`
 
 SetConfig sets Config field to given value.
 

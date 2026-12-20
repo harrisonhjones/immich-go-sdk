@@ -14,14 +14,14 @@ Name | Type | Description | Notes
 **OwnerId** | **string** | Owner ID | 
 **SeenAt** | **NullableTime** | Seen at | 
 **ShowAt** | **NullableTime** | Show at | 
-**Type** | [**MemoryType**](MemoryType.md) |  | 
+**Type** | [**MemoryTypeV1**](MemoryTypeV1.md) |  | 
 **UpdatedAt** | **time.Time** | Updated at | 
 
 ## Methods
 
 ### NewSyncMemoryV1
 
-`func NewSyncMemoryV1(createdAt time.Time, data map[string]interface{}, deletedAt NullableTime, hideAt NullableTime, id string, isSaved bool, memoryAt time.Time, ownerId string, seenAt NullableTime, showAt NullableTime, type_ MemoryType, updatedAt time.Time, ) *SyncMemoryV1`
+`func NewSyncMemoryV1(createdAt time.Time, data map[string]*interface{}, deletedAt NullableTime, hideAt NullableTime, id string, isSaved bool, memoryAt time.Time, ownerId string, seenAt NullableTime, showAt NullableTime, type_ MemoryTypeV1, updatedAt time.Time, ) *SyncMemoryV1`
 
 NewSyncMemoryV1 instantiates a new SyncMemoryV1 object
 This constructor will assign default values to properties that have it defined,
@@ -58,20 +58,20 @@ SetCreatedAt sets CreatedAt field to given value.
 
 ### GetData
 
-`func (o *SyncMemoryV1) GetData() map[string]interface{}`
+`func (o *SyncMemoryV1) GetData() map[string]*interface{}`
 
 GetData returns the Data field if non-nil, zero value otherwise.
 
 ### GetDataOk
 
-`func (o *SyncMemoryV1) GetDataOk() (*map[string]interface{}, bool)`
+`func (o *SyncMemoryV1) GetDataOk() (*map[string]*interface{}, bool)`
 
 GetDataOk returns a tuple with the Data field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetData
 
-`func (o *SyncMemoryV1) SetData(v map[string]interface{})`
+`func (o *SyncMemoryV1) SetData(v map[string]*interface{})`
 
 SetData sets Data field to given value.
 
@@ -278,20 +278,20 @@ SetShowAt sets ShowAt field to given value.
 UnsetShowAt ensures that no value is present for ShowAt, not even an explicit nil
 ### GetType
 
-`func (o *SyncMemoryV1) GetType() MemoryType`
+`func (o *SyncMemoryV1) GetType() MemoryTypeV1`
 
 GetType returns the Type field if non-nil, zero value otherwise.
 
 ### GetTypeOk
 
-`func (o *SyncMemoryV1) GetTypeOk() (*MemoryType, bool)`
+`func (o *SyncMemoryV1) GetTypeOk() (*MemoryTypeV1, bool)`
 
 GetTypeOk returns a tuple with the Type field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetType
 
-`func (o *SyncMemoryV1) SetType(v MemoryType)`
+`func (o *SyncMemoryV1) SetType(v MemoryTypeV1)`
 
 SetType sets Type field to given value.
 

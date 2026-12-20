@@ -112,13 +112,37 @@ func Test_immich_PeopleAPIService(t *testing.T) {
 
 	})
 
-	t.Run("Test PeopleAPIService MergePerson", func(t *testing.T) {
+	t.Run("Test PeopleAPIService GetUsersForPeople", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		resp, httpRes, err := apiClient.PeopleAPI.GetUsersForPeople(context.Background()).Execute()
+
+		require.Nil(t, err)
+		require.NotNil(t, resp)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
+	t.Run("Test PeopleAPIService MergePeople", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		resp, httpRes, err := apiClient.PeopleAPI.MergePeople(context.Background()).Execute()
+
+		require.Nil(t, err)
+		require.NotNil(t, resp)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
+	t.Run("Test PeopleAPIService MergePersonLegacy", func(t *testing.T) {
 
 		t.Skip("skip test")  // remove to run test
 
 		var id string
 
-		resp, httpRes, err := apiClient.PeopleAPI.MergePerson(context.Background(), id).Execute()
+		resp, httpRes, err := apiClient.PeopleAPI.MergePersonLegacy(context.Background(), id).Execute()
 
 		require.Nil(t, err)
 		require.NotNil(t, resp)
@@ -136,6 +160,17 @@ func Test_immich_PeopleAPIService(t *testing.T) {
 
 		require.Nil(t, err)
 		require.NotNil(t, resp)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
+	t.Run("Test PeopleAPIService RemoveUsersFromPeople", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		httpRes, err := apiClient.PeopleAPI.RemoveUsersFromPeople(context.Background()).Execute()
+
+		require.Nil(t, err)
 		assert.Equal(t, 200, httpRes.StatusCode)
 
 	})
@@ -162,6 +197,17 @@ func Test_immich_PeopleAPIService(t *testing.T) {
 
 		require.Nil(t, err)
 		require.NotNil(t, resp)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
+	t.Run("Test PeopleAPIService UpsertPeopleUsers", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		httpRes, err := apiClient.PeopleAPI.UpsertPeopleUsers(context.Background()).Execute()
+
+		require.Nil(t, err)
 		assert.Equal(t, 200, httpRes.StatusCode)
 
 	})

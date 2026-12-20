@@ -32,7 +32,7 @@ import (
 )
 
 func main() {
-	assetFaceCreateDto := *openapiclient.NewAssetFaceCreateDto("AssetId_example", int32(123), int32(123), int32(123), "PersonId_example", int32(123), int32(123), int32(123)) // AssetFaceCreateDto | 
+	assetFaceCreateDto := *openapiclient.NewAssetFaceCreateDto("AssetId_example", int64(123), int64(123), int64(123), "PersonId_example", int64(123), int64(123), int64(123)) // AssetFaceCreateDto | 
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)

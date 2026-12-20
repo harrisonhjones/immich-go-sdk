@@ -33,20 +33,20 @@ but it doesn't guarantee that properties required by API are set
 
 ### GetData
 
-`func (o *NotificationCreateDto) GetData() map[string]interface{}`
+`func (o *NotificationCreateDto) GetData() map[string]*interface{}`
 
 GetData returns the Data field if non-nil, zero value otherwise.
 
 ### GetDataOk
 
-`func (o *NotificationCreateDto) GetDataOk() (*map[string]interface{}, bool)`
+`func (o *NotificationCreateDto) GetDataOk() (*map[string]*interface{}, bool)`
 
 GetDataOk returns a tuple with the Data field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetData
 
-`func (o *NotificationCreateDto) SetData(v map[string]interface{})`
+`func (o *NotificationCreateDto) SetData(v map[string]*interface{})`
 
 SetData sets Data field to given value.
 
