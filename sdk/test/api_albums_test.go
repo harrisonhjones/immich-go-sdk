@@ -87,6 +87,20 @@ func Test_immich_AlbumsAPIService(t *testing.T) {
 
 	})
 
+	t.Run("Test AlbumsAPIService GetAlbumContributions", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		var id string
+
+		resp, httpRes, err := apiClient.AlbumsAPI.GetAlbumContributions(context.Background(), id).Execute()
+
+		require.Nil(t, err)
+		require.NotNil(t, resp)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
 	t.Run("Test AlbumsAPIService GetAlbumInfo", func(t *testing.T) {
 
 		t.Skip("skip test")  // remove to run test

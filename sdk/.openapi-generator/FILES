@@ -102,6 +102,7 @@ docs/AdminConfigTrashDto.md
 docs/AdminConfigUploadDto.md
 docs/AdminConfigUserDto.md
 docs/AdminOnboardingUpdateDto.md
+docs/AlbumContributionResponseDto.md
 docs/AlbumResponseDto.md
 docs/AlbumStatisticsResponseDto.md
 docs/AlbumUserAddDto.md
@@ -618,6 +619,7 @@ model_admin_config_trash_dto.go
 model_admin_config_upload_dto.go
 model_admin_config_user_dto.go
 model_admin_onboarding_update_dto.go
+model_album_contribution_response_dto.go
 model_album_response_dto.go
 model_album_statistics_response_dto.go
 model_album_user_add_dto.go

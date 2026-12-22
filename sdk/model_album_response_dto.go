@@ -29,6 +29,7 @@ type AlbumResponseDto struct {
 	AlbumUsers []AlbumUserResponseDto `json:"albumUsers"`
 	// Number of assets
 	AssetCount int64 `json:"assetCount"`
+	// Only returned when retrieving a single album. Use the album contributions endpoint instead.
 	ContributorCounts []ContributorCountResponseDto `json:"contributorCounts,omitempty"`
 	// Creation date
 	CreatedAt time.Time `json:"createdAt"`

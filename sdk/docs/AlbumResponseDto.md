@@ -8,7 +8,7 @@ Name | Type | Description | Notes
 **AlbumThumbnailAssetId** | **NullableString** | Thumbnail asset ID | 
 **AlbumUsers** | [**[]AlbumUserResponseDto**](AlbumUserResponseDto.md) | First entry is always the album owner. Second entry is the auth user, if it differs from the owner. The rest are ordered alphabetically. | 
 **AssetCount** | **int64** | Number of assets | 
-**ContributorCounts** | Pointer to [**[]ContributorCountResponseDto**](ContributorCountResponseDto.md) |  | [optional] 
+**ContributorCounts** | Pointer to [**[]ContributorCountResponseDto**](ContributorCountResponseDto.md) | Only returned when retrieving a single album. Use the album contributions endpoint instead. | [optional] 
 **CreatedAt** | **time.Time** | Creation date | 
 **Description** | **NullableString** | Album description | 
 **EndDate** | Pointer to **time.Time** | UTC representation of (local) end date (latest asset) | [optional] 

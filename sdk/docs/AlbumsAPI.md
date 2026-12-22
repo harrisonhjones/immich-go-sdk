@@ -9,6 +9,7 @@ Method | HTTP request | Description
 [**AddUsersToAlbum**](AlbumsAPI.md#AddUsersToAlbum) | **Put** /albums/{id}/users | Share album with users
 [**CreateAlbum**](AlbumsAPI.md#CreateAlbum) | **Post** /albums | Create an album
 [**DeleteAlbum**](AlbumsAPI.md#DeleteAlbum) | **Delete** /albums/{id} | Delete an album
+[**GetAlbumContributions**](AlbumsAPI.md#GetAlbumContributions) | **Get** /albums/{id}/contributions | Retrieve album contributions
 [**GetAlbumInfo**](AlbumsAPI.md#GetAlbumInfo) | **Get** /albums/{id} | Retrieve an album
 [**GetAlbumMapMarkers**](AlbumsAPI.md#GetAlbumMapMarkers) | **Get** /albums/{id}/map-markers | Retrieve album map markers
 [**GetAlbumStatistics**](AlbumsAPI.md#GetAlbumStatistics) | **Get** /albums/statistics | Retrieve album statistics
@@ -358,6 +359,76 @@ Name | Type | Description  | Notes
 
 - **Content-Type**: Not defined
 - **Accept**: Not defined
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to Model list]](../README.md#documentation-for-models)
+[[Back to README]](../README.md)
+
+
+## GetAlbumContributions
+
+> []AlbumContributionResponseDto GetAlbumContributions(ctx, id).Execute()
+
+Retrieve album contributions
+
+
+
+### Example
+
+```go
+package main
+
+import (
+	"context"
+	"fmt"
+	"os"
+	openapiclient "harrisonhjones.com/immich-go-sdk/sdk"
+)
+
+func main() {
+	id := "38400000-8cf0-11bd-b23e-10b96e4ef00d" // string | 
+
+	configuration := openapiclient.NewConfiguration()
+	apiClient := openapiclient.NewAPIClient(configuration)
+	resp, r, err := apiClient.AlbumsAPI.GetAlbumContributions(context.Background(), id).Execute()
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "Error when calling `AlbumsAPI.GetAlbumContributions``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+	}
+	// response from `GetAlbumContributions`: []AlbumContributionResponseDto
+	fmt.Fprintf(os.Stdout, "Response from `AlbumsAPI.GetAlbumContributions`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+**ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
+**id** | **string** |  | 
+
+### Other Parameters
+
+Other parameters are passed through a pointer to a apiGetAlbumContributionsRequest struct via the builder pattern
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+
+
+### Return type
+
+[**[]AlbumContributionResponseDto**](AlbumContributionResponseDto.md)
+
+### Authorization
+
+[cookie](../README.md#cookie), [api_key](../README.md#api_key), [bearer](../README.md#bearer)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
 [[Back to Model list]](../README.md#documentation-for-models)
