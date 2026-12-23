@@ -28,7 +28,7 @@ import (
 	"context"
 	"fmt"
 	"os"
-	openapiclient "harrisonhjones.com/immich-go-sdk/sdk"
+	openapiclient "harrisonhjones.com/immich-go-sdk/v4/sdk"
 )
 
 func main() {
@@ -94,7 +94,7 @@ import (
 	"context"
 	"fmt"
 	"os"
-	openapiclient "harrisonhjones.com/immich-go-sdk/sdk"
+	openapiclient "harrisonhjones.com/immich-go-sdk/v4/sdk"
 )
 
 func main() {
@@ -162,7 +162,7 @@ import (
 	"context"
 	"fmt"
 	"os"
-	openapiclient "harrisonhjones.com/immich-go-sdk/sdk"
+	openapiclient "harrisonhjones.com/immich-go-sdk/v4/sdk"
 )
 
 func main() {
@@ -236,7 +236,7 @@ import (
 	"context"
 	"fmt"
 	"os"
-	openapiclient "harrisonhjones.com/immich-go-sdk/sdk"
+	openapiclient "harrisonhjones.com/immich-go-sdk/v4/sdk"
 )
 
 func main() {

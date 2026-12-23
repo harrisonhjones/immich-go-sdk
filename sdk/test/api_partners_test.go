@@ -14,7 +14,7 @@ import (
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 	"testing"
-	openapiclient "harrisonhjones.com/immich-go-sdk/sdk"
+	openapiclient "harrisonhjones.com/immich-go-sdk/v4/sdk"
 )
 
 func Test_immich_PartnersAPIService(t *testing.T) {

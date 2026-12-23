@@ -58,7 +58,7 @@ type ExifResponseDto struct {
 	Orientation NullableString `json:"orientation,omitempty"`
 	// Projection type
 	ProjectionType NullableString `json:"projectionType,omitempty"`
-	// Rating
+	// Rating in range [1-5] (starred), -1 (rejected), or null (unrated)
 	Rating NullableInt32 `json:"rating,omitempty"`
 	// State/province name
 	State NullableString `json:"state,omitempty"`
