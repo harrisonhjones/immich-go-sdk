@@ -66,7 +66,7 @@ type SyncAssetExifV1 struct {
 	// Projection type
 	ProjectionType NullableString `json:"projectionType"`
 	// Rating
-	Rating NullableInt64 `json:"rating"`
+	Rating NullableInt32 `json:"rating"`
 	// State
 	State NullableString `json:"state"`
 	// Time zone
@@ -80,7 +80,7 @@ type _SyncAssetExifV1 SyncAssetExifV1
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewSyncAssetExifV1(assetId string, city NullableString, country NullableString, dateTimeOriginal NullableTime, description NullableString, exifImageHeight NullableInt64, exifImageWidth NullableInt64, exposureTime NullableString, fNumber NullableFloat64, fileSizeInByte NullableInt64, focalLength NullableFloat64, fps NullableFloat64, iso NullableInt64, latitude NullableFloat64, lensModel NullableString, longitude NullableFloat64, make NullableString, model NullableString, modifyDate NullableTime, orientation NullableString, profileDescription NullableString, projectionType NullableString, rating NullableInt64, state NullableString, timeZone NullableString) *SyncAssetExifV1 {
+func NewSyncAssetExifV1(assetId string, city NullableString, country NullableString, dateTimeOriginal NullableTime, description NullableString, exifImageHeight NullableInt64, exifImageWidth NullableInt64, exposureTime NullableString, fNumber NullableFloat64, fileSizeInByte NullableInt64, focalLength NullableFloat64, fps NullableFloat64, iso NullableInt64, latitude NullableFloat64, lensModel NullableString, longitude NullableFloat64, make NullableString, model NullableString, modifyDate NullableTime, orientation NullableString, profileDescription NullableString, projectionType NullableString, rating NullableInt32, state NullableString, timeZone NullableString) *SyncAssetExifV1 {
 	this := SyncAssetExifV1{}
 	this.AssetId = assetId
 	this.City = city
@@ -689,10 +689,10 @@ func (o *SyncAssetExifV1) SetProjectionType(v string) {
 }
 
 // GetRating returns the Rating field value
-// If the value is explicit nil, the zero value for int64 will be returned
-func (o *SyncAssetExifV1) GetRating() int64 {
+// If the value is explicit nil, the zero value for int32 will be returned
+func (o *SyncAssetExifV1) GetRating() int32 {
 	if o == nil || o.Rating.Get() == nil {
-		var ret int64
+		var ret int32
 		return ret
 	}
 
@@ -702,7 +702,7 @@ func (o *SyncAssetExifV1) GetRating() int64 {
 // GetRatingOk returns a tuple with the Rating field value
 // and a boolean to check if the value has been set.
 // NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *SyncAssetExifV1) GetRatingOk() (*int64, bool) {
+func (o *SyncAssetExifV1) GetRatingOk() (*int32, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -710,7 +710,7 @@ func (o *SyncAssetExifV1) GetRatingOk() (*int64, bool) {
 }
 
 // SetRating sets field value
-func (o *SyncAssetExifV1) SetRating(v int64) {
+func (o *SyncAssetExifV1) SetRating(v int32) {
 	o.Rating.Set(&v)
 }
 

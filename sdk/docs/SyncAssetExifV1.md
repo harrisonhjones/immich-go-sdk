@@ -26,7 +26,7 @@ Name | Type | Description | Notes
 **Orientation** | **NullableString** | Orientation | 
 **ProfileDescription** | **NullableString** | Profile description | 
 **ProjectionType** | **NullableString** | Projection type | 
-**Rating** | **NullableInt64** | Rating | 
+**Rating** | **NullableInt32** | Rating | 
 **State** | **NullableString** | State | 
 **TimeZone** | **NullableString** | Time zone | 
 
@@ -34,7 +34,7 @@ Name | Type | Description | Notes
 
 ### NewSyncAssetExifV1
 
-`func NewSyncAssetExifV1(assetId string, city NullableString, country NullableString, dateTimeOriginal NullableTime, description NullableString, exifImageHeight NullableInt64, exifImageWidth NullableInt64, exposureTime NullableString, fNumber NullableFloat64, fileSizeInByte NullableInt64, focalLength NullableFloat64, fps NullableFloat64, iso NullableInt64, latitude NullableFloat64, lensModel NullableString, longitude NullableFloat64, make NullableString, model NullableString, modifyDate NullableTime, orientation NullableString, profileDescription NullableString, projectionType NullableString, rating NullableInt64, state NullableString, timeZone NullableString, ) *SyncAssetExifV1`
+`func NewSyncAssetExifV1(assetId string, city NullableString, country NullableString, dateTimeOriginal NullableTime, description NullableString, exifImageHeight NullableInt64, exifImageWidth NullableInt64, exposureTime NullableString, fNumber NullableFloat64, fileSizeInByte NullableInt64, focalLength NullableFloat64, fps NullableFloat64, iso NullableInt64, latitude NullableFloat64, lensModel NullableString, longitude NullableFloat64, make NullableString, model NullableString, modifyDate NullableTime, orientation NullableString, profileDescription NullableString, projectionType NullableString, rating NullableInt32, state NullableString, timeZone NullableString, ) *SyncAssetExifV1`
 
 NewSyncAssetExifV1 instantiates a new SyncAssetExifV1 object
 This constructor will assign default values to properties that have it defined,
@@ -701,20 +701,20 @@ SetProjectionType sets ProjectionType field to given value.
 UnsetProjectionType ensures that no value is present for ProjectionType, not even an explicit nil
 ### GetRating
 
-`func (o *SyncAssetExifV1) GetRating() int64`
+`func (o *SyncAssetExifV1) GetRating() int32`
 
 GetRating returns the Rating field if non-nil, zero value otherwise.
 
 ### GetRatingOk
 
-`func (o *SyncAssetExifV1) GetRatingOk() (*int64, bool)`
+`func (o *SyncAssetExifV1) GetRatingOk() (*int32, bool)`
 
 GetRatingOk returns a tuple with the Rating field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetRating
 
-`func (o *SyncAssetExifV1) SetRating(v int64)`
+`func (o *SyncAssetExifV1) SetRating(v int32)`
 
 SetRating sets Rating field to given value.
 

@@ -23,7 +23,7 @@ Name | Type | Description | Notes
 **ModifyDate** | Pointer to **NullableTime** | Modification date/time | [optional] 
 **Orientation** | Pointer to **NullableString** | Image orientation | [optional] 
 **ProjectionType** | Pointer to **NullableString** | Projection type | [optional] 
-**Rating** | Pointer to **NullableInt32** | Rating | [optional] 
+**Rating** | Pointer to **NullableInt32** | Rating in range [1-5] (starred), -1 (rejected), or null (unrated) | [optional] 
 **State** | Pointer to **NullableString** | State/province name | [optional] 
 **TimeZone** | Pointer to **NullableString** | Time zone | [optional] 
 

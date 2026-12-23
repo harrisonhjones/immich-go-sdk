@@ -16258,7 +16258,7 @@ components:
           modifyDate: 2000-01-23T04:56:07.000+00:00
           orientation: orientation
           projectionType: projectionType
-          rating: 1
+          rating: 0
           state: state
           timeZone: timeZone
         fileCreatedAt: 2000-01-23T04:56:07.000+00:00
@@ -17495,7 +17495,7 @@ components:
             modifyDate: 2000-01-23T04:56:07.000+00:00
             orientation: orientation
             projectionType: projectionType
-            rating: 1
+            rating: 0
             state: state
             timeZone: timeZone
           fileCreatedAt: 2000-01-23T04:56:07.000+00:00
@@ -17662,7 +17662,7 @@ components:
             modifyDate: 2000-01-23T04:56:07.000+00:00
             orientation: orientation
             projectionType: projectionType
-            rating: 1
+            rating: 0
             state: state
             timeZone: timeZone
           fileCreatedAt: 2000-01-23T04:56:07.000+00:00
@@ -17934,7 +17934,7 @@ components:
         modifyDate: 2000-01-23T04:56:07.000+00:00
         orientation: orientation
         projectionType: projectionType
-        rating: 1
+        rating: 0
         state: state
         timeZone: timeZone
       properties:
@@ -18052,9 +18052,9 @@ components:
           type: string
           default: null
         rating:
-          description: Rating
+          description: "Rating in range [1-5] (starred), -1 (rejected), or null (unrated)"
           maximum: 5
-          minimum: 1
+          minimum: -1
           nullable: true
           type: integer
           default: null
@@ -18904,7 +18904,7 @@ components:
             modifyDate: 2000-01-23T04:56:07.000+00:00
             orientation: orientation
             projectionType: projectionType
-            rating: 1
+            rating: 0
             state: state
             timeZone: timeZone
           fileCreatedAt: 2000-01-23T04:56:07.000+00:00
@@ -19071,7 +19071,7 @@ components:
             modifyDate: 2000-01-23T04:56:07.000+00:00
             orientation: orientation
             projectionType: projectionType
-            rating: 1
+            rating: 0
             state: state
             timeZone: timeZone
           fileCreatedAt: 2000-01-23T04:56:07.000+00:00
@@ -22947,7 +22947,7 @@ components:
             modifyDate: 2000-01-23T04:56:07.000+00:00
             orientation: orientation
             projectionType: projectionType
-            rating: 1
+            rating: 0
             state: state
             timeZone: timeZone
           fileCreatedAt: 2000-01-23T04:56:07.000+00:00
@@ -23114,7 +23114,7 @@ components:
             modifyDate: 2000-01-23T04:56:07.000+00:00
             orientation: orientation
             projectionType: projectionType
-            rating: 1
+            rating: 0
             state: state
             timeZone: timeZone
           fileCreatedAt: 2000-01-23T04:56:07.000+00:00
@@ -23323,7 +23323,7 @@ components:
             modifyDate: 2000-01-23T04:56:07.000+00:00
             orientation: orientation
             projectionType: projectionType
-            rating: 1
+            rating: 0
             state: state
             timeZone: timeZone
           fileCreatedAt: 2000-01-23T04:56:07.000+00:00
@@ -23505,7 +23505,7 @@ components:
               modifyDate: 2000-01-23T04:56:07.000+00:00
               orientation: orientation
               projectionType: projectionType
-              rating: 1
+              rating: 0
               state: state
               timeZone: timeZone
             fileCreatedAt: 2000-01-23T04:56:07.000+00:00
@@ -23674,7 +23674,7 @@ components:
               modifyDate: 2000-01-23T04:56:07.000+00:00
               orientation: orientation
               projectionType: projectionType
-              rating: 1
+              rating: 0
               state: state
               timeZone: timeZone
             fileCreatedAt: 2000-01-23T04:56:07.000+00:00
@@ -24016,7 +24016,7 @@ components:
               modifyDate: 2000-01-23T04:56:07.000+00:00
               orientation: orientation
               projectionType: projectionType
-              rating: 1
+              rating: 0
               state: state
               timeZone: timeZone
             fileCreatedAt: 2000-01-23T04:56:07.000+00:00
@@ -24183,7 +24183,7 @@ components:
               modifyDate: 2000-01-23T04:56:07.000+00:00
               orientation: orientation
               projectionType: projectionType
-              rating: 1
+              rating: 0
               state: state
               timeZone: timeZone
             fileCreatedAt: 2000-01-23T04:56:07.000+00:00
@@ -25281,7 +25281,7 @@ components:
             modifyDate: 2000-01-23T04:56:07.000+00:00
             orientation: orientation
             projectionType: projectionType
-            rating: 1
+            rating: 0
             state: state
             timeZone: timeZone
           fileCreatedAt: 2000-01-23T04:56:07.000+00:00
@@ -25448,7 +25448,7 @@ components:
             modifyDate: 2000-01-23T04:56:07.000+00:00
             orientation: orientation
             projectionType: projectionType
-            rating: 1
+            rating: 0
             state: state
             timeZone: timeZone
           fileCreatedAt: 2000-01-23T04:56:07.000+00:00
@@ -26312,7 +26312,7 @@ components:
             modifyDate: 2000-01-23T04:56:07.000+00:00
             orientation: orientation
             projectionType: projectionType
-            rating: 1
+            rating: 0
             state: state
             timeZone: timeZone
           fileCreatedAt: 2000-01-23T04:56:07.000+00:00
@@ -26479,7 +26479,7 @@ components:
             modifyDate: 2000-01-23T04:56:07.000+00:00
             orientation: orientation
             projectionType: projectionType
-            rating: 1
+            rating: 0
             state: state
             timeZone: timeZone
           fileCreatedAt: 2000-01-23T04:56:07.000+00:00
@@ -27772,9 +27772,8 @@ components:
           default: null
         rating:
           description: Rating
-          format: int64
-          maximum: 9007199254740991
-          minimum: -9007199254740991
+          maximum: 5
+          minimum: -1
           nullable: true
           type: integer
         state:
