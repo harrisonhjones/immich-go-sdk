@@ -25,10 +25,19 @@ jobs:
 
       - name: Fetch latest Immich release tag
         id: immich
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
           TAG=$(curl -fsSL https://api.github.com/repos/immich-app/immich/releases/latest \
             -H "Accept: application/vnd.github+json" \
+            -H "Authorization: Bearer ${GH_TOKEN}" \
             | jq -r '.tag_name')
+          # Fail loudly rather than regenerate with an empty or bogus version
+          # (an empty tag would produce an invalid module path and tag).
+          if ! echo "${TAG}" | grep -Eq '^v[0-9]+\.[0-9]+\.[0-9]+$'; then
+            echo "Unexpected Immich release tag: '${TAG}'" >&2
+            exit 1
+          fi
           echo "tag=${TAG}" >> "$GITHUB_OUTPUT"
 
           # Go requires the module path to carry the major version suffix for
