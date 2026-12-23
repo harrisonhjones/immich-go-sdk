@@ -1,4 +1,4 @@
-module harrisonhjones.com/immich-go-sdk
+module harrisonhjones.com/immich-go-sdk/v4
 
 go 1.26.1
 

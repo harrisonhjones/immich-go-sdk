@@ -20,6 +20,8 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v4
+        with:
+          fetch-depth: 0 # full history and tags, needed to number revisions
 
       - name: Fetch latest Immich release tag
         id: immich
@@ -28,6 +30,16 @@ jobs:
             -H "Accept: application/vnd.github+json" \
             | jq -r '.tag_name')
           echo "tag=${TAG}" >> "$GITHUB_OUTPUT"
+
+          # Go requires the module path to carry the major version suffix for
+          # v2 and above (v0 and v1 have none). Follow Immich's major version.
+          MAJOR=$(echo "${TAG}" | sed -E 's/^v([0-9]+)\..*/\1/')
+          if [ "${MAJOR}" = "0" ] || [ "${MAJOR}" = "1" ]; then
+            MODULE="harrisonhjones.com/immich-go-sdk"
+          else
+            MODULE="harrisonhjones.com/immich-go-sdk/v${MAJOR}"
+          fi
+          echo "module=${MODULE}" >> "$GITHUB_OUTPUT"
 
       - name: Fetch spec and compute hash
         id: spec
@@ -103,6 +115,8 @@ jobs:
 
       - name: Patch generated SDK
         if: steps.changed.outputs.changed == 'true'
+        env:
+          MODULE: ${{ steps.immich.outputs.module }}
         run: |
           # The Immich spec tags deprecated operations with both their primary tag
           # AND a "deprecated" tag. The generator emits the request types in BOTH
@@ -124,7 +138,7 @@ jobs:
           rm -f sdk/git_push.sh
 
           # Update the import URL with the vanity one
-          find sdk/ -type f -exec sed -i 's/github.com\/GIT_USER_ID\/GIT_REPO_ID/harrisonhjones.com\/immich-go-sdk\/sdk/' {} +
+          find sdk/ -type f -exec sed -i "s#github.com/GIT_USER_ID/GIT_REPO_ID#${MODULE}/sdk#" {} +
 
           # Remove the DeprecatedAPI field from the APIClient struct
           sed -i '/^\s*DeprecatedAPI DeprecatedAPI$/d' sdk/client.go
@@ -140,7 +154,9 @@ jobs:
 
       - name: go mod tidy
         if: steps.changed.outputs.changed == 'true'
-        run: go mod tidy
+        run: |
+          go mod edit -module "${{ steps.immich.outputs.module }}"
+          go mod tidy
 
       - name: go build
         if: steps.changed.outputs.changed == 'true'
@@ -160,7 +176,7 @@ jobs:
           echo "${{ steps.immich.outputs.tag }}" > .immich-version
           echo "${{ steps.spec.outputs.hash }}" > .spec-hash
 
-      - name: Commit and push
+      - name: Commit, tag, and push
         if: steps.changed.outputs.changed == 'true'
         run: |
           git config user.name  "github-actions[bot]"
@@ -168,14 +184,30 @@ jobs:
           git add -A
           if git diff --cached --quiet; then
             echo "Generated SDK is unchanged; nothing to commit."
-            exit 0
-          fi
-          git commit -m "chore: regenerate SDK for Immich ${{ steps.immich.outputs.tag }}-${{ steps.spec.outputs.hash }}"
-          # Only release (tag) from main; manual runs on other branches just
-          # push the regenerated code to that branch for review.
-          if [ "${{ github.ref }}" = "refs/heads/main" ]; then
-            git tag "${{ steps.immich.outputs.tag }}-${{ steps.spec.outputs.hash }}" || true  # skip if tag already exists
-            git push origin HEAD --tags
           else
+            git commit -m "chore: regenerate SDK for Immich ${{ steps.immich.outputs.tag }}-${{ steps.spec.outputs.hash }}"
             git push origin HEAD
+          fi
+
+          # Only release (tag) from main; manual runs on other branches just
+          # push the regenerated code to that branch for review. A forced run
+          # on main may regenerate identical code and must still be able to tag.
+          if [ "${{ github.ref }}" = "refs/heads/main" ]; then
+            if [ -n "$(git tag --points-at HEAD --list 'v*-r.*')" ]; then
+              echo "HEAD is already tagged; nothing to tag."
+            else
+              # Tag format: <immich tag>-r.<N>.<spec sha256>
+              # Semver compares prerelease identifiers left to right. Older tags
+              # (<immich tag>-<hash>) start with a hex hash identifier, made of
+              # 0-9a-f; "r" sorts above any of those in ASCII, so every r.* tag
+              # outranks every legacy tag. N is a numeric identifier, compared
+              # numerically, so revisions for the same Immich release sort in
+              # the order they were created regardless of spec hash.
+              TAG="${{ steps.immich.outputs.tag }}"
+              COUNT=$(git tag --list "${TAG}-r.*" | wc -l)
+              N=$((COUNT + 1))
+              NEWTAG="${TAG}-r.${N}.${{ steps.spec.outputs.hash }}"
+              git tag "${NEWTAG}"
+              git push origin "refs/tags/${NEWTAG}"
+            fi
           fi
